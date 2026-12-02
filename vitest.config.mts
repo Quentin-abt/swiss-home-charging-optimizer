@@ -9,15 +9,16 @@ export default defineConfig({
     include: ["src/**/*.test.ts"],
     coverage: {
       provider: "v8",
-      include: ["src/lib/engine/**/*.ts"],
+      include: ["src/lib/engine/**/*.ts", "src/lib/data/**/*.ts"],
       // Tests, test helpers and type-only files contain no logic to cover.
       exclude: [
-        "src/lib/engine/**/*.test.ts",
+        "src/lib/**/*.test.ts",
         "src/lib/engine/test-helpers.ts",
-        "src/lib/engine/types.ts",
+        "src/lib/data/test-fixture.ts",
+        "src/lib/**/types.ts",
       ],
       reporter: ["text", "html"],
-      // `pnpm test:coverage` fails if the engine drops below 80%.
+      // `pnpm test:coverage` fails if engine or data code drops below 80%.
       thresholds: { lines: 80, functions: 80, branches: 80, statements: 80 },
     },
   },
