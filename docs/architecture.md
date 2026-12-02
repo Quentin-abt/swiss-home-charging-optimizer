@@ -37,10 +37,19 @@ files (target host: Vercel).
 
 ## Data flow (planned)
 
-Inputs from the simulator form (municipality, km/year, consumption, charging
-mix) are passed, together with the static datasets, to the engine. The engine
-returns the cost of each scenario; the results page only displays them. The
-engine never fetches data itself, which keeps it deterministic and testable.
+The work is split in two moments:
+
+- **Build time (scripts):** scripts in `scripts/` fetch the public sources
+  (ElCom, TCS), clean and normalise them, and write files to `data/`. These
+  files are bundled into the static site. No data is fetched at runtime.
+- **Runtime (browser):** only the calculations run here. Inputs from the
+  simulator form (municipality, km/year, consumption, charging mix) are
+  passed, together with the bundled datasets, to the engine. The engine
+  returns the cost of each scenario; the results page only displays them.
+  User inputs never leave the browser.
+
+The engine never fetches data itself, which keeps it deterministic and
+testable.
 
 ## Related decisions
 
