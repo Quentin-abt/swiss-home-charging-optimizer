@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { type Locale, useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
-import { use } from "react";
+import { Suspense, use } from "react";
 
 import { PageIntro } from "@/components/layout/page-intro";
+import { LandlordLetter } from "@/components/letter/landlord-letter";
 import { Link } from "@/i18n/navigation";
 
 import { SOURCES } from "./sources";
@@ -114,7 +115,12 @@ export default function MyRightsPage({
         </section>
       </div>
 
-      <section id="letter" />
+      {/* Reads the simulator figures from the URL in the browser. */}
+      <div id="letter" className="scroll-mt-4">
+        <Suspense fallback={null}>
+          <LandlordLetter />
+        </Suspense>
+      </div>
 
       <section className="space-y-3 print:hidden">
         <h2 className="text-xl font-semibold">{t("sources.title")}</h2>

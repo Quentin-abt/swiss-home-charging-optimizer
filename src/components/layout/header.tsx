@@ -8,7 +8,7 @@ export function Header() {
   const t = useTranslations("Layout");
 
   return (
-    <header className="relative border-b">
+    <header className="relative border-b print:hidden">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
         <Link
           href="/"

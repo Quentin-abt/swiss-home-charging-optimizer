@@ -78,6 +78,23 @@
       "co260a": "Code des obligations, art. 260a (fedlex)",
       "cc647c": "Code civil, art. 647c (fedlex)",
       "cc647d": "Code civil, art. 647d (fedlex)"
+    },
+    "letter": {
+      "title": "Lettre à votre régie",
+      "intro": "Complétez les champs : la lettre se met à jour. Relisez-la avant de l'envoyer.",
+      "prefilled": "Le lieu et l'économie annuelle viennent de votre simulation.",
+      "fields": {
+        "name": "Votre nom et prénom",
+        "address": "Votre adresse",
+        "addressHelp": "Rue, puis NPA et localité sur une deuxième ligne.",
+        "parkingNumber": "Numéro de votre place de parc",
+        "agency": "Nom de la régie"
+      },
+      "previewTitle": "Aperçu de la lettre",
+      "copy": "Copier la lettre",
+      "print": "Imprimer",
+      "copied": "Lettre copiée.",
+      "copyFailed": "La copie a échoué : sélectionnez le texte de la lettre et copiez-le."
     }
   },
   "MethodologyPage": {
