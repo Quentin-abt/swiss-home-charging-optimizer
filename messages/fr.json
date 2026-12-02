@@ -336,7 +336,8 @@
       "smartPrice": "Prix heures creuses ou dynamique (CHF/kWh TTC, facultatif)",
       "smartPriceHelp": "Sans ce prix, la borne pilotée est estimée par une fourchette.",
       "efficiencyAC": "Rendement de charge AC (%)",
-      "efficiencyDC": "Rendement de charge DC (%)"
+      "efficiencyDC": "Rendement de charge DC (%)",
+      "whereFrom": "D'où viennent ces valeurs ?"
     },
     "submit": "Calculer",
     "errorSummary": "Certains champs sont à corriger.",

@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/collapsible";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { getHomePriceOptions } from "@/lib/data/tariffs";
 import type { MunicipalityTariffs, TariffsFile } from "@/lib/data/types";
 import {
@@ -440,6 +440,12 @@ export function SimulatorForm() {
           </Button>
         </CollapsibleTrigger>
         <CollapsibleContent className="mt-4 space-y-4">
+          <Link
+            href={{ pathname: "/methodology", hash: "hypotheses" }}
+            className="text-sm underline underline-offset-4"
+          >
+            {t("assumptions.whereFrom")}
+          </Link>
           <NumberField
             id="price-home"
             label={t("assumptions.homePrice")}

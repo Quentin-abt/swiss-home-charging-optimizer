@@ -252,7 +252,10 @@ function Results({
                 price: homePriceText,
                 year: TARIFFS_YEAR,
               })}{" "}
-        <Link href="/methodology" className="underline underline-offset-4">
+        <Link
+          href={{ pathname: "/methodology", hash: "donnees" }}
+          className="underline underline-offset-4"
+        >
           {t("transparency.methodology")}
         </Link>
       </p>
