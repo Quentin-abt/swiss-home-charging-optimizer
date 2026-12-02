@@ -9,7 +9,13 @@ const eslintConfig = defineConfig([
   // Must come last: turns off every ESLint rule that would conflict with
   // Prettier. ESLint checks code quality, Prettier owns formatting.
   prettier,
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "coverage/**",
+    "next-env.d.ts",
+  ]),
 ]);
 
 export default eslintConfig;
