@@ -48,18 +48,19 @@ Then open <http://localhost:3000> (redirects to `/fr`).
 
 ### Scripts
 
-| Command              | What it does                                            |
-| -------------------- | ------------------------------------------------------- |
-| `pnpm dev`           | Start the development server                            |
-| `pnpm build`         | Production build (pre-renders all pages)                |
-| `pnpm start`         | Serve the production build                              |
-| `pnpm lint`          | Lint with ESLint                                        |
-| `pnpm format`        | Format all files with Prettier                          |
-| `pnpm format:check`  | Check formatting without writing (used in CI)           |
-| `pnpm typecheck`     | Generate route types and run `tsc --noEmit`             |
-| `pnpm test`          | Run unit tests once with Vitest                         |
-| `pnpm test:watch`    | Run unit tests in watch mode                            |
-| `pnpm test:coverage` | Run unit tests with coverage (engine ≥ 80%, used in CI) |
+| Command              | What it does                                             |
+| -------------------- | -------------------------------------------------------- |
+| `pnpm dev`           | Start the development server                             |
+| `pnpm build`         | Production build (pre-renders all pages)                 |
+| `pnpm start`         | Serve the production build                               |
+| `pnpm lint`          | Lint with ESLint                                         |
+| `pnpm format`        | Format all files with Prettier                           |
+| `pnpm format:check`  | Check formatting without writing (used in CI)            |
+| `pnpm typecheck`     | Generate route types and run `tsc --noEmit`              |
+| `pnpm test`          | Run unit tests once with Vitest                          |
+| `pnpm test:watch`    | Run unit tests in watch mode                             |
+| `pnpm test:coverage` | Run unit tests with coverage (engine ≥ 80%, used in CI)  |
+| `pnpm data:tariffs`  | Fetch ElCom tariffs into `data/` (manual, needs network) |
 
 ## Project structure
 
@@ -78,10 +79,11 @@ src/
     layout/                    # Header, Navigation, Footer, PageIntro
   i18n/                        # next-intl routing, request config, navigation
   lib/engine/                  # Pure TypeScript calculation engine (+ tests)
+  lib/data/                    # Typed lookups over data/ (municipality tariffs)
   proxy.ts                     # Locale redirect (Next.js 16 "proxy")
 messages/fr.json               # Every UI string
-data/                          # Static datasets (generated, see README)
-scripts/                       # Future data-fetch scripts (see README)
+data/                          # Generated datasets, e.g. tariffs-2027.json (see README)
+scripts/                       # Data-fetch scripts, run manually (see README)
 docs/                          # Architecture overview and ADRs
 .github/workflows/ci.yml       # Lint, format, typecheck, test, build
 ```

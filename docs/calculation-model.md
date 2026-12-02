@@ -91,6 +91,13 @@ excluding VAT; `data/tariffs-2027.json` keeps them as published, and
 `src/lib/data/tariffs.ts` adds VAT (`VAT_RATE` = 0.081) when reading them. See
 [ADR 0008](adr/0008-all-prices-include-vat.md).
 
+### Fixed costs are not included
+
+ElCom also publishes fixed costs (yearly basic fee). They are left out on
+purpose: the model computes the additional cost of charging the car, and the
+fixed subscription is paid with or without an electric car. Only the price
+per kWh changes with charging.
+
 | Parameter                      | Default value                                                                    | Source                                                                                                                                                                        | Rationale                                                                                                                                                                                                                                                                                                                                                                             |
 | ------------------------------ | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | km per year (`D`)              | 15,000                                                                           | TCS reference value (TCS charging-loss study, Dec 2025)                                                                                                                       | Reference mileage used by TCS.                                                                                                                                                                                                                                                                                                                                                        |

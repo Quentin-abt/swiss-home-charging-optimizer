@@ -18,13 +18,13 @@ files (target host: Vercel).
 
 ## Layers
 
-| Layer   | Location                 | Responsibility                                                                  |
-| ------- | ------------------------ | ------------------------------------------------------------------------------- |
-| Routing | `src/app/[locale]/`      | One folder per page; the `[locale]` segment comes first (`/fr/...`).            |
-| UI      | `src/components/`        | `ui/`: shadcn/ui primitives. `layout/`: header, navigation, footer.             |
-| i18n    | `src/i18n/`, `messages/` | Locale list, message loading, locale-aware links. All UI text is in `messages`. |
-| Engine  | `src/lib/engine/`        | Pure TypeScript calculations, no React/Next.js import, unit-tested with Vitest. |
-| Data    | `data/`, `scripts/`      | Static datasets generated at build time from public sources.                    |
+| Layer   | Location                             | Responsibility                                                                  |
+| ------- | ------------------------------------ | ------------------------------------------------------------------------------- |
+| Routing | `src/app/[locale]/`                  | One folder per page; the `[locale]` segment comes first (`/fr/...`).            |
+| UI      | `src/components/`                    | `ui/`: shadcn/ui primitives. `layout/`: header, navigation, footer.             |
+| i18n    | `src/i18n/`, `messages/`             | Locale list, message loading, locale-aware links. All UI text is in `messages`. |
+| Engine  | `src/lib/engine/`                    | Pure TypeScript calculations, no React/Next.js import, unit-tested with Vitest. |
+| Data    | `data/`, `scripts/`, `src/lib/data/` | Static datasets generated from public sources by scripts, plus typed lookups.   |
 
 ## Request flow
 
@@ -39,7 +39,7 @@ files (target host: Vercel).
 
 The work is split in two moments:
 
-- **Build time (scripts):** scripts in `scripts/` fetch the public sources
+- **Before build (scripts, run manually):** scripts in `scripts/` fetch the public sources
   (ElCom, TCS), clean and normalise them, and write files to `data/`. These
   files are bundled into the static site. No data is fetched at runtime.
 - **Runtime (browser):** only the calculations run here. Inputs from the
