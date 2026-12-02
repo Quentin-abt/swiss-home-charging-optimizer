@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { calculate } from "./calculate";
+import { calculate, costByLocation } from "./calculate";
 import {
   CASE_A,
   expectWithinTolerance,
@@ -118,5 +118,22 @@ describe("case A-S3: smart charging", () => {
     expectWithinTolerance(result.annualCost, 573.03);
     expectWithinTolerance(result.costPer100km, 3.82);
     expectWithinTolerance(result.savings, 904.88);
+  });
+});
+
+describe("costByLocation", () => {
+  it("splits case A's S1 energy cost by location (formula 2)", () => {
+    // 2550 × 0.7 × 0.50 / 0.89 = 1002.81 and 2550 × 0.3 × 0.59 / 0.95 = 475.11
+    // (computed by hand); together they give S1 = 1477.91.
+    const costs = costByLocation(
+      2550,
+      CASE_A.shares,
+      REFERENCE_ASSUMPTIONS.prices,
+      REFERENCE_ASSUMPTIONS.efficiencies,
+    );
+    expectWithinTolerance(costs.publicAC, 1002.81);
+    expectWithinTolerance(costs.publicDC, 475.11);
+    expect(costs.home).toBe(0);
+    expect(costs.work).toBe(0);
   });
 });
