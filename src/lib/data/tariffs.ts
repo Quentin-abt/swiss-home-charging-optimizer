@@ -32,8 +32,9 @@ export function findMunicipality(
 }
 
 /**
- * Searches municipalities for an autocomplete: exact matches first, then
- * names starting with the query, each group sorted alphabetically.
+ * Searches municipalities for an autocomplete: names starting with the query
+ * (accent- and case-insensitive), sorted alphabetically. An exact match is
+ * always first, because a name sorts before any longer name it starts.
  */
 export function searchMunicipalities(
   data: TariffsFile,
@@ -43,16 +44,10 @@ export function searchMunicipalities(
   const wanted = normalizeName(query);
   if (wanted === "") return [];
 
-  const byName = (a: MunicipalityTariffs, b: MunicipalityTariffs) =>
-    a.name.localeCompare(b.name, "fr");
-  const exact: MunicipalityTariffs[] = [];
-  const prefix: MunicipalityTariffs[] = [];
-  for (const municipality of data.municipalities) {
-    const name = normalizeName(municipality.name);
-    if (name === wanted) exact.push(municipality);
-    else if (name.startsWith(wanted)) prefix.push(municipality);
-  }
-  return [...exact.sort(byName), ...prefix.sort(byName)].slice(0, limit);
+  return data.municipalities
+    .filter((m) => normalizeName(m.name).startsWith(wanted))
+    .sort((a, b) => a.name.localeCompare(b.name, "fr"))
+    .slice(0, limit);
 }
 
 /** A grid operator and its home price. */
