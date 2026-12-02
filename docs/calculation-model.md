@@ -52,15 +52,18 @@ current situation.
 
 ### Rounding
 
-- Each scenario's `EnergyCost` and `AnnualCost` is rounded to 0.01 CHF
-  (round half up).
-- `CostPer100km`, `Savings` and `MaxWorthwhileSurcharge` are computed from
-  those rounded amounts and then rounded to 0.01 CHF (round half up).
+- The engine computes every value in full precision. There is no
+  intermediate rounding: `Savings`, `CostPer100km` and
+  `MaxWorthwhileSurcharge` are derived from the unrounded costs.
+- Values are rounded to the nearest 0.01 CHF only for display, in the UI.
+- Tests compare engine outputs with the reference values with a tolerance of
+  0.01 CHF.
 
-Why: every figure shown to the user can be checked by hand from the other
-displayed figures (e.g. `Savings` is exactly the difference of the two
-displayed annual costs). The reference test cases below follow this
-convention.
+Why: rounding only at the end avoids accumulating rounding errors and keeps
+the engine free of presentation concerns. Consequence: a displayed `Savings`
+can differ by 0.01 CHF from the difference of the two displayed annual costs
+(e.g. case A: 1,477.91 − 773.60 = 704.31, but the displayed savings are
+704.32).
 
 ## Scenarios
 
@@ -109,9 +112,10 @@ Default values. All of them can be edited by the user.
 
 ## Reference test cases
 
-These cases will be the first unit tests of the engine and must be reproduced
-exactly. The home price 0.27 CHF/kWh is an example value used for testing
-only. Rounding follows [Rounding](#rounding).
+These cases will be the first unit tests of the engine. The home price
+0.27 CHF/kWh is an example value used for testing only. Expected values were
+computed in full precision and then rounded to 0.01 CHF; engine outputs must
+match them within a tolerance of 0.01 CHF (see [Rounding](#rounding)).
 
 ### Common inputs (all cases)
 
@@ -142,7 +146,7 @@ only. Rounding follows [Rounding](#rounding).
 | `EnergyCost(S2)`         | 773.60 CHF/year   |
 | `AnnualCost(S2)`         | 773.60 CHF/year   |
 | `CostPer100km(S2)`       | 5.16 CHF/100 km   |
-| `Savings(S2)`            | 704.31 CHF/year   |
+| `Savings(S2)`            | 704.32 CHF/year   |
 | `MaxWorthwhileSurcharge` | 58.69 CHF/month   |
 
 ### Case B — tenant, mostly at work
@@ -178,7 +182,7 @@ Same inputs as case A, except `F` = 80 CHF/month.
 | `EnergyCost(S2)`         | 773.60 CHF/year   |
 | `AnnualCost(S2)`         | 1,733.60 CHF/year |
 | `CostPer100km(S2)`       | 11.56 CHF/100 km  |
-| `Savings(S2)`            | −255.69 CHF/year  |
+| `Savings(S2)`            | −255.68 CHF/year  |
 | `MaxWorthwhileSurcharge` | 58.69 CHF/month   |
 
 `F` (80) is above `MaxWorthwhileSurcharge` (58.69), so the negative savings are
