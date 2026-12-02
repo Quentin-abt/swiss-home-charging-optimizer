@@ -51,6 +51,12 @@ The work is split in two moments:
   3. `/fr/results` reads them, runs the engine (`calculate`) and displays the
      scenarios, rounded only for display (`src/lib/format`).
 
+  4. From the results, the "My rights" link passes only the municipality and
+     the estimated annual savings to `/fr/my-rights`, which prefills the
+     letter to the property manager (`src/lib/letter`). The maximum
+     worthwhile surcharge is never passed: it is the user's negotiation
+     limit.
+
   No server processes the inputs; they are only in the URL, which the static
   host receives when the page is loaded (ADR 0009).
 

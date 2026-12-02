@@ -82,8 +82,10 @@ src/
   lib/data/                    # Typed lookups over data/ (municipality tariffs)
   lib/form/                    # Form answers -> shares, URL query parameters
   lib/format/                  # Display rounding and fr-CH number format
+  lib/letter/                  # Letter generation (pure, tested)
   components/simulator/        # Simulator form (municipality combobox, fields)
   components/results/          # Results view and chart
+  components/letter/           # Letter to the property manager (My rights page)
   proxy.ts                     # Locale redirect (Next.js 16 "proxy")
 messages/fr.json               # Every UI string
 data/                          # Generated datasets, e.g. tariffs-2027.json (see README)

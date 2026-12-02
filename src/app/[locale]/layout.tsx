@@ -48,7 +48,7 @@ export default async function LocaleLayout({
           {/* First focusable element: lets keyboard users skip the menu. */}
           <a
             href="#main-content"
-            className="sr-only rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"
+            className="sr-only rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 print:hidden"
           >
             {t("skipToContent")}
           </a>
@@ -56,7 +56,7 @@ export default async function LocaleLayout({
           <main
             id="main-content"
             tabIndex={-1}
-            className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 focus:outline-none sm:py-12"
+            className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 focus:outline-none sm:py-12 print:p-0"
           >
             {children}
           </main>
