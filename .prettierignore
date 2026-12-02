@@ -1,0 +1,7 @@
+# Generated or vendored files: never reformat them.
+.next
+out
+build
+coverage
+pnpm-lock.yaml
+next-env.d.ts

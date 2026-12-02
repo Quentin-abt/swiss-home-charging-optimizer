@@ -1,6 +1,7 @@
 # CLAUDE.md
 
 ## Project
+
 Swiss Home Charging Optimizer: a free, independent web app that helps people
 living in apartments in Switzerland (tenants and condo owners) understand and
 reduce the cost of charging their EV.
@@ -13,6 +14,7 @@ internships. Code must be clean, simple and fully explainable.
 MVP launch target: December 31, 2026.
 
 ## Decisions
+
 - Free, no backend, no user accounts, no database.
 - Static data pre-computed at build time into `/data` (ElCom tariffs per
   municipality, TCS 2026 public charging prices).
@@ -24,6 +26,7 @@ MVP launch target: December 31, 2026.
 - Charts: Recharts (later). Hosting: Vercel (later).
 
 ## MVP scope
+
 In: input form (municipality, km/year, vehicle consumption, charging mix),
 3 compared scenarios (current situation, home charger standard tariff,
 home charger with smart/off-peak charging), results in CHF/year and
@@ -33,6 +36,7 @@ Out (V2): shared solar (ZEV/LEG via PVGIS), German version, real dynamic
 prices via API, building manager mode.
 
 ## Working rules
+
 - Always propose a plan and wait for approval before coding.
 - Work in small steps, one commit per step, using Conventional Commits
   (feat:, fix:, chore:, docs:, test:, ci:, refactor:).
@@ -44,5 +48,6 @@ prices via API, building manager mode.
 - Record significant technical decisions as short ADRs in `docs/adr/`.
 
 ## Language
+
 - Code, comments, docs, commit messages, README: English.
 - UI content: French (German later).
