@@ -61,8 +61,11 @@ current situation.
   - the main results sentence ("you would save about X CHF per year"): to the
     nearest 10 CHF.
 - Numbers follow the Swiss locale of the UI language (`fr-CH` for French):
-  apostrophe as thousands separator and comma as decimal separator, as
-  produced by `Intl.NumberFormat("fr-CH")`.
+  apostrophe as thousands separator and comma as decimal separator
+  (1'478 CHF, 9,85 CHF/100 km), as defined by current locale data (CLDR 48).
+  Older locale data in some browsers uses a narrow space instead, so
+  `src/lib/format/display.ts` forces the apostrophe: the same number looks
+  the same in every browser.
 - Tests compare engine outputs with the reference values with a tolerance of
   0.01 CHF.
 

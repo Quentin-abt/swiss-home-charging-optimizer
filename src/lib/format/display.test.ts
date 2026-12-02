@@ -4,6 +4,7 @@ import {
   formatFrancs,
   formatPricePerKWh,
   formatTwoDecimals,
+  positiveAfterRounding,
   roundToTen,
   swissLocale,
 } from "./display";
@@ -37,6 +38,10 @@ describe("formatFrancs (fr-CH)", () => {
   it("never shows -0", () => {
     expect(formatFrancs(-0.4, "fr")).toBe("0");
   });
+
+  it("keeps two decimals with large values and the same separator", () => {
+    expect(formatTwoDecimals(12345.678, "fr")).toBe("12'345,68");
+  });
 });
 
 describe("formatTwoDecimals (fr-CH)", () => {
@@ -51,5 +56,18 @@ describe("formatPricePerKWh (fr-CH)", () => {
   it("shows 2 to 4 decimals", () => {
     expect(formatPricePerKWh(0.286465, "fr")).toBe("0,2865");
     expect(formatPricePerKWh(0.5, "fr")).toBe("0,50");
+  });
+});
+
+describe("positiveAfterRounding", () => {
+  it("returns the rounded amount when it is a gain", () => {
+    expect(positiveAfterRounding(704.32, roundToTen)).toBe(700);
+    expect(positiveAfterRounding(58.69, Math.round)).toBe(59);
+  });
+
+  it("returns null when the rounded amount is zero or negative", () => {
+    expect(positiveAfterRounding(4.9, roundToTen)).toBeNull();
+    expect(positiveAfterRounding(-255.68, roundToTen)).toBeNull();
+    expect(positiveAfterRounding(-0.4, Math.round)).toBeNull();
   });
 });
