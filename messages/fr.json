@@ -195,5 +195,23 @@
       "user": "Calcul basé sur un prix à domicile de {price} CHF/kWh TTC (prix saisi par vous).",
       "methodology": "Méthodologie et sources"
     }
+  },
+  "Letter": {
+    "placeholders": {
+      "name": "[Votre nom]",
+      "address": "[Votre adresse]",
+      "parkingNumber": "[N° de place]",
+      "agency": "[Nom de la régie]",
+      "place": "[Lieu]"
+    },
+    "placeDate": "{place}, le {date}",
+    "subject": "Objet : demande d'autorisation pour une borne de recharge sur la place n° {parkingNumber}",
+    "salutation": "Madame, Monsieur,",
+    "request": "Je souhaite pouvoir recharger un véhicule électrique sur ma place de parc n° {parkingNumber}. Je vous demande donc l'autorisation d'installer ou de faire installer une borne de recharge sur cette place, avec un comptage séparé de l'électricité consommée.",
+    "savings": "Selon mes calculs, une borne à domicile me permettrait d'économiser environ {amount} CHF par an par rapport à ma situation actuelle.",
+    "costs": "Je propose de discuter d'une participation aux coûts ou d'un supplément mensuel raisonnable pour la place équipée.",
+    "federalProject": "Pour information, le Conseil fédéral a mis en consultation en juin 2026 un projet de droit à la recharge pour les locataires et les copropriétaires (révision de la loi sur l'énergie). Ce projet n'est pas encore en vigueur, mais il va dans le sens de ma demande.",
+    "reply": "Je vous remercie de me répondre par écrit.",
+    "closing": "Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées."
   }
 }
