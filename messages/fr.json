@@ -35,7 +35,50 @@
   },
   "MyRightsPage": {
     "title": "Mes droits et prochaines étapes",
-    "description": "Bientôt : vos droits de locataire ou de copropriétaire et les démarches pour installer une borne."
+    "description": "Ce que dit la loi aujourd'hui, ce qui pourrait changer, et comment faire votre demande.",
+    "disclaimer": {
+      "title": "Information générale",
+      "text": "Cette page donne une information générale, pas un conseil juridique. Elle est à jour en décembre 2026. Pour un cas précis, adressez-vous à une association de locataires ou à un avocat."
+    },
+    "tenant": {
+      "title": "Vous êtes locataire",
+      "noRight": "Aujourd'hui, vous n'avez pas de droit à une borne, sauf si votre bail le prévoit.",
+      "consent": "Pour installer une borne, il vous faut l'accord écrit du bailleur (art. 260a CO). Il peut refuser.",
+      "inWriting": "Réglez par écrit avec le bailleur : qui paie, la pose d'un compteur séparé, et ce qui se passe en fin de bail. La borne sera-t-elle retirée ou non ? Une indemnité est-elle prévue ?"
+    },
+    "condo": {
+      "title": "Vous êtes copropriétaire (PPE)",
+      "closedBox": "Votre place est un box fermé en propriété exclusive : en principe, vous pouvez agir seul, si aucun travail n'est nécessaire sur les parties communes.",
+      "sharedGarage": "Votre place est ouverte, dans un garage commun : c'est l'assemblée des copropriétaires qui décide.",
+      "majorities": "Si la mesure est jugée nécessaire, il faut la majorité de tous les copropriétaires (art. 647c CC). Sinon, il faut la majorité des copropriétaires, qui doivent aussi représenter plus de la moitié des quotes-parts (art. 647d CC).",
+      "inPractice": "En pratique, votre demande a plus de chances si vous prenez en charge le raccordement et si la borne a son propre comptage."
+    },
+    "future": {
+      "title": "Ce qui va changer : le droit à la recharge",
+      "project": "Le Conseil fédéral prépare une révision de la loi sur l'énergie, à la suite de la motion 23.3936. Le projet a été mis en consultation du 19 juin au 12 octobre 2026. Il n'est pas encore en vigueur, et sa date d'entrée en vigueur n'est pas connue.",
+      "basicInstallation": "Locataires et copropriétaires pourraient exiger une installation de base : l'alimentation électrique jusqu'à la place, un comptage de la consommation et, si nécessaire, une gestion de charge.",
+      "conditions": "Conditions prévues : habiter l'immeuble, louer la place avec l'appartement auprès du même bailleur (sous-locataires compris), et l'installation doit être raisonnable pour le propriétaire. En cas de litige, ce sont les tribunaux civils qui trancheraient.",
+      "costs": "Les coûts de l'installation de base pourraient en général être répercutés sur le loyer de la place. La borne elle-même resterait à la charge de l'utilisateur."
+    },
+    "steps": {
+      "title": "Vos prochaines étapes",
+      "readLease": "Relisez votre bail ou le règlement de la PPE.",
+      "calculate": "Calculez votre économie avec <link>le simulateur</link>.",
+      "write": "Écrivez à votre régie : <link>la lettre ci-dessous</link> est prête à compléter.",
+      "together": "Proposez une solution commune avec d'autres locataires intéressés : une installation partagée avec gestion de charge coûte moins cher par place."
+    },
+    "sources": {
+      "title": "Sources",
+      "federalCouncil": "Conseil fédéral : « Bundesrat will Zugang zu Ladeinfrastruktur zu Hause verbessern », communiqué du 19 juin 2026 (en allemand)",
+      "draftLaw": "Projet de modification de la loi sur l'énergie mis en consultation (PDF, en allemand)",
+      "lawch2026": "law.ch : « Elektrofahrzeug-Ladeinfrastruktur zu Hause: Bundesrat will Zugang verbessern », 29 juin 2026 (en allemand)",
+      "lawchTenants": "law.ch : « E-Ladestationen als neues Streitthema, Teil 1 – Installation einer E-Ladestation in Mehrfamilien-Miethäusern », octobre 2018 (en allemand)",
+      "lawchCondo": "law.ch : « E-Ladestationen als neues Streitthema, Teil 2 – Installation einer E-Ladestation im Stockwerkeigentum », octobre 2018 (en allemand)",
+      "energieSchweiz": "SuisseEnergie : « Ladeinfrastruktur in Mietobjekten » (en allemand)",
+      "co260a": "Code des obligations, art. 260a (fedlex)",
+      "cc647c": "Code civil, art. 647c (fedlex)",
+      "cc647d": "Code civil, art. 647d (fedlex)"
+    }
   },
   "MethodologyPage": {
     "title": "Méthodologie et sources",
