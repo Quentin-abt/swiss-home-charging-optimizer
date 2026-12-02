@@ -27,7 +27,7 @@
   },
   "SimulatorPage": {
     "title": "Simulateur",
-    "description": "Bientôt : renseignez votre commune, vos kilomètres et vos habitudes de recharge."
+    "description": "Décrivez votre situation : le calcul prend moins d'une minute."
   },
   "ResultsPage": {
     "title": "Résultats",
@@ -45,5 +45,110 @@
     "title": "Page introuvable",
     "description": "La page que vous cherchez n'existe pas ou a été déplacée.",
     "backHome": "Retour à l'accueil"
+  },
+  "Simulator": {
+    "municipality": {
+      "label": "Votre commune",
+      "placeholder": "Rechercher une commune",
+      "loading": "Chargement des communes…",
+      "loadError": "Les tarifs des communes n'ont pas pu être chargés : la médiane suisse sera utilisée.",
+      "noResult": "Aucune commune trouvée. Sans commune, la médiane suisse est utilisée.",
+      "option": "{name} ({canton})",
+      "selected": "Commune choisie : {name} ({canton})",
+      "change": "Changer de commune",
+      "help": "Sans commune, la médiane suisse est utilisée ({price} CHF/kWh TTC)."
+    },
+    "operator": {
+      "legend": "Votre commune a plusieurs gestionnaires de réseau. Lequel vous fournit l'électricité ?",
+      "option": "{name} – {price} CHF/kWh TTC"
+    },
+    "km": {
+      "label": "Kilomètres par an",
+      "unit": "km/an"
+    },
+    "consumption": {
+      "label": "Consommation affichée par la voiture",
+      "unit": "kWh/100 km",
+      "help": "Visible dans l'ordinateur de bord."
+    },
+    "chargingToday": {
+      "legend": "Où rechargez-vous aujourd'hui ?",
+      "work": {
+        "legend": "Au travail",
+        "never": "Jamais",
+        "sometimes": "Parfois",
+        "often": "Souvent"
+      },
+      "public": {
+        "legend": "En public, plutôt",
+        "ac": "Lente (AC)",
+        "dc": "Rapide (DC)",
+        "both": "Les deux"
+      },
+      "showPrecise": "Répartition précise",
+      "showSimple": "Revenir aux questions simples"
+    },
+    "precise": {
+      "legend": "Répartition de votre recharge (%)",
+      "home": "À domicile",
+      "work": "Au travail",
+      "publicAC": "Public, lente (AC)",
+      "publicDC": "Public, rapide (DC)",
+      "total": "Total : {total} %"
+    },
+    "surcharge": {
+      "label": "Supplément mensuel pour une place équipée (facultatif)",
+      "unit": "CHF/mois",
+      "help": "Montant demandé par votre régie ou votre copropriété pour une place avec borne. Laissez 0 si vous ne savez pas."
+    },
+    "assumptions": {
+      "toggle": "Modifier les hypothèses",
+      "homePrice": "Prix à domicile (CHF/kWh TTC)",
+      "homePriceHelp": "Prérempli avec le tarif de votre commune.",
+      "workPrice": "Prix au travail (CHF/kWh TTC)",
+      "publicACPrice": "Prix public, lente AC (CHF/kWh TTC)",
+      "publicDCPrice": "Prix public, rapide DC (CHF/kWh TTC)",
+      "smartPrice": "Prix heures creuses ou dynamique (CHF/kWh TTC, facultatif)",
+      "smartPriceHelp": "Sans ce prix, la borne pilotée est estimée par une fourchette.",
+      "efficiencyAC": "Rendement de charge AC (%)",
+      "efficiencyDC": "Rendement de charge DC (%)"
+    },
+    "submit": "Calculer",
+    "errorSummary": "Certains champs sont à corriger.",
+    "errorItem": "{field} : {message}"
+  },
+  "Validation": {
+    "NOT_A_FINITE_NUMBER": "Saisissez un nombre.",
+    "NEGATIVE_VALUE": "La valeur ne peut pas être négative.",
+    "ZERO_VALUE": "La valeur doit être supérieure à 0.",
+    "SHARES_NOT_100_PERCENT": "La somme des parts doit faire 100 %.",
+    "EFFICIENCY_OUT_OF_RANGE": "Le rendement doit être compris entre 0 (exclu) et 100 %.",
+    "REDUCTION_OUT_OF_RANGE": "La réduction doit être comprise entre 0 et 100 %.",
+    "OPERATOR_REQUIRED": "Choisissez votre gestionnaire de réseau."
+  },
+  "Fields": {
+    "kmPerYear": "Kilomètres par an",
+    "consumptionKWhPer100km": "Consommation",
+    "monthlySurcharge": "Supplément mensuel",
+    "smartChargingPrice": "Prix heures creuses ou dynamique",
+    "smartChargingReduction": "Réduction du pilotage",
+    "operator": "Gestionnaire de réseau",
+    "shares": {
+      "total": "Répartition de la recharge",
+      "home": "Part à domicile",
+      "work": "Part au travail",
+      "publicAC": "Part en public lente (AC)",
+      "publicDC": "Part en public rapide (DC)"
+    },
+    "prices": {
+      "home": "Prix à domicile",
+      "work": "Prix au travail",
+      "publicAC": "Prix public lent (AC)",
+      "publicDC": "Prix public rapide (DC)"
+    },
+    "efficiencies": {
+      "ac": "Rendement AC",
+      "dc": "Rendement DC"
+    }
   }
 }
