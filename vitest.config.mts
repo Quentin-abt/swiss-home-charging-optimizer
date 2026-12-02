@@ -15,6 +15,7 @@ export default defineConfig({
         "src/lib/form/**/*.ts",
         "src/lib/format/**/*.ts",
         "src/lib/letter/**/*.ts",
+        "src/lib/methodology/**/*.ts",
       ],
       // Tests, test helpers and type-only files contain no logic to cover.
       exclude: [
