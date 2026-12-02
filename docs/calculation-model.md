@@ -2,7 +2,9 @@
 
 > Status: specification of the V1 calculation engine, implemented in
 > `src/lib/engine` (`calculate.ts`; default values in `constants.ts`). This
-> document is the reference: the engine and its tests must follow it.
+> document is the reference: the engine and its tests must follow it. The
+> public methodology page (`/fr/methodology`) explains it in plain French;
+> its figures and its worked example (case A) are read from the code.
 
 ## Purpose
 

@@ -65,7 +65,7 @@ Node 24 (`.nvmrc`) and pnpm 12 (`packageManager` in `package.json`).
 - `pnpm typecheck`: generate Next.js route types, then `tsc --noEmit`
 - `pnpm test` / `pnpm test:watch`: Vitest
 - `pnpm test:coverage`: Vitest with coverage; fails below 80% on `src/lib`
-  (engine, data, form, format, letter)
+  (engine, data, form, format, letter, methodology)
 - `pnpm data:tariffs`: fetch ElCom tariffs into `data/` (manual, needs the
   network; never run in CI). Yearly update: `scripts/README.md`
 
@@ -92,8 +92,17 @@ test:coverage and build. Run them locally before pushing.
 - `src/lib/form/`: simple answers -> charging shares, form parsing, results
   URL query parameters, my-rights link parameters. `src/lib/format/`:
   display rounding, fr-CH numbers. `src/lib/letter/`: letter generation.
-- `src/app/[locale]/my-rights/sources.ts`: checked legal sources of the
-  "My rights" page (re-check them when updating the page).
+- `src/app/[locale]/my-rights/sources.ts`,
+  `src/app/[locale]/methodology/sources.ts`: checked sources of those pages
+  (re-check them when updating the pages).
+- Methodology page: every figure is read from the code (`constants.ts`,
+  `TARIFFS_YEAR`, `VAT_RATE`, `WORK_SHARES`) or computed by
+  `src/lib/methodology/worked-example.ts`; never copy a value into
+  `messages/*.json`. Texts, sources and `METHODOLOGY_UPDATED_AT` are
+  updated by hand.
+- `src/lib/engine/reference-cases.ts`: inputs of the documented reference
+  cases, shared by the tests and the methodology page.
+- `.github/ISSUE_TEMPLATE/`: French error report template.
 - `data/`, `scripts/`: generated static datasets (committed) and the scripts
   producing them.
 - `docs/architecture.md`, `docs/adr/`: architecture overview and ADRs.
