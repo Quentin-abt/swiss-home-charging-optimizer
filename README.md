@@ -83,6 +83,7 @@ src/
   lib/form/                    # Form answers -> shares, URL query parameters
   lib/format/                  # Display rounding and fr-CH number format
   lib/letter/                  # Letter generation (pure, tested)
+  lib/methodology/             # Worked example of the methodology page (engine-computed)
   components/simulator/        # Simulator form (municipality combobox, fields)
   components/results/          # Results view and chart
   components/letter/           # Letter to the property manager (My rights page)

@@ -35,20 +35,33 @@ export function energyNeeded(
   return (kmPerYear / 100) * consumptionKWhPer100km;
 }
 
-/** (2) summed over locations: `EnergyCost = Σ E × s_i × p_i / η_i`, CHF/year. */
+/** (2) `Cost_i = E × s_i × p_i / η_i` for each location, CHF/year. */
+export function costByLocation(
+  energyKWh: number,
+  shares: ChargingShares,
+  prices: PricesPerKWh,
+  efficiencies: ChargingEfficiencies,
+): Record<ChargingLocation, number> {
+  const cost = (location: ChargingLocation) =>
+    (energyKWh * shares[location] * prices[location]) /
+    efficiencyAt(location, efficiencies);
+  return {
+    home: cost("home"),
+    work: cost("work"),
+    publicAC: cost("publicAC"),
+    publicDC: cost("publicDC"),
+  };
+}
+
+/** `EnergyCost = Σ Cost_i`, CHF/year: formula (2) summed over locations. */
 export function energyCost(
   energyKWh: number,
   shares: ChargingShares,
   prices: PricesPerKWh,
   efficiencies: ChargingEfficiencies,
 ): number {
-  return LOCATIONS.reduce(
-    (total, location) =>
-      total +
-      (energyKWh * shares[location] * prices[location]) /
-        efficiencyAt(location, efficiencies),
-    0,
-  );
+  const costs = costByLocation(energyKWh, shares, prices, efficiencies);
+  return LOCATIONS.reduce((total, location) => total + costs[location], 0);
 }
 
 /**

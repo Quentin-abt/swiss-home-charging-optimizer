@@ -99,7 +99,172 @@
   },
   "MethodologyPage": {
     "title": "Méthodologie et sources",
-    "description": "Bientôt : les hypothèses de calcul et les sources des données utilisées."
+    "description": "Comment l'outil calcule vos coûts, avec quelles hypothèses et quelles données.",
+    "summary": {
+      "title": "En bref",
+      "p1": "L'outil estime combien vous coûte la recharge de votre voiture électrique en un an. Il compare trois situations : aujourd'hui (sans borne à domicile), avec une borne à domicile au tarif standard, et avec une borne pilotée qui recharge quand l'électricité est moins chère.",
+      "p2": "Pour chaque situation, il donne le coût en CHF par an et en CHF pour 100 km.",
+      "p3": "Il indique aussi combien vous économiseriez avec une borne, et jusqu'à quel supplément mensuel la borne reste avantageuse pour vous."
+    },
+    "calculation": {
+      "title": "Comment le calcul fonctionne",
+      "inWords": "En mots",
+      "step1": "Énergie : à partir des kilomètres par an et de la consommation affichée par la voiture, on obtient l'énergie qui entre dans la batterie chaque année.",
+      "step2": "Coût par lieu de recharge : pour chaque lieu (domicile, travail, public lente AC, public rapide DC), on multiplie la part de l'énergie rechargée à cet endroit par le prix du kWh. On divise ensuite par le rendement de charge, car une partie de l'électricité payée se perd pendant la recharge.",
+      "step3": "Coût annuel : on additionne les coûts de tous les lieux. Dans les scénarios avec borne à domicile, on ajoute 12 fois le supplément mensuel pour la place équipée.",
+      "step4": "Coût pour 100 km : le coût annuel divisé par le nombre de centaines de kilomètres parcourus.",
+      "step5": "Économie : le coût d'aujourd'hui moins le coût du scénario.",
+      "step6": "Supplément maximal rentable : la différence entre le coût d'aujourd'hui et le coût de l'énergie avec une borne, divisée par 12 mois.",
+      "inFormulas": "En formules",
+      "f1": "E = D / 100 × C",
+      "f2": "Coût<sub>i</sub> = E × s<sub>i</sub> × p<sub>i</sub> / η<sub>i</sub>",
+      "f3": "Coût annuel = Σ Coût<sub>i</sub> + 12 × F",
+      "f4": "Coût pour 100 km = Coût annuel / (D / 100)",
+      "f5": "Économie = Coût annuel (aujourd'hui) − Coût annuel (scénario)",
+      "f6": "Supplément maximal = (Coût annuel (aujourd'hui) − Coût de l'énergie (borne)) / 12",
+      "legend": "D : kilomètres par an. C : consommation (kWh/100 km). E : énergie par an (kWh). i : lieu de recharge. s<sub>i</sub> : part de la recharge à ce lieu. p<sub>i</sub> : prix du kWh. η<sub>i</sub> : rendement de charge. F : supplément mensuel (CHF/mois), seulement avec une borne à domicile.",
+      "scenariosTitle": "Les trois scénarios",
+      "s1": "Aujourd'hui : votre répartition actuelle de la recharge, sans supplément.",
+      "s2": "Borne à domicile : la part au travail ne change pas ; tout ce que vous rechargez en public (lente et rapide) est rechargé à domicile, au tarif standard de votre commune, plus le supplément mensuel.",
+      "s3": "Borne pilotée : comme la borne à domicile, mais avec votre prix heures creuses ou dynamique. Si vous ne le connaissez pas, le résultat est une fourchette entre le tarif standard et le tarif standard moins {reduction} %."
+    },
+    "example": {
+      "title": "Exemple pas à pas",
+      "intro": "Une personne locataire recharge uniquement en public : {km} km par an, {consumption} kWh/100 km, {ac} % en recharge lente (AC) et {dc} % en recharge rapide (DC). Pour l'exemple, le prix à domicile est de {homePrice} CHF/kWh TTC : le simulateur, lui, utilise le tarif de votre commune.",
+      "energy": "Énergie : {km} km / 100 × {consumption} kWh/100 km = {energy} kWh par an.",
+      "location": "{location} : {energy} kWh × {share} % × {price} CHF/kWh / {efficiency} = {cost} CHF par an.",
+      "today": "Coût aujourd'hui : {costs} = {total} CHF par an, soit {per100km} CHF pour 100 km.",
+      "home": "Avec une borne à domicile, la recharge publique se fait à la maison ({homeShare} %) : {energy} kWh × {homeShare} % × {homePrice} CHF/kWh / {efficiency} = {cost} CHF par an, soit {per100km} CHF pour 100 km.",
+      "savings": "Économie : {today} − {home} = environ {savings} CHF par an.",
+      "rounding": "Les montants sont arrondis au franc ; le calcul, lui, garde toutes les décimales."
+    },
+    "locations": {
+      "home": "À domicile",
+      "work": "Au travail",
+      "publicAC": "Public, lente (AC)",
+      "publicDC": "Public, rapide (DC)"
+    },
+    "assumptions": {
+      "title": "Les hypothèses",
+      "intro": "Ce sont les valeurs de départ. La plupart peuvent être modifiées dans le simulateur, dans « Modifier les hypothèses ».",
+      "colParameter": "Hypothèse",
+      "colValue": "Valeur",
+      "colSource": "Source",
+      "colWhy": "Pourquoi",
+      "editable": "Modifiable dans le simulateur",
+      "fixed": "Non modifiable",
+      "km": {
+        "name": "Kilomètres par an",
+        "value": "{value} km/an",
+        "source": "TCS, valeur de référence",
+        "why": "Kilométrage de référence utilisé par le TCS."
+      },
+      "consumption": {
+        "name": "Consommation",
+        "value": "{value} kWh/100 km",
+        "source": "ADAC, tests 2026",
+        "why": "Il n'existe pas de moyenne suisse officielle en kWh : l'OFEN publie la consommation des voitures neuves en équivalent essence. La valeur de départ se situe dans la fourchette mesurée par l'ADAC (13,4 à 29,7 kWh/100 km selon les modèles). Remplacez-la par la consommation affichée par votre voiture."
+      },
+      "homePrice": {
+        "name": "Prix à domicile",
+        "value": "Tarif {year} de votre commune et de votre gestionnaire de réseau, TVA comprise",
+        "source": "ElCom, données ouvertes",
+        "why": "Tarif réglementé de votre gestionnaire de réseau."
+      },
+      "fallback": {
+        "name": "Prix de repli",
+        "value": "{value} CHF/kWh TTC ({exclVat} CHF/kWh hors TVA + {vat} %)",
+        "source": "Confédération, médiane {year} du profil H4",
+        "why": "Utilisé quand le tarif de votre commune n'est pas disponible."
+      },
+      "vat": {
+        "name": "TVA",
+        "value": "{value} %",
+        "source": "Taux normal suisse depuis 2024",
+        "why": "Les prix ElCom sont hors TVA ; on l'ajoute pour comparer avec les prix publics, qui sont TTC."
+      },
+      "efficiencyAC": {
+        "name": "Rendement de charge AC",
+        "value": "{value} %",
+        "source": "TCS, 26 véhicules mesurés (décembre 2025)",
+        "why": "Environ 7 % de pertes pour la conversion du courant et 4 % dans la batterie."
+      },
+      "efficiencyDC": {
+        "name": "Rendement de charge DC",
+        "value": "{value} %",
+        "source": "Déduit des mesures du TCS ; cohérent avec l'ADAC (1 à 10 % de pertes dans le véhicule)",
+        "why": "En recharge rapide, la conversion du courant se fait dans la borne, avant le compteur : elle est payée par l'opérateur."
+      },
+      "publicAC": {
+        "name": "Prix public, lente (AC)",
+        "value": "{value} CHF/kWh",
+        "source": "TCS, prix de référence 2026",
+        "why": "Prix médian de la recharge publique lente (fourchette 0,40 à 0,55 CHF/kWh)."
+      },
+      "publicDC": {
+        "name": "Prix public, rapide (DC)",
+        "value": "{value} CHF/kWh",
+        "source": "TCS, prix de référence 2026",
+        "why": "Prix médian de la recharge rapide (jusqu'à 0,65 CHF/kWh)."
+      },
+      "work": {
+        "name": "Prix au travail",
+        "value": "{value} CHF/kWh",
+        "source": "Choix du projet",
+        "why": "Valeur de départ ; indiquez le prix demandé par votre employeur."
+      },
+      "surcharge": {
+        "name": "Supplément mensuel",
+        "value": "{value} CHF/mois",
+        "source": "Choix du projet",
+        "why": "Valeur de départ ; indiquez le montant demandé par votre régie ou votre copropriété."
+      },
+      "reduction": {
+        "name": "Économie du pilotage (si prix inconnu)",
+        "value": "jusqu'à {value} %",
+        "source": "SRF, à propos des tarifs dynamiques EKZ",
+        "why": "Ordre de grandeur annoncé (jusqu'à un cinquième) : un maximum annoncé, pas une valeur mesurée. Si vous connaissez votre prix heures creuses ou dynamique, saisissez-le."
+      }
+    },
+    "data": {
+      "title": "Les données",
+      "elcom": "Le prix à domicile vient des tarifs {year} publiés par l'ElCom (Commission fédérale de l'électricité) pour chaque commune et chaque gestionnaire de réseau : profil H4 (logement de 5 pièces, 4 500 kWh par an), produit standard. Ce prix comprend l'énergie, l'utilisation du réseau, le comptage, les taxes communales et le supplément fédéral. Si votre commune a plusieurs gestionnaires de réseau, le simulateur vous demande le vôtre.",
+      "vat": "Les prix ElCom sont publiés hors TVA, alors que les prix de la recharge publique sont TTC. Pour comparer ce qui est comparable, l'outil ajoute la TVA ({vat} %) aux prix ElCom : tous les prix utilisés dans le calcul sont TTC.",
+      "fixedCosts": "Les coûts fixes (abonnement annuel) ne sont pas comptés : l'outil calcule le coût supplémentaire de la recharge, et l'abonnement est payé avec ou sans voiture électrique.",
+      "fallback": "Si votre commune n'a pas de tarif {year}, ou si vous n'en choisissez pas, l'outil utilise la médiane suisse {year} du profil H4 : {exclVat} CHF/kWh hors TVA, soit {value} CHF/kWh TTC.",
+      "answers": "Dans le simulateur, deux questions simples remplacent les pourcentages. Au travail : Jamais = {never} %, Parfois = {sometimes} %, Souvent = {often} %. Le reste est rechargé en public : entièrement en recharge lente (AC), entièrement en recharge rapide (DC), ou moitié-moitié si vous répondez « Les deux ». Dans ce mode, la part à domicile est de 0 %, car la question décrit votre situation sans borne. Vous pouvez aussi saisir directement les quatre pourcentages avec « Répartition précise »."
+    },
+    "limits": {
+      "title": "Les limites",
+      "longTrips": "Les recharges rapides des longs trajets ne sont pas séparées de la recharge quotidienne.",
+      "offPeak": "Les données ElCom ne contiennent pas de tarifs heures creuses par commune, et les structures de tarifs varient selon les fournisseurs (par exemple, CKW a supprimé les tarifs jour/nuit en 2025). C'est pourquoi la borne pilotée utilise votre prix ou une fourchette.",
+      "chargerCost": "Le prix d'achat et d'installation de la borne n'est pas pris en compte : les locataires paient en général plutôt un supplément mensuel.",
+      "smartRange": "Le bas de la fourchette de la borne pilotée correspond à un maximum annoncé, pas à une valeur mesurée.",
+      "consumption": "La consommation par défaut est indicative : la vôtre peut être très différente selon la voiture.",
+      "median": "La médiane calculée sur nos données diffère d'environ 0,4 ct/kWh de la médiane officielle, car la méthode de calcul de l'ElCom n'est pas publiée. Les prix par commune correspondent exactement à la source (vérifié par exemple pour CKW).",
+      "siselen": "Pour Siselen (BE), les données ElCom ne contiennent pas de tarif {year} : le prix de repli est utilisé.",
+      "mergers": "Une fusion de communes entrée en vigueur le 1er janvier {year} n'apparaîtrait pas encore sous le nouveau nom."
+    },
+    "sources": {
+      "title": "Sources",
+      "intro": "Toutes les sources ont été consultées et vérifiées en décembre 2026. La plupart sont en allemand.",
+      "elcom": "ElCom : « Strompreise Schweiz », tarifs d'électricité par commune",
+      "dataReadme": "Nos données : tarifs {year} par commune et leur documentation (GitHub)",
+      "tariffs2027": "Confédération : « Leicht sinkende Strompreise 2027 », communiqué du 8 septembre 2026",
+      "tcsLosses": "TCS : « Elektroautos: 11 Prozent der Energie geht schon vor der Fahrt verloren », communiqué du 9 décembre 2025",
+      "tcsPrices": "TCS : « Elektroauto unterwegs günstig laden: Die wichtigsten Spartipps für Pendler und Ferienreisen » (prix de référence, état février 2026)",
+      "tcsNoWallbox": "TCS : « E-Auto ohne eigene Wallbox: Machbar oder unmöglich? », communiqué du 19 mars 2026 (PDF)",
+      "srf": "SRF : « EKZ bieten neu dynamische Stromtarife an – viele andere noch nicht »",
+      "adacLosses": "ADAC : « Ladeverluste beim Elektroauto: So viel Strom geht beim Laden verloren »",
+      "adacConsumption": "ADAC : « ADAC Elektroauto Test (2026): Reichweite & Verbrauch im Vergleich »",
+      "sfoe": "Confédération (OFEN) : « Importeure neuer Fahrzeuge senken CO2-Emissionen deutlich »"
+    },
+    "transparency": {
+      "title": "Transparence",
+      "openCode": "Le code est ouvert : le code source de l'outil est public, sous licence MIT. <link>Voir le code sur GitHub</link>.",
+      "reportError": "Vous avez repéré une valeur fausse ou une source dépassée ? <link>Signalez une erreur sur GitHub</link> (un compte GitHub est nécessaire)."
+    },
+    "updatedAt": "Dernière mise à jour : {date}"
   },
   "NotFound": {
     "title": "Page introuvable",
@@ -171,7 +336,8 @@
       "smartPrice": "Prix heures creuses ou dynamique (CHF/kWh TTC, facultatif)",
       "smartPriceHelp": "Sans ce prix, la borne pilotée est estimée par une fourchette.",
       "efficiencyAC": "Rendement de charge AC (%)",
-      "efficiencyDC": "Rendement de charge DC (%)"
+      "efficiencyDC": "Rendement de charge DC (%)",
+      "whereFrom": "D'où viennent ces valeurs ?"
     },
     "submit": "Calculer",
     "errorSummary": "Certains champs sont à corriger.",
