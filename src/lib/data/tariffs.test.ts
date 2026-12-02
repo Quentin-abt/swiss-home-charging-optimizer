@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { FALLBACK_HOME_PRICE } from "../engine/constants";
 import {
   findMunicipality,
   getHomePriceOptions,
   normalizeName,
   searchMunicipalities,
+  withVat,
 } from "./tariffs";
 import { TARIFFS_FIXTURE as data } from "./test-fixture";
 
@@ -62,12 +62,26 @@ describe("searchMunicipalities", () => {
   });
 });
 
+describe("withVat", () => {
+  it("adds 8.1% Swiss VAT", () => {
+    // 0.25 × 1.081 = 0.27025 (computed by hand).
+    expect(withVat(0.25)).toBeCloseTo(0.27025, 10);
+    expect(withVat(0)).toBe(0);
+  });
+});
+
+// Expected prices include VAT, computed by hand: price × 1.081.
 describe("getHomePriceOptions", () => {
-  it("returns the single operator of a municipality", () => {
+  it("returns the single operator of a municipality, VAT included", () => {
     expect(getHomePriceOptions(data, "Zurich")).toEqual({
       kind: "found",
       municipality: "Zürich",
-      providers: [{ operatorName: "Operator Alpha", priceCHFPerKWh: 0.25 }],
+      providers: [
+        {
+          operatorName: "Operator Alpha",
+          priceCHFPerKWhInclVat: expect.closeTo(0.27025, 10),
+        },
+      ],
     });
   });
 
@@ -76,16 +90,23 @@ describe("getHomePriceOptions", () => {
       kind: "found",
       municipality: "Neuchâtel",
       providers: [
-        { operatorName: "Operator Alpha", priceCHFPerKWh: 0.2 },
-        { operatorName: "Operator Gamma", priceCHFPerKWh: 0.3 },
+        {
+          operatorName: "Operator Alpha",
+          priceCHFPerKWhInclVat: expect.closeTo(0.2162, 10),
+        },
+        {
+          operatorName: "Operator Gamma",
+          priceCHFPerKWhInclVat: expect.closeTo(0.3243, 10),
+        },
       ],
     });
   });
 
-  it("returns the fallback price for an unknown municipality", () => {
+  it("returns the fallback price including VAT for an unknown municipality", () => {
+    // 26.5 Rp/kWh × 1.081 = 28.6465 Rp/kWh.
     expect(getHomePriceOptions(data, "Atlantis")).toEqual({
       kind: "fallback",
-      priceCHFPerKWh: FALLBACK_HOME_PRICE,
+      priceCHFPerKWhInclVat: expect.closeTo(0.286465, 10),
     });
   });
 });

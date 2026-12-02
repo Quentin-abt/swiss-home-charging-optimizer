@@ -1,4 +1,4 @@
-import { FALLBACK_HOME_PRICE } from "../engine/constants";
+import { FALLBACK_HOME_PRICE, VAT_RATE } from "../engine/constants";
 import type { MunicipalityTariffs, TariffsFile } from "./types";
 
 /**
@@ -50,20 +50,30 @@ export function searchMunicipalities(
     .slice(0, limit);
 }
 
+/**
+ * Converts a price excluding VAT (as published by ElCom and stored in
+ * data/tariffs-<year>.json) into a price including VAT, as used by the
+ * engine (ADR 0008).
+ */
+export function withVat(priceExclVat: number): number {
+  return priceExclVat * (1 + VAT_RATE);
+}
+
 /** A grid operator and its home price. */
 export interface HomePriceProvider {
   operatorName: string;
-  priceCHFPerKWh: number;
+  /** CHF/kWh, including VAT. */
+  priceCHFPerKWhInclVat: number;
 }
 
 /** Home price options for a municipality. */
 export type HomePriceOptions =
   | { kind: "found"; municipality: string; providers: HomePriceProvider[] }
-  | { kind: "fallback"; priceCHFPerKWh: number };
+  | { kind: "fallback"; priceCHFPerKWhInclVat: number };
 
 /**
- * Returns the grid operators of a municipality and their prices, sorted by
- * operator name. A municipality can have several operators: all are returned
+ * Returns the grid operators of a municipality and their prices including
+ * VAT, sorted by operator name. A municipality can have several operators: all are returned
  * and the user will pick theirs. When the municipality is unknown, returns
  * the national fallback price (FALLBACK_HOME_PRICE).
  */
@@ -73,13 +83,13 @@ export function getHomePriceOptions(
 ): HomePriceOptions {
   const municipality = findMunicipality(data, municipalityName);
   if (!municipality) {
-    return { kind: "fallback", priceCHFPerKWh: FALLBACK_HOME_PRICE };
+    return { kind: "fallback", priceCHFPerKWhInclVat: FALLBACK_HOME_PRICE };
   }
 
   const providers = municipality.tariffs
     .map((tariff) => ({
       operatorName: data.operators[String(tariff.operatorId)] ?? "",
-      priceCHFPerKWh: tariff.priceCHFPerKWh,
+      priceCHFPerKWhInclVat: withVat(tariff.priceCHFPerKWh),
     }))
     .sort((a, b) => a.operatorName.localeCompare(b.operatorName, "fr"));
   return { kind: "found", municipality: municipality.name, providers };
