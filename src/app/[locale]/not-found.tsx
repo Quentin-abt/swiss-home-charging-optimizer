@@ -1,15 +1,21 @@
 import { useTranslations } from "next-intl";
 
+import { PageIntro } from "@/components/layout/page-intro";
 import { Link } from "@/i18n/navigation";
 
+// Rendered inside app/[locale]/layout.tsx, so header and footer stay visible.
 export default function NotFound() {
   const t = useTranslations("NotFound");
 
   return (
-    <main>
-      <h1>{t("title")}</h1>
-      <p>{t("description")}</p>
-      <Link href="/">{t("backHome")}</Link>
-    </main>
+    <>
+      <PageIntro title={t("title")} description={t("description")} />
+      <Link
+        href="/"
+        className="mt-6 inline-block rounded-md underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      >
+        {t("backHome")}
+      </Link>
+    </>
   );
 }

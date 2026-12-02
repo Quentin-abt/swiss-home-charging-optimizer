@@ -3,9 +3,44 @@
     "title": "Swiss Home Charging Optimizer",
     "description": "Combien coûte vraiment la recharge de ma voiture électrique quand j'habite en appartement en Suisse ?"
   },
+  "Layout": {
+    "skipToContent": "Aller au contenu principal",
+    "brand": "Swiss Home Charging Optimizer",
+    "brandHomeLabel": "Swiss Home Charging Optimizer, retour à l'accueil"
+  },
+  "Navigation": {
+    "label": "Navigation principale",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "home": "Accueil",
+    "simulator": "Simulateur",
+    "results": "Résultats",
+    "myRights": "Mes droits",
+    "methodology": "Méthodologie"
+  },
+  "Footer": {
+    "tagline": "Outil gratuit et indépendant pour comprendre le coût de la recharge en appartement en Suisse.",
+    "status": "Projet en cours de développement."
+  },
   "HomePage": {
     "title": "Recharger sa voiture électrique en appartement",
     "description": "Comprenez le coût réel de votre recharge et découvrez l'option la plus avantageuse."
+  },
+  "SimulatorPage": {
+    "title": "Simulateur",
+    "description": "Bientôt : renseignez votre commune, vos kilomètres et vos habitudes de recharge."
+  },
+  "ResultsPage": {
+    "title": "Résultats",
+    "description": "Bientôt : la comparaison de vos scénarios de recharge en CHF par an et en CHF pour 100 km."
+  },
+  "MyRightsPage": {
+    "title": "Mes droits et prochaines étapes",
+    "description": "Bientôt : vos droits de locataire ou de copropriétaire et les démarches pour installer une borne."
+  },
+  "MethodologyPage": {
+    "title": "Méthodologie et sources",
+    "description": "Bientôt : les hypothèses de calcul et les sources des données utilisées."
   },
   "NotFound": {
     "title": "Page introuvable",
