@@ -1,0 +1,8 @@
+# pnpm 12 only runs dependency install scripts that are explicitly allowed.
+# None are needed here: these packages ship prebuilt binaries or are only
+# used by features we don't use (image optimization, next-intl extractor).
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+  sharp: false
+  unrs-resolver: false
