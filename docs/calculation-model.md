@@ -113,6 +113,24 @@ per kWh changes with charging.
 | Smart-charging reduction       | −20% vs standard home price (S3 lower bound)                                     | [SRF on EKZ dynamic tariffs](https://www.srf.ch/news/schweiz/dynamische-stromtarife-ekz-bieten-dynamische-tarife-an-viele-andere-firmen-noch-nicht)                           | Order of magnitude announced for EKZ dynamic tariffs: savings of up to about one fifth when charging in the right time slots. An announced maximum, not a measured value. Only used when the user's price is unknown; shown as an estimate.                                                                                                                                           |
 | Consumption (`C`)              | 17 kWh/100 km                                                                    | [ADAC tests 2026](https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/elektroauto/stromverbrauch-elektroautos-adac-test/): 13.4 to 29.7 kWh/100 km depending on the model | Defined as the consumption shown by the on-board computer (battery side, without charging losses). There is no official Swiss average in kWh: the SFOE publishes it in petrol equivalent ([source](https://www.admin.ch/de/newnsb/Fr7Zcz8GPtKzQ6snXZAXU)). 17 kWh/100 km is consistent with the ADAC range. A starting value: the user should replace it with their own car's figure. |
 
+### Charging shares from simple answers
+
+The simulator first asks two simple questions instead of four percentages.
+Their answers are converted into the current shares `s_i` (scenario S1) by
+`src/lib/form/charging-shares.ts`. This mapping is a modelling assumption:
+
+| Question                        | Answer                    | Effect on the shares                             |
+| ------------------------------- | ------------------------- | ------------------------------------------------ |
+| "Do you charge at work?"        | Never / Sometimes / Often | `s_work` = 0% / 30% / 60%                        |
+| "In public, you rather charge…" | Slow (AC)                 | the rest (`1 − s_work`) goes to public AC        |
+|                                 | Fast (DC)                 | the rest goes to public DC                       |
+|                                 | Both                      | the rest is split 50/50 between public AC and DC |
+
+`s_home` is 0 in this mode: the question describes the situation today,
+without a home charger. Users who already charge at home (e.g. on a regular
+socket) or know their split can enter the four percentages directly
+("precise split"); they must add up to 100%.
+
 ## Known limitations
 
 - Long-trip fast charging is not separated from daily charging in V1.
