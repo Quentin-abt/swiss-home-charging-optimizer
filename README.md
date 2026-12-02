@@ -48,17 +48,18 @@ Then open <http://localhost:3000> (redirects to `/fr`).
 
 ### Scripts
 
-| Command             | What it does                                  |
-| ------------------- | --------------------------------------------- |
-| `pnpm dev`          | Start the development server                  |
-| `pnpm build`        | Production build (pre-renders all pages)      |
-| `pnpm start`        | Serve the production build                    |
-| `pnpm lint`         | Lint with ESLint                              |
-| `pnpm format`       | Format all files with Prettier                |
-| `pnpm format:check` | Check formatting without writing (used in CI) |
-| `pnpm typecheck`    | Generate route types and run `tsc --noEmit`   |
-| `pnpm test`         | Run unit tests once with Vitest               |
-| `pnpm test:watch`   | Run unit tests in watch mode                  |
+| Command              | What it does                                            |
+| -------------------- | ------------------------------------------------------- |
+| `pnpm dev`           | Start the development server                            |
+| `pnpm build`         | Production build (pre-renders all pages)                |
+| `pnpm start`         | Serve the production build                              |
+| `pnpm lint`          | Lint with ESLint                                        |
+| `pnpm format`        | Format all files with Prettier                          |
+| `pnpm format:check`  | Check formatting without writing (used in CI)           |
+| `pnpm typecheck`     | Generate route types and run `tsc --noEmit`             |
+| `pnpm test`          | Run unit tests once with Vitest                         |
+| `pnpm test:watch`    | Run unit tests in watch mode                            |
+| `pnpm test:coverage` | Run unit tests with coverage (engine ≥ 80%, used in CI) |
 
 ## Project structure
 
