@@ -3,7 +3,6 @@
 export const navItems = [
   { href: "/", labelKey: "home" },
   { href: "/simulator", labelKey: "simulator" },
-  { href: "/results", labelKey: "results" },
   { href: "/my-rights", labelKey: "myRights" },
   { href: "/methodology", labelKey: "methodology" },
 ] as const;

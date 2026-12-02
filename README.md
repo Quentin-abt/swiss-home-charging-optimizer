@@ -80,12 +80,16 @@ src/
   i18n/                        # next-intl routing, request config, navigation
   lib/engine/                  # Pure TypeScript calculation engine (+ tests)
   lib/data/                    # Typed lookups over data/ (municipality tariffs)
+  lib/form/                    # Form answers -> shares, URL query parameters
+  lib/format/                  # Display rounding and fr-CH number format
+  components/simulator/        # Simulator form (municipality combobox, fields)
+  components/results/          # Results view and chart
   proxy.ts                     # Locale redirect (Next.js 16 "proxy")
 messages/fr.json               # Every UI string
 data/                          # Generated datasets, e.g. tariffs-2027.json (see README)
 scripts/                       # Data-fetch scripts, run manually (see README)
 docs/                          # Architecture overview and ADRs
-.github/workflows/ci.yml       # Lint, format, typecheck, test, build
+.github/workflows/ci.yml       # Lint, format, typecheck, test with coverage, build
 ```
 
 More detail in [`docs/architecture.md`](docs/architecture.md).

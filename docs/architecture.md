@@ -35,18 +35,24 @@ files (target host: Vercel).
 4. Unknown paths under `/fr/...` hit a catch-all route that renders the
    localized 404 page.
 
-## Data flow (planned)
+## Data flow
 
 The work is split in two moments:
 
 - **Before build (scripts, run manually):** scripts in `scripts/` fetch the public sources
   (ElCom, TCS), clean and normalise them, and write files to `data/`. These
   files are bundled into the static site. No data is fetched at runtime.
-- **Runtime (browser):** only the calculations run here. Inputs from the
-  simulator form (municipality, km/year, consumption, charging mix) are
-  passed, together with the bundled datasets, to the engine. The engine
-  returns the cost of each scenario; the results page only displays them.
-  User inputs never leave the browser.
+- **Runtime (browser):** only the calculations run here.
+  1. `/fr/simulator` loads the tariffs file on demand (separate chunk) and
+     collects the inputs (municipality and operator, km/year, consumption,
+     charging mix, surcharge, assumptions). `src/lib/form` converts the
+     answers into charging shares.
+  2. The inputs are written to the query string of `/fr/results`.
+  3. `/fr/results` reads them, runs the engine (`calculate`) and displays the
+     scenarios, rounded only for display (`src/lib/format`).
+
+  No server processes the inputs; they are only in the URL, which the static
+  host receives when the page is loaded (ADR 0009).
 
 The engine never fetches data itself, which keeps it deterministic and
 testable.

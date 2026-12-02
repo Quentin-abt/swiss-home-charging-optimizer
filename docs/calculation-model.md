@@ -55,15 +55,25 @@ current situation.
 - The engine computes every value in full precision. There is no
   intermediate rounding: `Savings`, `CostPer100km` and
   `MaxWorthwhileSurcharge` are derived from the unrounded costs.
-- Values are rounded to the nearest 0.01 CHF only for display, in the UI.
+- Values are rounded only for display, in the UI (`src/lib/format/display.ts`):
+  - CHF/year and CHF/month: to the franc (e.g. 1'478 CHF);
+  - CHF/100 km: two decimals (e.g. 9,85 CHF/100 km);
+  - the main results sentence ("you would save about X CHF per year"): to the
+    nearest 10 CHF.
+- Numbers follow the Swiss locale of the UI language (`fr-CH` for French):
+  apostrophe as thousands separator and comma as decimal separator
+  (1'478 CHF, 9,85 CHF/100 km), as defined by current locale data (CLDR 48).
+  Older locale data in some browsers uses a narrow space instead, so
+  `src/lib/format/display.ts` forces the apostrophe: the same number looks
+  the same in every browser.
 - Tests compare engine outputs with the reference values with a tolerance of
   0.01 CHF.
 
 Why: rounding only at the end avoids accumulating rounding errors and keeps
 the engine free of presentation concerns. Consequence: a displayed `Savings`
-can differ by 0.01 CHF from the difference of the two displayed annual costs
-(e.g. case A: 1,477.91 − 773.60 = 704.31, but the displayed savings are
-704.32).
+can differ slightly from the difference of the two displayed annual costs
+(e.g. case A in CHF: 1,477.91 − 773.60 = 704.31, while the engine's savings
+are 704.32).
 
 ## Scenarios
 
@@ -112,6 +122,24 @@ per kWh changes with charging.
 | Surcharge (`F`)                | 0 CHF/month                                                                      | Project decision                                                                                                                                                              | Default; the user enters the surcharge asked by their landlord or condo association.                                                                                                                                                                                                                                                                                                  |
 | Smart-charging reduction       | −20% vs standard home price (S3 lower bound)                                     | [SRF on EKZ dynamic tariffs](https://www.srf.ch/news/schweiz/dynamische-stromtarife-ekz-bieten-dynamische-tarife-an-viele-andere-firmen-noch-nicht)                           | Order of magnitude announced for EKZ dynamic tariffs: savings of up to about one fifth when charging in the right time slots. An announced maximum, not a measured value. Only used when the user's price is unknown; shown as an estimate.                                                                                                                                           |
 | Consumption (`C`)              | 17 kWh/100 km                                                                    | [ADAC tests 2026](https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/elektroauto/stromverbrauch-elektroautos-adac-test/): 13.4 to 29.7 kWh/100 km depending on the model | Defined as the consumption shown by the on-board computer (battery side, without charging losses). There is no official Swiss average in kWh: the SFOE publishes it in petrol equivalent ([source](https://www.admin.ch/de/newnsb/Fr7Zcz8GPtKzQ6snXZAXU)). 17 kWh/100 km is consistent with the ADAC range. A starting value: the user should replace it with their own car's figure. |
+
+### Charging shares from simple answers
+
+The simulator first asks two simple questions instead of four percentages.
+Their answers are converted into the current shares `s_i` (scenario S1) by
+`src/lib/form/charging-shares.ts`. This mapping is a modelling assumption:
+
+| Question                        | Answer                    | Effect on the shares                             |
+| ------------------------------- | ------------------------- | ------------------------------------------------ |
+| "Do you charge at work?"        | Never / Sometimes / Often | `s_work` = 0% / 30% / 60%                        |
+| "In public, you rather charge…" | Slow (AC)                 | the rest (`1 − s_work`) goes to public AC        |
+|                                 | Fast (DC)                 | the rest goes to public DC                       |
+|                                 | Both                      | the rest is split 50/50 between public AC and DC |
+
+`s_home` is 0 in this mode: the question describes the situation today,
+without a home charger. Users who already charge at home (e.g. on a regular
+socket) or know their split can enter the four percentages directly
+("precise split"); they must add up to 100%.
 
 ## Known limitations
 

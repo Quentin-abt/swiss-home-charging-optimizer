@@ -43,8 +43,9 @@ NODE_USE_ENV_PROXY=1 pnpm data:tariffs
 2. Run `pnpm data:tariffs` and read the summary. If a check fails, investigate
    the cause; never loosen a check to make it pass.
 3. Update `FALLBACK_HOME_PRICE_EXCL_VAT` in `src/lib/engine/constants.ts`,
-   the data file imported by the app (once the UI uses it), and the sources
-   in `docs/calculation-model.md` and `data/README.md`.
+   `TARIFFS_YEAR` in `src/lib/data/tariffs.ts`, the data file imported by
+   `src/components/simulator/simulator-form.tsx`, and the sources in
+   `docs/calculation-model.md` and `data/README.md`.
 4. Commit the new file with the summary in the commit message, and review
    the diff (one line per municipality).
 

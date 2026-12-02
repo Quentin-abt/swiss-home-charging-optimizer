@@ -64,8 +64,8 @@ Node 24 (`.nvmrc`) and pnpm 12 (`packageManager` in `package.json`).
 - `pnpm format` / `pnpm format:check`: Prettier (write / check only)
 - `pnpm typecheck`: generate Next.js route types, then `tsc --noEmit`
 - `pnpm test` / `pnpm test:watch`: Vitest
-- `pnpm test:coverage`: Vitest with coverage; fails below 80% on
-  `src/lib/engine` and `src/lib/data`
+- `pnpm test:coverage`: Vitest with coverage; fails below 80% on `src/lib`
+  (engine, data, form, format)
 - `pnpm data:tariffs`: fetch ElCom tariffs into `data/` (manual, needs the
   network; never run in CI). Yearly update: `scripts/README.md`
 
@@ -78,6 +78,8 @@ test:coverage and build. Run them locally before pushing.
   header, main and footer. `src/app/layout.tsx` is a pass-through.
 - `src/components/ui/`: shadcn/ui components (add with `pnpm exec shadcn add <name>`).
 - `src/components/layout/`: header, navigation (`nav-items.ts`), footer.
+- `src/components/simulator/`, `src/components/results/`: simulator form and
+  results view (client components).
 - `src/i18n/`: next-intl routing (locale list), request config, navigation.
 - `src/proxy.ts`: next-intl locale redirect (Next.js 16 name for middleware).
 - `messages/fr.json`: all UI strings, typed via `src/global.d.ts`.
@@ -86,6 +88,8 @@ test:coverage and build. Run them locally before pushing.
   `constants.ts` (defaults with sources), `types.ts`.
 - `src/lib/data/`: pure lookups over `data/` (municipality search, home
   prices incl. VAT).
+- `src/lib/form/`: simple answers -> charging shares, form parsing, results
+  URL query parameters. `src/lib/format/`: display rounding, fr-CH numbers.
 - `data/`, `scripts/`: generated static datasets (committed) and the scripts
   producing them.
 - `docs/architecture.md`, `docs/adr/`: architecture overview and ADRs.

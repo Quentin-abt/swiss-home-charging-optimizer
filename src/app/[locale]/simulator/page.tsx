@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { use } from "react";
 
 import { PageIntro } from "@/components/layout/page-intro";
+import { SimulatorForm } from "@/components/simulator/simulator-form";
 
 export async function generateMetadata({
   params,
@@ -24,5 +25,10 @@ export default function SimulatorPage({
   setRequestLocale(locale as Locale);
   const t = useTranslations("SimulatorPage");
 
-  return <PageIntro title={t("title")} description={t("description")} />;
+  return (
+    <>
+      <PageIntro title={t("title")} description={t("description")} />
+      <SimulatorForm />
+    </>
+  );
 }
