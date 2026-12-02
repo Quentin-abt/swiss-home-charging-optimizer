@@ -1,0 +1,15 @@
+{
+  "Metadata": {
+    "title": "Swiss Home Charging Optimizer",
+    "description": "Combien coûte vraiment la recharge de ma voiture électrique quand j'habite en appartement en Suisse ?"
+  },
+  "HomePage": {
+    "title": "Recharger sa voiture électrique en appartement",
+    "description": "Comprenez le coût réel de votre recharge et découvrez l'option la plus avantageuse."
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "description": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "backHome": "Retour à l'accueil"
+  }
+}

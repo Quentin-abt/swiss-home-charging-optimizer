@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+// Points next-intl to its request config (default: src/i18n/request.ts).
+const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
   // CLAUDE.md is the single source of instructions for AI assistants,
@@ -16,4 +20,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);
