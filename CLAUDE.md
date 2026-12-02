@@ -65,7 +65,9 @@ Node 24 (`.nvmrc`) and pnpm 12 (`packageManager` in `package.json`).
 - `pnpm typecheck`: generate Next.js route types, then `tsc --noEmit`
 - `pnpm test` / `pnpm test:watch`: Vitest
 - `pnpm test:coverage`: Vitest with coverage; fails below 80% on
-  `src/lib/engine`
+  `src/lib/engine` and `src/lib/data`
+- `pnpm data:tariffs`: fetch ElCom tariffs into `data/` (manual, needs the
+  network; never run in CI). Yearly update: `scripts/README.md`
 
 CI (`.github/workflows/ci.yml`) runs install, lint, format:check, typecheck,
 test:coverage and build. Run them locally before pushing.
@@ -82,8 +84,10 @@ test:coverage and build. Run them locally before pushing.
 - `src/lib/engine/`: pure TypeScript calculation engine + Vitest tests.
   `calculate.ts` (formulas), `validation.ts` (error codes, no text),
   `constants.ts` (defaults with sources), `types.ts`.
-- `data/`, `scripts/`: generated static datasets and the scripts producing
-  them.
+- `src/lib/data/`: pure lookups over `data/` (municipality search, home
+  prices incl. VAT).
+- `data/`, `scripts/`: generated static datasets (committed) and the scripts
+  producing them.
 - `docs/architecture.md`, `docs/adr/`: architecture overview and ADRs.
 - `docs/calculation-model.md`: the calculation model (formulas, scenarios,
   assumptions, reference test cases). The engine must follow it exactly.

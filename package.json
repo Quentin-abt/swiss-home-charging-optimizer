@@ -2,6 +2,7 @@
   "name": "swiss-home-charging-optimizer",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "license": "MIT",
   "packageManager": "pnpm@12.25.1",
   "engines": {
@@ -17,7 +18,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "data:tariffs": "node scripts/fetch-elcom-tariffs.ts"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",

@@ -3,7 +3,7 @@ import type { Assumptions } from "./types";
 /**
  * Default values of the calculation model. Every value is editable by the
  * user; sources and rationale: docs/calculation-model.md ("Assumptions").
- * Prices are in CHF/kWh (1 Rp = 0.01 CHF).
+ * Prices are in CHF/kWh (1 Rp = 0.01 CHF), including VAT.
  */
 
 /** `D`: TCS reference value (TCS charging-loss study, Dec 2025). */
@@ -20,10 +20,23 @@ export const DEFAULT_CONSUMPTION_KWH_PER_100KM = 17;
 export const DEFAULT_MONTHLY_SURCHARGE = 0;
 
 /**
- * Home price fallback when no municipality tariff is available:
- * 26.5 Rp/kWh, 2027 median for profile H4 (Swiss Confederation press release).
+ * Swiss standard VAT rate: 8.1% since 1 January 2024 (Federal Tax
+ * Administration). All prices used by the engine include VAT (ADR 0008).
  */
-export const FALLBACK_HOME_PRICE = 0.265;
+export const VAT_RATE = 0.081;
+
+/**
+ * 2027 national median for profile H4, excluding VAT, as published:
+ * 26.5 Rp/kWh (Swiss Confederation / ElCom press release, 8 Sept 2026).
+ */
+export const FALLBACK_HOME_PRICE_EXCL_VAT = 0.265;
+
+/**
+ * Home price fallback when no municipality tariff is available, including
+ * VAT: 26.5 Rp/kWh × 1.081 = 28.6465 Rp/kWh = 0.286465 CHF/kWh.
+ */
+export const FALLBACK_HOME_PRICE =
+  FALLBACK_HOME_PRICE_EXCL_VAT * (1 + VAT_RATE);
 
 /** Work price: project decision; the user can change it. */
 export const DEFAULT_WORK_PRICE = 0;

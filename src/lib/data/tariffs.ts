@@ -1,0 +1,96 @@
+import { FALLBACK_HOME_PRICE, VAT_RATE } from "../engine/constants";
+import type { MunicipalityTariffs, TariffsFile } from "./types";
+
+/**
+ * Pure lookup functions over the tariffs data (data/tariffs-<year>.json).
+ * They take the data as a parameter, so they can be tested with a small
+ * fixture instead of the real file.
+ */
+
+/**
+ * Normalises a municipality name for comparison: removes accents, ignores
+ * case, unifies apostrophes and collapses spaces.
+ * "  Zürich " -> "zurich", "Neuchâtel" -> "neuchatel".
+ */
+export function normalizeName(name: string): string {
+  return name
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "") // combining accents left by NFD
+    .replace(/[’‘`]/g, "'")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Finds a municipality by exact name (accent- and case-insensitive). */
+export function findMunicipality(
+  data: TariffsFile,
+  name: string,
+): MunicipalityTariffs | undefined {
+  const wanted = normalizeName(name);
+  return data.municipalities.find((m) => normalizeName(m.name) === wanted);
+}
+
+/**
+ * Searches municipalities for an autocomplete: names starting with the query
+ * (accent- and case-insensitive), sorted alphabetically. An exact match is
+ * always first, because a name sorts before any longer name it starts.
+ */
+export function searchMunicipalities(
+  data: TariffsFile,
+  query: string,
+  limit = 10,
+): MunicipalityTariffs[] {
+  const wanted = normalizeName(query);
+  if (wanted === "") return [];
+
+  return data.municipalities
+    .filter((m) => normalizeName(m.name).startsWith(wanted))
+    .sort((a, b) => a.name.localeCompare(b.name, "fr"))
+    .slice(0, limit);
+}
+
+/**
+ * Converts a price excluding VAT (as published by ElCom and stored in
+ * data/tariffs-<year>.json) into a price including VAT, as used by the
+ * engine (ADR 0008).
+ */
+export function withVat(priceExclVat: number): number {
+  return priceExclVat * (1 + VAT_RATE);
+}
+
+/** A grid operator and its home price. */
+export interface HomePriceProvider {
+  operatorName: string;
+  /** CHF/kWh, including VAT. */
+  priceCHFPerKWhInclVat: number;
+}
+
+/** Home price options for a municipality. */
+export type HomePriceOptions =
+  | { kind: "found"; municipality: string; providers: HomePriceProvider[] }
+  | { kind: "fallback"; priceCHFPerKWhInclVat: number };
+
+/**
+ * Returns the grid operators of a municipality and their prices including
+ * VAT, sorted by operator name. A municipality can have several operators: all are returned
+ * and the user will pick theirs. When the municipality is unknown, returns
+ * the national fallback price (FALLBACK_HOME_PRICE).
+ */
+export function getHomePriceOptions(
+  data: TariffsFile,
+  municipalityName: string,
+): HomePriceOptions {
+  const municipality = findMunicipality(data, municipalityName);
+  if (!municipality) {
+    return { kind: "fallback", priceCHFPerKWhInclVat: FALLBACK_HOME_PRICE };
+  }
+
+  const providers = municipality.tariffs
+    .map((tariff) => ({
+      operatorName: data.operators[String(tariff.operatorId)] ?? "",
+      priceCHFPerKWhInclVat: withVat(tariff.priceCHFPerKWh),
+    }))
+    .sort((a, b) => a.operatorName.localeCompare(b.operatorName, "fr"));
+  return { kind: "found", municipality: municipality.name, providers };
+}
