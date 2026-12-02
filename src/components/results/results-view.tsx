@@ -17,6 +17,7 @@ import { calculate } from "@/lib/engine/calculate";
 import type { EngineResult, ScenarioResult } from "@/lib/engine/types";
 import { EngineValidationError } from "@/lib/engine/validation";
 import { fieldLabelKey } from "@/lib/form/fields";
+import { toRightsQuery } from "@/lib/form/rights-params";
 import { fromSearchParams, type SimulationParams } from "@/lib/form/url-params";
 import {
   formatFrancs,
@@ -105,7 +106,7 @@ function Results({
     homeChargerStandard.savings,
     roundToTen,
   );
-  // 4. Argument for the landlord, rounded to the franc.
+  // 4. Negotiation limit (kept private: never passed to the letter).
   const maxSurcharge = positiveAfterRounding(
     result.maxWorthwhileSurcharge,
     Math.round,
@@ -212,21 +213,28 @@ function Results({
 
       <ResultsChart scenarios={scenarios} />
 
-      <section
-        aria-labelledby="argument-title"
-        className="rounded-md border p-4"
-      >
-        <h2 id="argument-title" className="font-semibold">
-          {t("argument.title")}
+      <section aria-labelledby="limit-title" className="rounded-md border p-4">
+        <h2 id="limit-title" className="font-semibold">
+          {t("negotiationLimit.title")}
         </h2>
         <p className="mt-2">
           {maxSurcharge !== null
-            ? t("argument.positive", { amount: francs(maxSurcharge) })
-            : t("argument.noSavings")}
+            ? t("negotiationLimit.positive", { amount: francs(maxSurcharge) })
+            : t("negotiationLimit.noSavings")}
         </p>
       </section>
 
-      <Link href="/my-rights" className={buttonVariants({ size: "lg" })}>
+      <Link
+        href={{
+          pathname: "/my-rights",
+          // Prefills the letter; the negotiation limit is not passed.
+          query: toRightsQuery({
+            municipality: homePrice.municipality,
+            annualSavings: savings ?? undefined,
+          }),
+        }}
+        className={buttonVariants({ size: "lg" })}
+      >
         {t("toMyRights")}
       </Link>
 

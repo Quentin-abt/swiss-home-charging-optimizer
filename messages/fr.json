@@ -183,17 +183,17 @@
       "tablePerYear": "CHF par an",
       "tablePer100km": "CHF pour 100 km"
     },
-    "argument": {
-      "title": "Argument pour votre régie",
-      "positive": "Un supplément mensuel jusqu'à {amount} CHF resterait rentable pour vous : au-delà, une borne coûterait plus cher que votre situation actuelle.",
-      "noSavings": "Une borne à domicile ne vous ferait pas économiser dans votre situation."
-    },
     "toMyRights": "Mes droits et prochaines étapes",
     "transparency": {
       "elcom": "Calcul basé sur : {municipality}, {operator}, {price} CHF/kWh TTC (ElCom {year}).",
       "fallback": "Calcul basé sur la médiane suisse : {price} CHF/kWh TTC (ElCom {year}).",
       "user": "Calcul basé sur un prix à domicile de {price} CHF/kWh TTC (prix saisi par vous).",
       "methodology": "Méthodologie et sources"
+    },
+    "negotiationLimit": {
+      "title": "Votre limite pour négocier",
+      "positive": "Au-delà de {amount} CHF par mois de supplément, la borne ne vous ferait plus économiser. Gardez ce chiffre pour vous.",
+      "noSavings": "Une borne à domicile ne vous ferait pas économiser dans votre situation."
     }
   },
   "Letter": {
