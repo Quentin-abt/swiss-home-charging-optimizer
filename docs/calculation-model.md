@@ -55,15 +55,22 @@ current situation.
 - The engine computes every value in full precision. There is no
   intermediate rounding: `Savings`, `CostPer100km` and
   `MaxWorthwhileSurcharge` are derived from the unrounded costs.
-- Values are rounded to the nearest 0.01 CHF only for display, in the UI.
+- Values are rounded only for display, in the UI (`src/lib/format/display.ts`):
+  - CHF/year and CHF/month: to the franc (e.g. 1'478 CHF);
+  - CHF/100 km: two decimals (e.g. 9,85 CHF/100 km);
+  - the main results sentence ("you would save about X CHF per year"): to the
+    nearest 10 CHF.
+- Numbers follow the Swiss locale of the UI language (`fr-CH` for French):
+  apostrophe as thousands separator and comma as decimal separator, as
+  produced by `Intl.NumberFormat("fr-CH")`.
 - Tests compare engine outputs with the reference values with a tolerance of
   0.01 CHF.
 
 Why: rounding only at the end avoids accumulating rounding errors and keeps
 the engine free of presentation concerns. Consequence: a displayed `Savings`
-can differ by 0.01 CHF from the difference of the two displayed annual costs
-(e.g. case A: 1,477.91 − 773.60 = 704.31, but the displayed savings are
-704.32).
+can differ slightly from the difference of the two displayed annual costs
+(e.g. case A in CHF: 1,477.91 − 773.60 = 704.31, while the engine's savings
+are 704.32).
 
 ## Scenarios
 
