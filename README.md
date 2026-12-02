@@ -1,3 +1,92 @@
-# swiss-home-charging-optimizer
+# Swiss Home Charging Optimizer
 
-Free tool helping apartment dwellers in Switzerland understand and reduce the cost of charging their EV at home.
+> **Status: work in progress.** MVP planned for the end of December 2026.
+
+A free, independent web app that helps people living in apartments in
+Switzerland (tenants and condo owners) understand and reduce the cost of
+charging their electric vehicle.
+
+**Core question:** _"I live in an apartment in Switzerland: how much does
+charging my EV really cost me, and which option saves me the most?"_
+
+The MVP compares three scenarios (current situation, home charger with the
+standard tariff, home charger with smart/off-peak charging) and shows the
+result in CHF/year and CHF/100 km, based on public data (ElCom electricity
+tariffs, TCS public charging prices). The interface is in French; German will
+follow.
+
+## Stack
+
+- [Next.js](https://nextjs.org/) 16 (App Router) and React 19
+- TypeScript (strict mode)
+- [Tailwind CSS](https://tailwindcss.com/) v4 and [shadcn/ui](https://ui.shadcn.com/)
+- [next-intl](https://next-intl.dev/) for internationalisation (`/fr/...`)
+- [Vitest](https://vitest.dev/) for unit tests, ESLint and Prettier
+- pnpm, Node.js 24 LTS, GitHub Actions CI
+
+No backend, no database, no user accounts: data is pre-computed at build time
+(see [`docs/adr/`](docs/adr/)).
+
+## Getting started
+
+Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 12. The easiest way to get
+the exact pnpm version is [Corepack](https://nodejs.org/api/corepack.html):
+
+```bash
+corepack enable
+```
+
+```bash
+pnpm install
+```
+
+```bash
+pnpm dev
+```
+
+Then open <http://localhost:3000> (redirects to `/fr`).
+
+### Scripts
+
+| Command             | What it does                                  |
+| ------------------- | --------------------------------------------- |
+| `pnpm dev`          | Start the development server                  |
+| `pnpm build`        | Production build (pre-renders all pages)      |
+| `pnpm start`        | Serve the production build                    |
+| `pnpm lint`         | Lint with ESLint                              |
+| `pnpm format`       | Format all files with Prettier                |
+| `pnpm format:check` | Check formatting without writing (used in CI) |
+| `pnpm typecheck`    | Generate route types and run `tsc --noEmit`   |
+| `pnpm test`         | Run unit tests once with Vitest               |
+| `pnpm test:watch`   | Run unit tests in watch mode                  |
+
+## Project structure
+
+```
+src/
+  app/
+    layout.tsx, not-found.tsx  # Pass-through root layout, global 404
+    [locale]/                  # All pages live under /fr/...
+      layout.tsx               # <html lang>, header, main, footer
+      page.tsx                 # Home
+      simulator/ results/ my-rights/ methodology/
+      not-found.tsx            # Localized 404
+      [...rest]/page.tsx       # Sends unknown paths to the localized 404
+  components/
+    ui/                        # shadcn/ui components
+    layout/                    # Header, Navigation, Footer, PageIntro
+  i18n/                        # next-intl routing, request config, navigation
+  lib/engine/                  # Pure TypeScript calculation engine (+ tests)
+  proxy.ts                     # Locale redirect (Next.js 16 "proxy")
+messages/fr.json               # Every UI string
+data/                          # Static datasets (generated, see README)
+scripts/                       # Future data-fetch scripts (see README)
+docs/                          # Architecture overview and ADRs
+.github/workflows/ci.yml       # Lint, format, typecheck, test, build
+```
+
+More detail in [`docs/architecture.md`](docs/architecture.md).
+
+## License
+
+[MIT](LICENSE)

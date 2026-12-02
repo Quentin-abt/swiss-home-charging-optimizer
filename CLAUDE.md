@@ -49,5 +49,36 @@ prices via API, building manager mode.
 
 ## Language
 
-- Code, comments, docs, commit messages, README: English.
+- Code, comments, docs, commit messages, README, pull request descriptions:
+  English.
 - UI content: French (German later).
+- Chat with the project owner: always reply in French.
+
+## Commands
+
+Node 24 (`.nvmrc`) and pnpm 12 (`packageManager` in `package.json`).
+
+- `pnpm dev`: start the dev server (http://localhost:3000, redirects to `/fr`)
+- `pnpm build`: production build
+- `pnpm lint`: ESLint
+- `pnpm format` / `pnpm format:check`: Prettier (write / check only)
+- `pnpm typecheck`: generate Next.js route types, then `tsc --noEmit`
+- `pnpm test` / `pnpm test:watch`: Vitest
+
+CI (`.github/workflows/ci.yml`) runs install, lint, format:check, typecheck,
+test and build. Run them locally before pushing.
+
+## Project structure
+
+- `src/app/[locale]/`: pages (`/fr/...`); `layout.tsx` renders `<html lang>`,
+  header, main and footer. `src/app/layout.tsx` is a pass-through.
+- `src/components/ui/`: shadcn/ui components (add with `pnpm exec shadcn add <name>`).
+- `src/components/layout/`: header, navigation (`nav-items.ts`), footer.
+- `src/i18n/`: next-intl routing (locale list), request config, navigation.
+- `src/proxy.ts`: next-intl locale redirect (Next.js 16 name for middleware).
+- `messages/fr.json`: all UI strings, typed via `src/global.d.ts`.
+- `src/lib/engine/`: pure TypeScript calculation engine + Vitest tests.
+- `data/`, `scripts/`: generated static datasets and the scripts producing
+  them.
+- `docs/architecture.md`, `docs/adr/`: architecture overview and ADRs.
+- Next.js docs matching the installed version: `node_modules/next/dist/docs/`.
