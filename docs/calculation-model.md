@@ -1,0 +1,189 @@
+# Calculation model
+
+> Status: specification for the V1 calculation engine (`src/lib/engine`).
+> The engine is not implemented yet. This document is the reference the
+> engine and its tests must follow.
+
+## Purpose
+
+Answer the core question of the app: _"I live in an apartment in Switzerland:
+how much does charging my EV really cost me, and which option saves me the
+most?"_
+
+The model estimates the annual charging cost of three scenarios (see
+[Scenarios](#scenarios)) and expresses each one in CHF/year and CHF/100 km. It
+also tells the user how much they save compared with their current situation,
+and the highest monthly surcharge for which a home charger still pays off.
+
+## Notation
+
+| Symbol | Meaning                                                                               | Unit       |
+| ------ | ------------------------------------------------------------------------------------- | ---------- |
+| `D`    | Distance driven per year                                                              | km/year    |
+| `C`    | Vehicle consumption as displayed by the car (battery side)                            | kWh/100 km |
+| `i`    | Charging location: home, work, public AC, public DC                                   | –          |
+| `s_i`  | Share of charging at location `i`; `Σ s_i = 1`                                        | –          |
+| `p_i`  | Price per kWh at location `i`                                                         | CHF/kWh    |
+| `η_i`  | Charging efficiency at location `i`: 0.89 for AC (home, work, public AC), 0.95 for DC | –          |
+| `F`    | Monthly surcharge for an equipped parking space                                       | CHF/month  |
+| `E`    | Energy needed per year, battery side                                                  | kWh/year   |
+
+## Formulas
+
+```text
+(1) E                      = D / 100 × C
+(2) Cost_i                 = E × s_i × p_i / η_i
+(3) AnnualCost             = Σ Cost_i + 12 × F        (F only in scenarios with a home charger)
+(4) CostPer100km           = AnnualCost / (D / 100)
+(5) Savings                = AnnualCost(S1) − AnnualCost(scenario)
+(6) MaxWorthwhileSurcharge = (AnnualCost(S1) − EnergyCost(S2)) / 12
+```
+
+`EnergyCost = Σ Cost_i` is the energy part of formula (3), without the
+surcharge. Formula (6) uses it for S2.
+
+Dividing by `η_i` in (2) converts the energy stored in the battery (what the
+car displays) into the energy billed at the meter, which includes the charging
+losses (see [ADR 0005](adr/0005-charging-losses-by-charging-type.md)).
+
+A positive `Savings` means the scenario is cheaper than the current situation.
+If `F` is above `MaxWorthwhileSurcharge`, the home charger costs more than the
+current situation.
+
+### Rounding
+
+- The engine computes every value in full precision. There is no
+  intermediate rounding: `Savings`, `CostPer100km` and
+  `MaxWorthwhileSurcharge` are derived from the unrounded costs.
+- Values are rounded to the nearest 0.01 CHF only for display, in the UI.
+- Tests compare engine outputs with the reference values with a tolerance of
+  0.01 CHF.
+
+Why: rounding only at the end avoids accumulating rounding errors and keeps
+the engine free of presentation concerns. Consequence: a displayed `Savings`
+can differ by 0.01 CHF from the difference of the two displayed annual costs
+(e.g. case A: 1,477.91 − 773.60 = 704.31, but the displayed savings are
+704.32).
+
+## Scenarios
+
+| ID  | Name                             | Charging shares                                                                                                      | Home price                                                                   | Surcharge `F`  |
+| --- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------- |
+| S1  | Current situation                | The user's shares                                                                                                    | Standard home price                                                          | No             |
+| S2  | Home charger, standard tariff    | Work share unchanged; all public charging (AC and DC) moves to home: `s_home(S2) = s_home + s_publicAC + s_publicDC` | Standard home price                                                          | Yes (`12 × F`) |
+| S3  | Home charger with smart charging | Same as S2                                                                                                           | The user's off-peak or dynamic price if known; otherwise a range (see below) | Yes (`12 × F`) |
+
+S3 when the user's off-peak or dynamic price is unknown: the result is a range
+computed with two home prices, the standard home price and the standard home
+price −20%, and is clearly labelled as an estimate (see
+[ADR 0006](adr/0006-smart-charging-shown-as-range.md)).
+
+## Assumptions
+
+Default values. All of them can be edited by the user.
+
+| Parameter                      | Default value                                      | Source                                                                                                                                              | Rationale                                                                                                                                                                                                                                   |
+| ------------------------------ | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| km per year (`D`)              | 15,000                                             | TCS reference value (TCS charging-loss study, Dec 2025)                                                                                             | Reference mileage used by TCS.                                                                                                                                                                                                              |
+| Home price (`p_home`)          | 2027 tariff of the user's municipality, profile H4 | ElCom open data                                                                                                                                     | Regulated tariff of the local utility, per municipality.                                                                                                                                                                                    |
+| Home price fallback            | 2026 median 27.7 Rp/kWh, ~−4% in 2027              | Swiss Confederation press release (Sept 2025); SRF (Sept 2026)                                                                                      | Used when no municipality tariff is available. Exact 2027 value: see [open questions](#open-questions).                                                                                                                                     |
+| AC efficiency (`η_AC`)         | 0.89                                               | TCS, 26 vehicles measured (Dec 2025)                                                                                                                | ~7% AC→DC conversion + ~4% battery losses.                                                                                                                                                                                                  |
+| DC efficiency (`η_DC`)         | 0.95                                               | Derived from the TCS breakdown; consistent with ADAC in-vehicle DC losses of 1–10%                                                                  | With DC, the AC→DC conversion is paid by the operator and the meter is before the car.                                                                                                                                                      |
+| Public AC price (`p_publicAC`) | 0.50 CHF/kWh (range 0.40–0.55)                     | TCS reference prices 2026                                                                                                                           | Reference price for public AC charging.                                                                                                                                                                                                     |
+| Public DC price (`p_publicDC`) | 0.59 CHF/kWh (up to 0.65)                          | TCS reference prices 2026                                                                                                                           | Reference price for public DC fast charging.                                                                                                                                                                                                |
+| Work price (`p_work`)          | 0 CHF/kWh                                          | Project decision                                                                                                                                    | Default; the user can enter their employer's price.                                                                                                                                                                                         |
+| Surcharge (`F`)                | 0 CHF/month                                        | Project decision                                                                                                                                    | Default; the user enters the surcharge asked by their landlord or condo association.                                                                                                                                                        |
+| Smart-charging reduction       | −20% vs standard home price (S3 lower bound)       | [SRF on EKZ dynamic tariffs](https://www.srf.ch/news/schweiz/dynamische-stromtarife-ekz-bieten-dynamische-tarife-an-viele-andere-firmen-noch-nicht) | Order of magnitude announced for EKZ dynamic tariffs: savings of up to about one fifth when charging in the right time slots. An announced maximum, not a measured value. Only used when the user's price is unknown; shown as an estimate. |
+| Consumption (`C`)              | **TBD — to be validated**                          | –                                                                                                                                                   | **Open question.**                                                                                                                                                                                                                          |
+
+## Known limitations
+
+- Long-trip fast charging is not separated from daily charging in V1.
+- ElCom open data has no high/low (day/night) tariff data per municipality,
+  and tariff structures differ by utility (e.g. CKW removed day/night tariffs
+  in 2025). This is why S3 uses the user's price or a range.
+- Charger purchase and installation costs are not modelled; tenants usually
+  pay a monthly surcharge (`F`) instead.
+
+## Open questions
+
+- Default vehicle consumption `C` (and its source).
+- Exact home price fallback value for 2027.
+
+## Reference test cases
+
+These cases will be the first unit tests of the engine. The home price
+0.27 CHF/kWh is an example value used for testing only. Expected values were
+computed in full precision and then rounded to 0.01 CHF; engine outputs must
+match them within a tolerance of 0.01 CHF (see [Rounding](#rounding)).
+
+### Common inputs (all cases)
+
+| Parameter                 | Value        |
+| ------------------------- | ------------ |
+| `p_home`                  | 0.27 CHF/kWh |
+| `p_work`                  | 0 CHF/kWh    |
+| `p_publicAC`              | 0.50 CHF/kWh |
+| `p_publicDC`              | 0.59 CHF/kWh |
+| `η` home, work, public AC | 0.89         |
+| `η` public DC             | 0.95         |
+
+### Case A — tenant, public charging only
+
+| Input       | Value                                          |
+| ----------- | ---------------------------------------------- |
+| `D`         | 15,000 km                                      |
+| `C`         | 17 kWh/100 km                                  |
+| Shares (S1) | home 0, work 0, public AC 0.70, public DC 0.30 |
+| Shares (S2) | home 1.00, work 0, public AC 0, public DC 0    |
+| `F`         | 0 CHF/month                                    |
+
+| Expected output          | Value             |
+| ------------------------ | ----------------- |
+| `E`                      | 2,550 kWh/year    |
+| `AnnualCost(S1)`         | 1,477.91 CHF/year |
+| `CostPer100km(S1)`       | 9.85 CHF/100 km   |
+| `EnergyCost(S2)`         | 773.60 CHF/year   |
+| `AnnualCost(S2)`         | 773.60 CHF/year   |
+| `CostPer100km(S2)`       | 5.16 CHF/100 km   |
+| `Savings(S2)`            | 704.32 CHF/year   |
+| `MaxWorthwhileSurcharge` | 58.69 CHF/month   |
+
+### Case B — tenant, mostly at work
+
+| Input       | Value                                             |
+| ----------- | ------------------------------------------------- |
+| `D`         | 12,000 km                                         |
+| `C`         | 17 kWh/100 km                                     |
+| Shares (S1) | home 0, work 0.60, public AC 0.30, public DC 0.10 |
+| Shares (S2) | home 0.40, work 0.60, public AC 0, public DC 0    |
+| `F`         | 0 CHF/month                                       |
+
+| Expected output          | Value           |
+| ------------------------ | --------------- |
+| `E`                      | 2,040 kWh/year  |
+| `AnnualCost(S1)`         | 470.51 CHF/year |
+| `CostPer100km(S1)`       | 3.92 CHF/100 km |
+| `EnergyCost(S2)`         | 247.55 CHF/year |
+| `AnnualCost(S2)`         | 247.55 CHF/year |
+| `CostPer100km(S2)`       | 2.06 CHF/100 km |
+| `Savings(S2)`            | 222.96 CHF/year |
+| `MaxWorthwhileSurcharge` | 18.58 CHF/month |
+
+### Case C — charger not worth it
+
+Same inputs as case A, except `F` = 80 CHF/month.
+
+| Expected output          | Value             |
+| ------------------------ | ----------------- |
+| `E`                      | 2,550 kWh/year    |
+| `AnnualCost(S1)`         | 1,477.91 CHF/year |
+| `CostPer100km(S1)`       | 9.85 CHF/100 km   |
+| `EnergyCost(S2)`         | 773.60 CHF/year   |
+| `AnnualCost(S2)`         | 1,733.60 CHF/year |
+| `CostPer100km(S2)`       | 11.56 CHF/100 km  |
+| `Savings(S2)`            | −255.68 CHF/year  |
+| `MaxWorthwhileSurcharge` | 58.69 CHF/month   |
+
+`F` (80) is above `MaxWorthwhileSurcharge` (58.69), so the negative savings are
+expected.

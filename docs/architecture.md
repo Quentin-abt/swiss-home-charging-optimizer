@@ -51,6 +51,8 @@ The work is split in two moments:
 The engine never fetches data itself, which keeps it deterministic and
 testable.
 
-## Related decisions
+## Related documents
 
-See [`docs/adr/`](./adr/).
+- [`calculation-model.md`](./calculation-model.md): formulas, scenarios,
+  assumptions and reference test cases of the engine.
+- [`docs/adr/`](./adr/): architecture decision records.

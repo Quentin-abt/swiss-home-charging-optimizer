@@ -81,4 +81,6 @@ test and build. Run them locally before pushing.
 - `data/`, `scripts/`: generated static datasets and the scripts producing
   them.
 - `docs/architecture.md`, `docs/adr/`: architecture overview and ADRs.
+- `docs/calculation-model.md`: the calculation model (formulas, scenarios,
+  assumptions, reference test cases). The engine must follow it exactly.
 - Next.js docs matching the installed version: `node_modules/next/dist/docs/`.
