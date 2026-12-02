@@ -77,3 +77,17 @@ export function positiveAfterRounding(
   const rounded = round(value);
   return rounded > 0 ? rounded : null;
 }
+
+/**
+ * A number with at most `maxDecimals` decimals (no trailing zeros), e.g.
+ * 8.1 -> "8,1", 0.89 -> "0,89", 15000 -> "15'000".
+ */
+export function formatDecimal(
+  value: number,
+  language: string,
+  maxDecimals = 2,
+): string {
+  return format(withoutNegativeZero(value), language, {
+    maximumFractionDigits: maxDecimals,
+  });
+}

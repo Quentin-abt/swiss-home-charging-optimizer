@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  formatDecimal,
   formatFrancs,
   formatPricePerKWh,
   formatTwoDecimals,
@@ -69,5 +70,15 @@ describe("positiveAfterRounding", () => {
     expect(positiveAfterRounding(4.9, roundToTen)).toBeNull();
     expect(positiveAfterRounding(-255.68, roundToTen)).toBeNull();
     expect(positiveAfterRounding(-0.4, Math.round)).toBeNull();
+  });
+});
+
+describe("formatDecimal (fr-CH)", () => {
+  it("drops trailing zeros and keeps up to the given decimals", () => {
+    expect(formatDecimal(8.1, "fr")).toBe("8,1");
+    expect(formatDecimal(0.89, "fr")).toBe("0,89");
+    expect(formatDecimal(15000, "fr")).toBe("15'000");
+    expect(formatDecimal(0.286465, "fr", 4)).toBe("0,2865");
+    expect(formatDecimal(70.00000000000001, "fr")).toBe("70");
   });
 });
