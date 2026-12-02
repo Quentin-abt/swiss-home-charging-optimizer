@@ -407,7 +407,7 @@ export function SimulatorForm() {
         <Button
           type="button"
           variant="link"
-          className="h-auto p-0"
+          className="h-auto p-0 underline"
           aria-expanded={preciseMode}
           onClick={togglePrecise}
         >

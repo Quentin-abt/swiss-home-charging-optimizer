@@ -49,7 +49,7 @@ export function MunicipalityField({
           <Button
             type="button"
             variant="link"
-            className="h-auto p-0"
+            className="h-auto p-0 underline"
             onClick={() => {
               onSelect(null);
               setQuery("");
