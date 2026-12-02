@@ -1,8 +1,8 @@
 # Calculation model
 
-> Status: specification for the V1 calculation engine (`src/lib/engine`).
-> The engine is not implemented yet. This document is the reference the
-> engine and its tests must follow.
+> Status: specification of the V1 calculation engine, implemented in
+> `src/lib/engine` (`calculate.ts`; default values in `constants.ts`). This
+> document is the reference: the engine and its tests must follow it.
 
 ## Purpose
 
@@ -82,19 +82,19 @@ price −20%, and is clearly labelled as an estimate (see
 
 Default values. All of them can be edited by the user.
 
-| Parameter                      | Default value                                      | Source                                                                                                                                              | Rationale                                                                                                                                                                                                                                   |
-| ------------------------------ | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| km per year (`D`)              | 15,000                                             | TCS reference value (TCS charging-loss study, Dec 2025)                                                                                             | Reference mileage used by TCS.                                                                                                                                                                                                              |
-| Home price (`p_home`)          | 2027 tariff of the user's municipality, profile H4 | ElCom open data                                                                                                                                     | Regulated tariff of the local utility, per municipality.                                                                                                                                                                                    |
-| Home price fallback            | 2026 median 27.7 Rp/kWh, ~−4% in 2027              | Swiss Confederation press release (Sept 2025); SRF (Sept 2026)                                                                                      | Used when no municipality tariff is available. Exact 2027 value: see [open questions](#open-questions).                                                                                                                                     |
-| AC efficiency (`η_AC`)         | 0.89                                               | TCS, 26 vehicles measured (Dec 2025)                                                                                                                | ~7% AC→DC conversion + ~4% battery losses.                                                                                                                                                                                                  |
-| DC efficiency (`η_DC`)         | 0.95                                               | Derived from the TCS breakdown; consistent with ADAC in-vehicle DC losses of 1–10%                                                                  | With DC, the AC→DC conversion is paid by the operator and the meter is before the car.                                                                                                                                                      |
-| Public AC price (`p_publicAC`) | 0.50 CHF/kWh (range 0.40–0.55)                     | TCS reference prices 2026                                                                                                                           | Reference price for public AC charging.                                                                                                                                                                                                     |
-| Public DC price (`p_publicDC`) | 0.59 CHF/kWh (up to 0.65)                          | TCS reference prices 2026                                                                                                                           | Reference price for public DC fast charging.                                                                                                                                                                                                |
-| Work price (`p_work`)          | 0 CHF/kWh                                          | Project decision                                                                                                                                    | Default; the user can enter their employer's price.                                                                                                                                                                                         |
-| Surcharge (`F`)                | 0 CHF/month                                        | Project decision                                                                                                                                    | Default; the user enters the surcharge asked by their landlord or condo association.                                                                                                                                                        |
-| Smart-charging reduction       | −20% vs standard home price (S3 lower bound)       | [SRF on EKZ dynamic tariffs](https://www.srf.ch/news/schweiz/dynamische-stromtarife-ekz-bieten-dynamische-tarife-an-viele-andere-firmen-noch-nicht) | Order of magnitude announced for EKZ dynamic tariffs: savings of up to about one fifth when charging in the right time slots. An announced maximum, not a measured value. Only used when the user's price is unknown; shown as an estimate. |
-| Consumption (`C`)              | **TBD — to be validated**                          | –                                                                                                                                                   | **Open question.**                                                                                                                                                                                                                          |
+| Parameter                      | Default value                                      | Source                                                                                                                                                                        | Rationale                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------------ | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| km per year (`D`)              | 15,000                                             | TCS reference value (TCS charging-loss study, Dec 2025)                                                                                                                       | Reference mileage used by TCS.                                                                                                                                                                                                                                                                                                                                                        |
+| Home price (`p_home`)          | 2027 tariff of the user's municipality, profile H4 | ElCom open data                                                                                                                                                               | Regulated tariff of the local utility, per municipality.                                                                                                                                                                                                                                                                                                                              |
+| Home price fallback            | 26.5 Rp/kWh (0.265 CHF/kWh)                        | [Swiss Confederation press release](https://www.admin.ch/de/newnsb/1miE201yRzoA): 2027 median, profile H4                                                                     | Used when no municipality tariff is available. Same profile (H4) as the municipality tariff.                                                                                                                                                                                                                                                                                          |
+| AC efficiency (`η_AC`)         | 0.89                                               | TCS, 26 vehicles measured (Dec 2025)                                                                                                                                          | ~7% AC→DC conversion + ~4% battery losses.                                                                                                                                                                                                                                                                                                                                            |
+| DC efficiency (`η_DC`)         | 0.95                                               | Derived from the TCS breakdown; consistent with ADAC in-vehicle DC losses of 1–10%                                                                                            | With DC, the AC→DC conversion is paid by the operator and the meter is before the car.                                                                                                                                                                                                                                                                                                |
+| Public AC price (`p_publicAC`) | 0.50 CHF/kWh (range 0.40–0.55)                     | TCS reference prices 2026                                                                                                                                                     | Reference price for public AC charging.                                                                                                                                                                                                                                                                                                                                               |
+| Public DC price (`p_publicDC`) | 0.59 CHF/kWh (up to 0.65)                          | TCS reference prices 2026                                                                                                                                                     | Reference price for public DC fast charging.                                                                                                                                                                                                                                                                                                                                          |
+| Work price (`p_work`)          | 0 CHF/kWh                                          | Project decision                                                                                                                                                              | Default; the user can enter their employer's price.                                                                                                                                                                                                                                                                                                                                   |
+| Surcharge (`F`)                | 0 CHF/month                                        | Project decision                                                                                                                                                              | Default; the user enters the surcharge asked by their landlord or condo association.                                                                                                                                                                                                                                                                                                  |
+| Smart-charging reduction       | −20% vs standard home price (S3 lower bound)       | [SRF on EKZ dynamic tariffs](https://www.srf.ch/news/schweiz/dynamische-stromtarife-ekz-bieten-dynamische-tarife-an-viele-andere-firmen-noch-nicht)                           | Order of magnitude announced for EKZ dynamic tariffs: savings of up to about one fifth when charging in the right time slots. An announced maximum, not a measured value. Only used when the user's price is unknown; shown as an estimate.                                                                                                                                           |
+| Consumption (`C`)              | 17 kWh/100 km                                      | [ADAC tests 2026](https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/elektroauto/stromverbrauch-elektroautos-adac-test/): 13.4 to 29.7 kWh/100 km depending on the model | Defined as the consumption shown by the on-board computer (battery side, without charging losses). There is no official Swiss average in kWh: the SFOE publishes it in petrol equivalent ([source](https://www.admin.ch/de/newnsb/Fr7Zcz8GPtKzQ6snXZAXU)). 17 kWh/100 km is consistent with the ADAC range. A starting value: the user should replace it with their own car's figure. |
 
 ## Known limitations
 
@@ -104,11 +104,6 @@ Default values. All of them can be edited by the user.
   in 2025). This is why S3 uses the user's price or a range.
 - Charger purchase and installation costs are not modelled; tenants usually
   pay a monthly surcharge (`F`) instead.
-
-## Open questions
-
-- Default vehicle consumption `C` (and its source).
-- Exact home price fallback value for 2027.
 
 ## Reference test cases
 
@@ -187,3 +182,32 @@ Same inputs as case A, except `F` = 80 CHF/month.
 
 `F` (80) is above `MaxWorthwhileSurcharge` (58.69), so the negative savings are
 expected.
+
+### Case A-S3 — smart charging, price unknown (range)
+
+Same inputs as case A (`F` = 0 CHF/month, standard home price 0.27 CHF/kWh),
+no `smartChargingPrice`. S3 is a range: `min` uses the standard home price
+−20%, `max` uses the standard home price.
+
+| Expected output    | Min             | Max             |
+| ------------------ | --------------- | --------------- |
+| `AnnualCost(S3)`   | 618.88 CHF/year | 773.60 CHF/year |
+| `CostPer100km(S3)` | 4.13 CHF/100 km | 5.16 CHF/100 km |
+| `Savings(S3)`      | 704.32 CHF/year | 859.04 CHF/year |
+
+The lowest cost gives the highest savings: savings `max` (859.04) corresponds
+to cost `min` (618.88).
+
+### Case A-S3 — smart charging, price known
+
+Same inputs as case A (`F` = 0 CHF/month), with `smartChargingPrice` =
+0.20 CHF/kWh. S3 is a single value.
+
+| Expected output    | Value           |
+| ------------------ | --------------- |
+| `AnnualCost(S3)`   | 573.03 CHF/year |
+| `CostPer100km(S3)` | 3.82 CHF/100 km |
+| `Savings(S3)`      | 904.88 CHF/year |
+
+The expected values of both S3 cases were computed independently of the
+engine code by the project owner.

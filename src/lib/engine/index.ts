@@ -1,7 +1,13 @@
 /**
  * Calculation engine: pure TypeScript, no UI or framework dependency.
- *
- * Intentionally empty for now. The calculation model will be added in a
- * later step, together with its tests.
+ * Specification: docs/calculation-model.md.
  */
-export {};
+export { calculate } from "./calculate";
+export * from "./constants";
+export type * from "./types";
+export {
+  EngineValidationError,
+  validateInputs,
+  type ValidationCode,
+  type ValidationIssue,
+} from "./validation";

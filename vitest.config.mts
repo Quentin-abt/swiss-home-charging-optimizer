@@ -1,0 +1,24 @@
+import { defineConfig } from "vitest/config";
+
+// .mts: an ES module config, as expected by Vite's native config loader.
+export default defineConfig({
+  test: {
+    // The engine is pure TypeScript: a Node environment is enough,
+    // no browser/DOM emulation needed.
+    environment: "node",
+    include: ["src/**/*.test.ts"],
+    coverage: {
+      provider: "v8",
+      include: ["src/lib/engine/**/*.ts"],
+      // Tests, test helpers and type-only files contain no logic to cover.
+      exclude: [
+        "src/lib/engine/**/*.test.ts",
+        "src/lib/engine/test-helpers.ts",
+        "src/lib/engine/types.ts",
+      ],
+      reporter: ["text", "html"],
+      // `pnpm test:coverage` fails if the engine drops below 80%.
+      thresholds: { lines: 80, functions: 80, branches: 80, statements: 80 },
+    },
+  },
+});

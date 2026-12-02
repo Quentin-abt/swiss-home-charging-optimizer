@@ -64,9 +64,11 @@ Node 24 (`.nvmrc`) and pnpm 12 (`packageManager` in `package.json`).
 - `pnpm format` / `pnpm format:check`: Prettier (write / check only)
 - `pnpm typecheck`: generate Next.js route types, then `tsc --noEmit`
 - `pnpm test` / `pnpm test:watch`: Vitest
+- `pnpm test:coverage`: Vitest with coverage; fails below 80% on
+  `src/lib/engine`
 
 CI (`.github/workflows/ci.yml`) runs install, lint, format:check, typecheck,
-test and build. Run them locally before pushing.
+test:coverage and build. Run them locally before pushing.
 
 ## Project structure
 
@@ -78,6 +80,8 @@ test and build. Run them locally before pushing.
 - `src/proxy.ts`: next-intl locale redirect (Next.js 16 name for middleware).
 - `messages/fr.json`: all UI strings, typed via `src/global.d.ts`.
 - `src/lib/engine/`: pure TypeScript calculation engine + Vitest tests.
+  `calculate.ts` (formulas), `validation.ts` (error codes, no text),
+  `constants.ts` (defaults with sources), `types.ts`.
 - `data/`, `scripts/`: generated static datasets and the scripts producing
   them.
 - `docs/architecture.md`, `docs/adr/`: architecture overview and ADRs.
