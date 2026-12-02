@@ -2,6 +2,12 @@ import { FALLBACK_HOME_PRICE, VAT_RATE } from "../engine/constants";
 import type { MunicipalityTariffs, TariffsFile } from "./types";
 
 /**
+ * Year of the tariffs used by the app (data/tariffs-<year>.json), shown in
+ * the results. Update it with the yearly data refresh (scripts/README.md).
+ */
+export const TARIFFS_YEAR = 2027;
+
+/**
  * Pure lookup functions over the tariffs data (data/tariffs-<year>.json).
  * They take the data as a parameter, so they can be tested with a small
  * fixture instead of the real file.

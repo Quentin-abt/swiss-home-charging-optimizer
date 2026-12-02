@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { type Locale, useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { use } from "react";
+import { Suspense, use } from "react";
 
 import { PageIntro } from "@/components/layout/page-intro";
+import { ResultsView } from "@/components/results/results-view";
 
 export async function generateMetadata({
   params,
@@ -23,6 +24,16 @@ export default function ResultsPage({
   // The locale was already validated in app/[locale]/layout.tsx.
   setRequestLocale(locale as Locale);
   const t = useTranslations("ResultsPage");
+  const tResults = useTranslations("Results");
 
-  return <PageIntro title={t("title")} description={t("description")} />;
+  return (
+    <>
+      <PageIntro title={t("title")} description={t("description")} />
+      {/* The results are read from the URL in the browser: the page itself
+          stays static, and Suspense shows a short message meanwhile. */}
+      <Suspense fallback={<p className="mt-6">{tResults("loading")}</p>}>
+        <ResultsView />
+      </Suspense>
+    </>
+  );
 }

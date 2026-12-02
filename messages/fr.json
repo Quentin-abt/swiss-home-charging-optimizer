@@ -31,7 +31,7 @@
   },
   "ResultsPage": {
     "title": "Résultats",
-    "description": "Bientôt : la comparaison de vos scénarios de recharge en CHF par an et en CHF pour 100 km."
+    "description": "Le coût annuel de votre recharge selon trois scénarios."
   },
   "MyRightsPage": {
     "title": "Mes droits et prochaines étapes",
@@ -149,6 +149,51 @@
     "efficiencies": {
       "ac": "Rendement AC",
       "dc": "Rendement DC"
+    }
+  },
+  "Results": {
+    "loading": "Calcul en cours…",
+    "invalidLink": "Ce lien de résultats est incomplet ou invalide.",
+    "invalidValues": "Certaines valeurs de ce lien ne sont pas valides :",
+    "toSimulator": "Faire une simulation",
+    "headline": {
+      "savings": "Avec une borne à domicile, vous économiseriez environ {amount} CHF par an.",
+      "noSavings": "Une borne à domicile ne vous ferait pas économiser dans votre situation."
+    },
+    "fallbackNotice": "Tarif de votre commune indisponible : la médiane suisse est utilisée.",
+    "scenarios": {
+      "today": "Aujourd'hui",
+      "homeCharger": "Borne à domicile",
+      "smartCharger": "Borne pilotée"
+    },
+    "card": {
+      "perYear": "{amount} CHF/an",
+      "per100km": "{amount} CHF/100 km",
+      "perYearRange": "{min} – {max} CHF/an",
+      "per100kmRange": "{min} – {max} CHF/100 km",
+      "surchargeIncluded": "Dont {amount} CHF/an de supplément pour la place équipée.",
+      "estimate": "Fourchette estimée : votre prix heures creuses ou dynamique n'est pas connu.",
+      "smartPrice": "Avec votre prix de {price} CHF/kWh TTC."
+    },
+    "chart": {
+      "title": "Coût annuel de la recharge par scénario",
+      "estimatedRange": "Fourchette estimée",
+      "cost": "Coût",
+      "tableScenario": "Scénario",
+      "tablePerYear": "CHF par an",
+      "tablePer100km": "CHF pour 100 km"
+    },
+    "argument": {
+      "title": "Argument pour votre régie",
+      "positive": "Un supplément mensuel jusqu'à {amount} CHF resterait rentable pour vous : au-delà, une borne coûterait plus cher que votre situation actuelle.",
+      "noSavings": "Une borne à domicile ne vous ferait pas économiser dans votre situation."
+    },
+    "toMyRights": "Mes droits et prochaines étapes",
+    "transparency": {
+      "elcom": "Calcul basé sur : {municipality}, {operator}, {price} CHF/kWh TTC (ElCom {year}).",
+      "fallback": "Calcul basé sur la médiane suisse : {price} CHF/kWh TTC (ElCom {year}).",
+      "user": "Calcul basé sur un prix à domicile de {price} CHF/kWh TTC (prix saisi par vous).",
+      "methodology": "Méthodologie et sources"
     }
   }
 }
