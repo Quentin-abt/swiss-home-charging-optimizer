@@ -182,3 +182,32 @@ Same inputs as case A, except `F` = 80 CHF/month.
 
 `F` (80) is above `MaxWorthwhileSurcharge` (58.69), so the negative savings are
 expected.
+
+### Case A-S3 — smart charging, price unknown (range)
+
+Same inputs as case A (`F` = 0 CHF/month, standard home price 0.27 CHF/kWh),
+no `smartChargingPrice`. S3 is a range: `min` uses the standard home price
+−20%, `max` uses the standard home price.
+
+| Expected output    | Min             | Max             |
+| ------------------ | --------------- | --------------- |
+| `AnnualCost(S3)`   | 618.88 CHF/year | 773.60 CHF/year |
+| `CostPer100km(S3)` | 4.13 CHF/100 km | 5.16 CHF/100 km |
+| `Savings(S3)`      | 704.32 CHF/year | 859.04 CHF/year |
+
+The lowest cost gives the highest savings: savings `max` (859.04) corresponds
+to cost `min` (618.88).
+
+### Case A-S3 — smart charging, price known
+
+Same inputs as case A (`F` = 0 CHF/month), with `smartChargingPrice` =
+0.20 CHF/kWh. S3 is a single value.
+
+| Expected output    | Value           |
+| ------------------ | --------------- |
+| `AnnualCost(S3)`   | 573.03 CHF/year |
+| `CostPer100km(S3)` | 3.82 CHF/100 km |
+| `Savings(S3)`      | 904.88 CHF/year |
+
+The expected values of both S3 cases were computed independently of the
+engine code by the project owner.
