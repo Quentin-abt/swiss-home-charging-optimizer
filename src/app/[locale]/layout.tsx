@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { routing } from "@/i18n/routing";
 
+import { sourceSans } from "../fonts";
 import "../globals.css";
 
 // Pre-render every page for every supported locale at build time.
@@ -42,7 +43,7 @@ export default async function LocaleLayout({
   const t = await getTranslations("Layout");
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={sourceSans.variable}>
       <body className="flex min-h-screen flex-col antialiased">
         <NextIntlClientProvider>
           {/* First focusable element: lets keyboard users skip the menu. */}

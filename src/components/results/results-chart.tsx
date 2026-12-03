@@ -81,7 +81,7 @@ export function ResultsChart({ scenarios }: { scenarios: ChartScenario[] }) {
                 name={t("estimatedRange")}
                 stackId="cost"
                 // Light theme color, so the legend swatch matches the bar.
-                fill="var(--chart-1)"
+                fill="var(--chart-range)"
                 isAnimationActive={false}
               />
             )}

@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 
 import { routing } from "@/i18n/routing";
 
+import { sourceSans } from "./fonts";
 import "./globals.css";
 
 // Fallback for URLs that never reach app/[locale] (e.g. a missing file such
@@ -11,7 +12,7 @@ export default async function GlobalNotFound() {
   const t = await getTranslations({ locale, namespace: "NotFound" });
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={sourceSans.variable}>
       <body>
         <main className="mx-auto max-w-2xl px-4 py-16">
           <h1 className="text-2xl font-bold">{t("title")}</h1>
