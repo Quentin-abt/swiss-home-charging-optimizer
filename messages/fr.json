@@ -49,7 +49,7 @@
   },
   "SimulatorPage": {
     "title": "Simulateur",
-    "description": "Décrivez votre situation : le calcul prend moins d'une minute."
+    "description": "Décrivez votre situation en quelques questions. Les valeurs proposées peuvent être modifiées."
   },
   "ResultsPage": {
     "title": "Résultats",
@@ -363,7 +363,13 @@
     },
     "submit": "Calculer",
     "errorSummary": "Certains champs sont à corriger.",
-    "errorItem": "{field} : {message}"
+    "errorItem": "{field} : {message}",
+    "sections": {
+      "home": "Votre logement",
+      "car": "Votre voiture",
+      "charging": "Votre recharge aujourd'hui",
+      "parking": "Votre place de parc"
+    }
   },
   "Validation": {
     "NOT_A_FINITE_NUMBER": "Saisissez un nombre.",
