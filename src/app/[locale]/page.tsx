@@ -1,8 +1,27 @@
+import {
+  ArrowRightIcon,
+  FileTextIcon,
+  type LucideIcon,
+  MapPinIcon,
+  ScaleIcon,
+  ShieldCheckIcon,
+} from "lucide-react";
 import { type Locale, useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { use } from "react";
+import { type ReactNode, use } from "react";
 
-import { PageIntro } from "@/components/layout/page-intro";
+import { buttonVariants } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import { TARIFFS_YEAR } from "@/lib/data/tariffs";
+import { REPOSITORY_URL } from "@/lib/site";
+
+const FEATURES: { key: "prices" | "options" | "action"; icon: LucideIcon }[] = [
+  { key: "prices", icon: MapPinIcon },
+  { key: "options", icon: ScaleIcon },
+  { key: "action", icon: FileTextIcon },
+];
+
+const linkClass = "font-medium text-primary underline underline-offset-4";
 
 // Home page: uses the default site title from the layout metadata.
 export default function HomePage({ params }: PageProps<"/[locale]">) {
@@ -11,5 +30,79 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale as Locale);
   const t = useTranslations("HomePage");
 
-  return <PageIntro title={t("title")} description={t("description")} />;
+  return (
+    <div className="space-y-16 sm:space-y-20">
+      <section className="max-w-3xl space-y-6 pt-2 sm:pt-6">
+        <h1 className="text-3xl leading-tight font-bold tracking-tight text-balance sm:text-5xl sm:leading-[1.1]">
+          {t("title")}
+        </h1>
+        <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+          {t("description")}
+        </p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+          <Link
+            href="/simulator"
+            className={buttonVariants({
+              size: "lg",
+              className: "h-12 px-6 text-base",
+            })}
+          >
+            {t("cta")}
+            <ArrowRightIcon aria-hidden />
+          </Link>
+          <Link href="/methodology" className={linkClass}>
+            {t("secondaryCta")}
+          </Link>
+        </div>
+      </section>
+
+      <section aria-labelledby="features-title" className="space-y-6">
+        <h2 id="features-title" className="text-xl font-semibold">
+          {t("featuresTitle")}
+        </h2>
+        <ul className="grid gap-4 sm:grid-cols-3 sm:gap-6">
+          {FEATURES.map(({ key, icon: Icon }) => (
+            <li
+              key={key}
+              className="space-y-3 rounded-xl border bg-card p-5 sm:p-6"
+            >
+              <span
+                aria-hidden
+                className="flex size-10 items-center justify-center rounded-lg bg-accent text-primary"
+              >
+                <Icon className="size-5" />
+              </span>
+              <h3 className="text-lg font-semibold">
+                {t(`features.${key}.title`)}
+              </h3>
+              <p className="leading-relaxed text-muted-foreground">
+                {t(`features.${key}.text`, { year: String(TARIFFS_YEAR) })}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="flex gap-3 rounded-xl bg-muted p-5 sm:p-6">
+        <ShieldCheckIcon
+          aria-hidden
+          className="mt-0.5 size-5 shrink-0 text-primary"
+        />
+        <p className="leading-relaxed">
+          {t.rich("trust", {
+            method: (chunks: ReactNode) => (
+              <Link href="/methodology" className={linkClass}>
+                {chunks}
+              </Link>
+            ),
+            code: (chunks: ReactNode) => (
+              <a href={REPOSITORY_URL} className={linkClass} rel="noreferrer">
+                {chunks}
+              </a>
+            ),
+          })}
+        </p>
+      </section>
+    </div>
+  );
 }

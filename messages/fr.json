@@ -26,8 +26,26 @@
     "reportError": "Signaler une erreur"
   },
   "HomePage": {
-    "title": "Recharger sa voiture électrique en appartement",
-    "description": "Comprenez le coût réel de votre recharge et découvrez l'option la plus avantageuse."
+    "title": "Combien vous coûte vraiment la recharge de votre voiture électrique quand vous habitez en appartement ?",
+    "description": "Comparez vos options de recharge avec les tarifs d'électricité de votre commune, et sachez quoi demander à votre régie.",
+    "cta": "Calculer mon coût",
+    "secondaryCta": "Voir la méthode",
+    "featuresTitle": "Ce que l'outil vous apporte",
+    "features": {
+      "prices": {
+        "title": "Les prix de votre commune",
+        "text": "Le tarif d'électricité {year} de votre commune et de votre gestionnaire de réseau, d'après les données ouvertes de l'ElCom."
+      },
+      "options": {
+        "title": "Toutes les options comparées",
+        "text": "Recharge publique lente ou rapide, recharge au travail, borne à domicile et recharge pilotée : en CHF par an et pour 100 km."
+      },
+      "action": {
+        "title": "Du chiffre à l'action",
+        "text": "Vos droits de locataire ou de copropriétaire, et une lettre prête à envoyer à votre régie."
+      }
+    },
+    "trust": "Gratuit, indépendant, sans inscription. Aucun compte ni base de données : vos saisies restent dans votre navigateur et dans l'adresse de la page. <method>Méthode</method> et <code>code</code> ouverts."
   },
   "SimulatorPage": {
     "title": "Simulateur",
