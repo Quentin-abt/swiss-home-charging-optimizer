@@ -91,7 +91,7 @@ src/
 messages/fr.json               # Every UI string
 data/                          # Generated datasets, e.g. tariffs-2027.json (see README)
 scripts/                       # Data-fetch scripts, run manually (see README)
-docs/                          # Architecture overview and ADRs
+docs/                          # Architecture, design system, calculation model, ADRs
 .github/workflows/ci.yml       # Lint, format, typecheck, test with coverage, build
 ```
 

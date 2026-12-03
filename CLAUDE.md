@@ -106,6 +106,9 @@ test:coverage and build. Run them locally before pushing.
 - `data/`, `scripts/`: generated static datasets (committed) and the scripts
   producing them.
 - `docs/architecture.md`, `docs/adr/`: architecture overview and ADRs.
+- `docs/design.md`: palette, color rules (one fir-green accent, amber only
+  for estimates, red only for errors), contrast ratios, typography. Check
+  WCAG AA contrast before adding a color.
 - `docs/calculation-model.md`: the calculation model (formulas, scenarios,
   assumptions, reference test cases). The engine must follow it exactly.
 - Next.js docs matching the installed version: `node_modules/next/dist/docs/`.
