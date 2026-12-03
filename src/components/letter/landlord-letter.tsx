@@ -69,7 +69,7 @@ export function LandlordLetter() {
   return (
     <section aria-labelledby="letter-title" className="space-y-6">
       <div className="space-y-2 print:hidden">
-        <h2 id="letter-title" className="text-xl font-semibold">
+        <h2 id="letter-title" className="text-2xl font-semibold tracking-tight">
           {t("title")}
         </h2>
         <p>{t("intro")}</p>

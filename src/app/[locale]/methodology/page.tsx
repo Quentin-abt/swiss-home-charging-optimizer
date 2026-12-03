@@ -78,7 +78,7 @@ function Section({
       aria-labelledby={`${id}-title`}
       className="scroll-mt-4 space-y-4"
     >
-      <h2 id={`${id}-title`} className="text-xl font-semibold">
+      <h2 id={`${id}-title`} className="text-2xl font-semibold tracking-tight">
         {title}
       </h2>
       {children}
@@ -195,7 +195,11 @@ export default function MethodologyPage({
   ];
 
   return (
-    <div className="max-w-3xl space-y-12">
+    <div
+      // Reading comfort: text lines limited to about 68 characters; the
+      // assumptions table keeps the full width.
+      className="max-w-4xl space-y-12 leading-relaxed sm:text-[1.0625rem] [&_li]:max-w-[68ch] [&_p]:max-w-[68ch]"
+    >
       <PageIntro title={t("title")} description={t("description")} />
 
       <Section id="en-bref" title={t("summary.title")}>
@@ -206,7 +210,7 @@ export default function MethodologyPage({
 
       <Section id="calcul" title={t("calculation.title")}>
         <h3 className="font-semibold">{t("calculation.inWords")}</h3>
-        <ol className="list-decimal space-y-2 pl-5">
+        <ol className="list-decimal space-y-3 pl-5 marker:font-semibold marker:text-primary">
           {(
             ["step1", "step2", "step3", "step4", "step5", "step6"] as const
           ).map((step) => (
@@ -223,7 +227,7 @@ export default function MethodologyPage({
           {t.rich("calculation.legend", { sub })}
         </p>
         <h3 className="font-semibold">{t("calculation.scenariosTitle")}</h3>
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-3 pl-5 marker:text-primary">
           <li>{t("calculation.s1")}</li>
           <li>{t("calculation.s2")}</li>
           <li>
@@ -244,7 +248,7 @@ export default function MethodologyPage({
             homePrice,
           })}
         </p>
-        <ol className="list-decimal space-y-2 pl-5">
+        <ol className="list-decimal space-y-3 pl-5 marker:font-semibold marker:text-primary">
           <li>
             {t("example.energy", {
               km: number(example.inputs.kmPerYear, 0),
@@ -360,7 +364,7 @@ export default function MethodologyPage({
       </Section>
 
       <Section id="limites" title={t("limits.title")}>
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-3 pl-5 marker:text-primary">
           {(
             [
               "longTrips",
