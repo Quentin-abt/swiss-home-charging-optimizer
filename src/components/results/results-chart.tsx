@@ -5,7 +5,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Legend,
+  Cell,
   ResponsiveContainer,
   XAxis,
   YAxis,
@@ -13,18 +13,30 @@ import {
 
 import { formatFrancs, formatTwoDecimals } from "@/lib/format/display";
 
+/** Which scenario a bar shows; decides its color. */
+export type ScenarioTone = "today" | "home" | "smart";
+
 /** One bar: a cost, or a range (min..max) for an estimate. */
 export interface ChartScenario {
   name: string;
+  tone: ScenarioTone;
   annualCost: { min: number; max: number };
   costPer100km: { min: number; max: number };
 }
 
+/** Bar colors (design tokens in globals.css). */
+const TONE_FILL: Record<ScenarioTone, string> = {
+  today: "var(--chart-today)",
+  home: "var(--chart-home)",
+  smart: "var(--chart-smart)",
+};
+
 /**
- * Bar chart of the annual cost of each scenario. A range is drawn as a solid
- * bar up to the minimum plus a light segment up to the maximum ("estimated
- * range"). The SVG is hidden from screen readers; the same figures are given
- * in a table that only screen readers see.
+ * Bar chart of the annual cost of each scenario: grey for today, accent for
+ * the home charger, light accent for smart charging. An estimated range is a
+ * solid bar up to the minimum plus an amber segment up to the maximum,
+ * separated by a white line so it does not rely on color alone. The SVG is
+ * hidden from screen readers; the same figures are in a table they can read.
  */
 export function ResultsChart({ scenarios }: { scenarios: ChartScenario[] }) {
   const t = useTranslations("Results.chart");
@@ -33,6 +45,7 @@ export function ResultsChart({ scenarios }: { scenarios: ChartScenario[] }) {
 
   const data = scenarios.map((s) => ({
     name: s.name,
+    tone: s.tone,
     cost: s.annualCost.min,
     range: s.annualCost.max - s.annualCost.min,
   }));
@@ -46,9 +59,9 @@ export function ResultsChart({ scenarios }: { scenarios: ChartScenario[] }) {
       : format(value.min);
 
   return (
-    <figure className="space-y-2">
-      <figcaption className="font-medium">{t("title")}</figcaption>
-      <div aria-hidden className="h-64 w-full">
+    <figure className="space-y-3">
+      <figcaption className="text-lg font-semibold">{t("title")}</figcaption>
+      <div aria-hidden className="h-64 w-full sm:h-72">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={data}
@@ -58,45 +71,52 @@ export function ResultsChart({ scenarios }: { scenarios: ChartScenario[] }) {
             <XAxis
               dataKey="name"
               tickLine={false}
+              axisLine={{ stroke: "var(--input)" }}
               // Show every label, wrapped on two lines on small screens.
               interval={0}
-              tick={{ fontSize: 12, width: 80 }}
-              height={40}
+              tick={{ fontSize: 13, width: 80, fill: "var(--foreground)" }}
+              height={44}
             />
             <YAxis
               tickLine={false}
+              axisLine={false}
+              tick={{ fontSize: 13, fill: "var(--muted-foreground)" }}
               tickFormatter={(value: number) => formatFrancs(value, language)}
               width={56}
             />
             <Bar
               dataKey="cost"
-              name={t("cost")}
               stackId="cost"
-              fill="var(--primary)"
               isAnimationActive={false}
-            />
+              radius={hasRange ? 0 : [4, 4, 0, 0]}
+            >
+              {data.map((d) => (
+                <Cell key={d.name} fill={TONE_FILL[d.tone]} />
+              ))}
+            </Bar>
             {hasRange && (
               <Bar
                 dataKey="range"
-                name={t("estimatedRange")}
                 stackId="cost"
-                // Light theme color, so the legend swatch matches the bar.
                 fill="var(--chart-range)"
+                stroke="var(--background)"
+                strokeWidth={2}
                 isAnimationActive={false}
-              />
-            )}
-            {hasRange && (
-              <Legend
-                // Legend text in the normal text color (Recharts uses the bar
-                // color by default, too pale for the light segment).
-                formatter={(value: string) => (
-                  <span className="text-foreground">{value}</span>
-                )}
+                radius={[4, 4, 0, 0]}
               />
             )}
           </BarChart>
         </ResponsiveContainer>
       </div>
+      {hasRange && (
+        <p
+          aria-hidden
+          className="flex items-center gap-2 text-sm text-muted-foreground"
+        >
+          <span className="inline-block size-3 rounded-sm bg-chart-range" />
+          {t("estimatedRange")}
+        </p>
+      )}
       <table className="sr-only">
         <caption>{t("title")}</caption>
         <thead>

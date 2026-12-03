@@ -1,17 +1,14 @@
 "use client";
 
+import { ArrowRightIcon, EyeOffIcon, InfoIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
+import type { ReactNode } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { TARIFFS_YEAR } from "@/lib/data/tariffs";
 import { calculate } from "@/lib/engine/calculate";
 import type { EngineResult, ScenarioResult } from "@/lib/engine/types";
@@ -28,6 +25,13 @@ import {
 } from "@/lib/format/display";
 
 import { type ChartScenario, ResultsChart } from "./results-chart";
+
+/** Top border color of each scenario card, matching the chart colors. */
+const TONE_BORDER: Record<ChartScenario["tone"], string> = {
+  today: "border-t-chart-today",
+  home: "border-t-chart-home",
+  smart: "border-t-chart-smart",
+};
 
 /** Keys of the "Fields" message namespace. */
 type FieldLabelKey = Parameters<
@@ -134,16 +138,19 @@ function Results({
   const scenarios: (ChartScenario & { notes: string[] })[] = [
     {
       name: t("scenarios.today"),
+      tone: "today",
       ...single(currentSituation),
       notes: [],
     },
     {
       name: t("scenarios.homeCharger"),
+      tone: "home",
       ...single(homeChargerStandard),
       notes: surchargeNote ? [surchargeNote] : [],
     },
     {
       name: t("scenarios.smartCharger"),
+      tone: "smart",
       ...smart,
       notes: [
         homeChargerSmart.kind === "exact" &&
@@ -159,29 +166,58 @@ function Results({
 
   const homePriceText = formatPricePerKWh(assumptions.prices.home, language);
 
+  const isRange = (s: ChartScenario) => s.annualCost.max > s.annualCost.min;
+
   return (
-    <div className="mt-6 space-y-8">
-      <div className="space-y-2">
-        <p className="text-xl font-semibold">
+    <div className="mt-8 space-y-10">
+      <div className="space-y-4">
+        {/* The main figure: the clearest number on the page. */}
+        <p className="max-w-3xl text-2xl leading-snug font-semibold tracking-tight text-balance sm:text-4xl sm:leading-tight">
           {savings !== null
-            ? t("headline.savings", { amount: francs(savings) })
+            ? t.rich("headline.savings", {
+                amount: francs(savings),
+                highlight: (chunks: ReactNode) => (
+                  <span className="whitespace-nowrap text-primary tabular-nums">
+                    {chunks}
+                  </span>
+                ),
+              })
             : t("headline.noSavings")}
         </p>
         {homePrice.source === "fallback" && (
-          <p className="text-sm text-muted-foreground">{t("fallbackNotice")}</p>
+          <p className="flex max-w-3xl gap-2 rounded-lg border border-estimate-border bg-estimate p-3 text-sm text-estimate-foreground">
+            <InfoIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+            {t("fallbackNotice")}
+          </p>
         )}
       </div>
 
       <ul className="grid gap-4 sm:grid-cols-3">
         {scenarios.map((s) => (
           <li key={s.name}>
-            <Card className="h-full">
-              <CardHeader>
+            <Card
+              className={cn(
+                "h-full gap-3 border-t-4 py-5",
+                TONE_BORDER[s.tone],
+                s.tone === "home" && "border-primary bg-accent",
+              )}
+            >
+              <CardHeader className="px-5">
                 <CardTitle>
-                  <h2>{s.name}</h2>
+                  <h2 className="text-base font-semibold">{s.name}</h2>
                 </CardTitle>
-                <CardDescription>
-                  {s.annualCost.max > s.annualCost.min
+              </CardHeader>
+              <CardContent className="space-y-1.5 px-5">
+                <p className="text-3xl font-bold tracking-tight tabular-nums">
+                  {isRange(s)
+                    ? t("card.perYearRange", {
+                        min: francs(s.annualCost.min),
+                        max: francs(s.annualCost.max),
+                      })
+                    : t("card.perYear", { amount: francs(s.annualCost.min) })}
+                </p>
+                <p className="text-muted-foreground tabular-nums">
+                  {isRange(s)
                     ? t("card.per100kmRange", {
                         min: twoDecimals(s.costPer100km.min),
                         max: twoDecimals(s.costPer100km.max),
@@ -189,19 +225,14 @@ function Results({
                     : t("card.per100km", {
                         amount: twoDecimals(s.costPer100km.min),
                       })}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                <p className="text-2xl font-bold">
-                  {s.annualCost.max > s.annualCost.min
-                    ? t("card.perYearRange", {
-                        min: francs(s.annualCost.min),
-                        max: francs(s.annualCost.max),
-                      })
-                    : t("card.perYear", { amount: francs(s.annualCost.min) })}
                 </p>
+                {isRange(s) && (
+                  <p className="inline-block rounded-full border border-estimate-border bg-estimate px-2.5 py-0.5 text-xs font-medium text-estimate-foreground">
+                    {t("card.estimateBadge")}
+                  </p>
+                )}
                 {s.notes.map((note) => (
-                  <p key={note} className="text-sm text-muted-foreground">
+                  <p key={note} className="pt-1 text-sm text-muted-foreground">
                     {note}
                   </p>
                 ))}
@@ -213,11 +244,20 @@ function Results({
 
       <ResultsChart scenarios={scenarios} />
 
-      <section aria-labelledby="limit-title" className="rounded-md border p-4">
-        <h2 id="limit-title" className="font-semibold">
-          {t("negotiationLimit.title")}
-        </h2>
-        <p className="mt-2">
+      <section
+        aria-labelledby="limit-title"
+        className="max-w-3xl rounded-xl border-2 border-foreground/80 p-5 sm:p-6"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="limit-title" className="text-lg font-semibold">
+            {t("negotiationLimit.title")}
+          </h2>
+          <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
+            <EyeOffIcon aria-hidden className="size-4" />
+            {t("negotiationLimit.private")}
+          </span>
+        </div>
+        <p className="mt-3 text-lg leading-relaxed">
           {maxSurcharge !== null
             ? t("negotiationLimit.positive", { amount: francs(maxSurcharge) })
             : t("negotiationLimit.noSavings")}
@@ -233,12 +273,16 @@ function Results({
             annualSavings: savings ?? undefined,
           }),
         }}
-        className={buttonVariants({ size: "lg" })}
+        className={buttonVariants({
+          size: "lg",
+          className: "h-12 w-full px-6 text-base sm:w-auto",
+        })}
       >
         {t("toMyRights")}
+        <ArrowRightIcon aria-hidden />
       </Link>
 
-      <p className="text-sm text-muted-foreground">
+      <p className="max-w-3xl border-t pt-6 text-sm leading-relaxed text-muted-foreground">
         {homePrice.source === "user"
           ? t("transparency.user", { price: homePriceText })
           : homePrice.source === "fallback"

@@ -411,7 +411,7 @@
     "invalidValues": "Certaines valeurs de ce lien ne sont pas valides :",
     "toSimulator": "Faire une simulation",
     "headline": {
-      "savings": "Avec une borne à domicile, vous économiseriez environ {amount} CHF par an.",
+      "savings": "Avec une borne à domicile, vous économiseriez environ <highlight>{amount} CHF</highlight> par an.",
       "noSavings": "Une borne à domicile ne vous ferait pas économiser dans votre situation."
     },
     "fallbackNotice": "Tarif de votre commune indisponible : la médiane suisse est utilisée.",
@@ -427,12 +427,12 @@
       "per100kmRange": "{min} – {max} CHF/100 km",
       "surchargeIncluded": "Dont {amount} CHF/an de supplément pour la place équipée.",
       "estimate": "Fourchette estimée : votre prix heures creuses ou dynamique n'est pas connu.",
-      "smartPrice": "Avec votre prix de {price} CHF/kWh TTC."
+      "smartPrice": "Avec votre prix de {price} CHF/kWh TTC.",
+      "estimateBadge": "Estimation"
     },
     "chart": {
       "title": "Coût annuel de la recharge par scénario",
       "estimatedRange": "Fourchette estimée",
-      "cost": "Coût",
       "tableScenario": "Scénario",
       "tablePerYear": "CHF par an",
       "tablePer100km": "CHF pour 100 km"
@@ -447,7 +447,8 @@
     "negotiationLimit": {
       "title": "Votre limite pour négocier",
       "positive": "Au-delà de {amount} CHF par mois de supplément, la borne ne vous ferait plus économiser. Gardez ce chiffre pour vous.",
-      "noSavings": "Une borne à domicile ne vous ferait pas économiser dans votre situation."
+      "noSavings": "Une borne à domicile ne vous ferait pas économiser dans votre situation.",
+      "private": "Pour vous seulement"
     }
   },
   "Letter": {
