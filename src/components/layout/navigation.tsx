@@ -26,8 +26,9 @@ export function Navigation() {
           aria-current={isActive ? "page" : undefined}
           onClick={() => setIsOpen(false)}
           className={cn(
-            "block rounded-md px-3 py-2 text-sm font-medium hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-            isActive && "bg-accent font-semibold underline underline-offset-4",
+            "block rounded-md px-3 py-2 text-[0.95rem] font-medium text-foreground hover:bg-accent",
+            isActive &&
+              "font-semibold text-primary underline decoration-2 underline-offset-[6px]",
           )}
         >
           {t(labelKey)}
@@ -53,7 +54,7 @@ export function Navigation() {
       <ul
         id="mobile-menu"
         hidden={!isOpen}
-        className="absolute inset-x-0 top-full border-b bg-background px-4 py-2 md:hidden"
+        className="absolute inset-x-0 top-full z-20 border-b bg-background px-4 py-2 shadow-sm md:hidden"
       >
         {links}
       </ul>

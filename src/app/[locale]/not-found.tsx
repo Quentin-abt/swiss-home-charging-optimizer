@@ -12,7 +12,7 @@ export default function NotFound() {
       <PageIntro title={t("title")} description={t("description")} />
       <Link
         href="/"
-        className="mt-6 inline-block rounded-md underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        className="mt-6 inline-block rounded-md underline underline-offset-4"
       >
         {t("backHome")}
       </Link>

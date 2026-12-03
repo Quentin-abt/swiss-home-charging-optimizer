@@ -19,7 +19,11 @@
   },
   "Footer": {
     "tagline": "Outil gratuit et indépendant pour comprendre le coût de la recharge en appartement en Suisse.",
-    "status": "Projet en cours de développement."
+    "status": "Projet en cours de développement.",
+    "linksLabel": "Liens utiles",
+    "methodology": "Méthodologie et sources",
+    "code": "Code source (GitHub)",
+    "reportError": "Signaler une erreur"
   },
   "HomePage": {
     "title": "Recharger sa voiture électrique en appartement",
