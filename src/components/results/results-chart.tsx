@@ -1,15 +1,8 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-} from "recharts";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 
 import { formatFrancs, formatTwoDecimals } from "@/lib/format/display";
 
@@ -24,12 +17,16 @@ export interface ChartScenario {
   costPer100km: { min: number; max: number };
 }
 
-/** Bar colors (design tokens in globals.css). */
-const TONE_FILL: Record<ScenarioTone, string> = {
-  today: "var(--chart-today)",
-  home: "var(--chart-home)",
-  smart: "var(--chart-smart)",
-};
+/**
+ * Recharts is the heaviest part of the page (about 110 KB compressed). It is
+ * only loaded when the chart enters the screen, in a box of fixed height:
+ * the figures appear first, the first load stays light on mobile (where the
+ * chart is below the cards), and nothing moves when the bars appear.
+ */
+const ChartBars = dynamic(
+  () => import("./chart-bars").then((module) => module.ChartBars),
+  { ssr: false },
+);
 
 /**
  * Bar chart of the annual cost of each scenario: grey for today, accent for
@@ -42,6 +39,24 @@ export function ResultsChart({ scenarios }: { scenarios: ChartScenario[] }) {
   const t = useTranslations("Results.chart");
   const language = useLocale();
   const hasRange = scenarios.some((s) => s.annualCost.max > s.annualCost.min);
+
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [isNearScreen, setIsNearScreen] = useState(false);
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsNearScreen(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px" },
+    );
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
 
   const data = scenarios.map((s) => ({
     name: s.name,
@@ -61,52 +76,8 @@ export function ResultsChart({ scenarios }: { scenarios: ChartScenario[] }) {
   return (
     <figure className="space-y-3">
       <figcaption className="text-lg font-semibold">{t("title")}</figcaption>
-      <div aria-hidden className="h-64 w-full sm:h-72">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart
-            data={data}
-            margin={{ top: 8, right: 8, bottom: 8, left: 8 }}
-          >
-            <CartesianGrid vertical={false} stroke="var(--border)" />
-            <XAxis
-              dataKey="name"
-              tickLine={false}
-              axisLine={{ stroke: "var(--input)" }}
-              // Show every label, wrapped on two lines on small screens.
-              interval={0}
-              tick={{ fontSize: 13, width: 80, fill: "var(--foreground)" }}
-              height={44}
-            />
-            <YAxis
-              tickLine={false}
-              axisLine={false}
-              tick={{ fontSize: 13, fill: "var(--muted-foreground)" }}
-              tickFormatter={(value: number) => formatFrancs(value, language)}
-              width={56}
-            />
-            <Bar
-              dataKey="cost"
-              stackId="cost"
-              isAnimationActive={false}
-              radius={hasRange ? 0 : [4, 4, 0, 0]}
-            >
-              {data.map((d) => (
-                <Cell key={d.name} fill={TONE_FILL[d.tone]} />
-              ))}
-            </Bar>
-            {hasRange && (
-              <Bar
-                dataKey="range"
-                stackId="cost"
-                fill="var(--chart-range)"
-                stroke="var(--background)"
-                strokeWidth={2}
-                isAnimationActive={false}
-                radius={[4, 4, 0, 0]}
-              />
-            )}
-          </BarChart>
-        </ResponsiveContainer>
+      <div ref={boxRef} aria-hidden className="h-64 w-full sm:h-72">
+        {isNearScreen && <ChartBars data={data} />}
       </div>
       {hasRange && (
         <p

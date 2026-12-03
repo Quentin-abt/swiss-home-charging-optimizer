@@ -31,7 +31,11 @@ export default function ResultsPage({
       <PageIntro title={t("title")} description={t("description")} />
       {/* The results are read from the URL in the browser: the page itself
           stays static, and Suspense shows a short message meanwhile. */}
-      <Suspense fallback={<p className="mt-6">{tResults("loading")}</p>}>
+      <Suspense
+        // Reserves the screen height while the results are computed in the
+        // browser, so the footer does not jump (layout shift).
+        fallback={<p className="mt-8 min-h-svh">{tResults("loading")}</p>}
+      >
         <ResultsView />
       </Suspense>
     </>
