@@ -83,23 +83,25 @@ export function MunicipalityField({
             disabled={!tariffs}
             aria-describedby="municipality-help"
           />
-          {tariffs && query.trim() !== "" && (
-            <CommandList>
+          {/* The list is always rendered (empty until the user types), so the
+              input's aria-controls always points to an existing element. */}
+          <CommandList>
+            {tariffs && query.trim() !== "" && (
               <CommandEmpty>{t("noResult")}</CommandEmpty>
-              {results.map((municipality) => (
-                <CommandItem
-                  key={municipality.bfs}
-                  value={String(municipality.bfs)}
-                  onSelect={() => onSelect(municipality)}
-                >
-                  {t("option", {
-                    name: municipality.name,
-                    canton: municipality.canton,
-                  })}
-                </CommandItem>
-              ))}
-            </CommandList>
-          )}
+            )}
+            {results.map((municipality) => (
+              <CommandItem
+                key={municipality.bfs}
+                value={String(municipality.bfs)}
+                onSelect={() => onSelect(municipality)}
+              >
+                {t("option", {
+                  name: municipality.name,
+                  canton: municipality.canton,
+                })}
+              </CommandItem>
+            ))}
+          </CommandList>
         </Command>
       )}
       <p id="municipality-help" className="text-sm text-muted-foreground">
