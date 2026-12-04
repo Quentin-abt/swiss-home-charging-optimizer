@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 
+import { LanguageSwitcher } from "./language-switcher";
 import { Navigation } from "./navigation";
 
 export function Header() {
@@ -24,7 +25,11 @@ export function Header() {
           </span>
           <span className="leading-tight">{t("brand")}</span>
         </Link>
-        <Navigation />
+        {/* Same order on screen and for the keyboard: languages, then menu. */}
+        <div className="flex items-center gap-1 md:gap-3">
+          <LanguageSwitcher className="md:border-r md:pr-3" />
+          <Navigation />
+        </div>
       </div>
     </header>
   );

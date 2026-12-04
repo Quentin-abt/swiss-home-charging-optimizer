@@ -6,7 +6,8 @@
   "Layout": {
     "skipToContent": "Zum Hauptinhalt springen",
     "brand": "Swiss Home Charging Optimizer",
-    "brandHomeLabel": "Swiss Home Charging Optimizer, zurück zur Startseite"
+    "brandHomeLabel": "Swiss Home Charging Optimizer, zurück zur Startseite",
+    "languageSwitcher": "Sprache"
   },
   "Navigation": {
     "label": "Hauptnavigation",
