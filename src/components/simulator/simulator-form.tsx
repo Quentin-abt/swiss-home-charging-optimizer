@@ -49,9 +49,16 @@ import {
   fieldLabelKey,
   parseDecimal,
   parseOptionalDecimal,
+  parseOptionalWholeNumber,
+  parseWholeNumber,
 } from "@/lib/form/fields";
 import { type HomePriceSource, toSearchParams } from "@/lib/form/url-params";
-import { formatPricePerKWh } from "@/lib/format/display";
+import {
+  isOutsidePlausibleRange,
+  PLAUSIBLE_RANGES,
+  type PlausibleField,
+} from "@/lib/form/plausibility";
+import { formatDecimal, formatPricePerKWh } from "@/lib/format/display";
 
 import { MunicipalityField } from "./municipality-field";
 import { NumberField } from "./number-field";
@@ -156,6 +163,18 @@ export function SimulatorForm() {
     return issue ? tValidation(issue.code) : undefined;
   };
 
+  // Non-blocking warning for an unusual value (e.g. a missing zero).
+  const plausibilityWarning = (
+    field: PlausibleField,
+    value: number,
+  ): string | undefined =>
+    isOutsidePlausibleRange(field, value)
+      ? t(`plausibility.${field}`, {
+          min: formatDecimal(PLAUSIBLE_RANGES[field].min, language, 0),
+          max: formatDecimal(PLAUSIBLE_RANGES[field].max, language, 0),
+        })
+      : undefined;
+
   const togglePrecise = () => {
     if (!preciseMode) {
       // Start the precise split from the current simple answers.
@@ -193,7 +212,7 @@ export function SimulatorForm() {
         : "fallback";
 
     const inputs: UserInputs = {
-      kmPerYear: parseDecimal(km),
+      kmPerYear: parseWholeNumber(km),
       consumptionKWhPer100km: parseDecimal(consumption),
       shares: preciseMode
         ? sharesFromPercentages({
@@ -203,7 +222,7 @@ export function SimulatorForm() {
             publicDC: parseDecimal(precise.publicDC),
           })
         : sharesFromAnswers(work, publicType),
-      monthlySurcharge: parseOptionalDecimal(surcharge) ?? 0,
+      monthlySurcharge: parseOptionalWholeNumber(surcharge) ?? 0,
       smartChargingPrice: parseOptionalDecimal(smartPrice),
     };
     const assumptions: Assumptions = {
@@ -348,6 +367,7 @@ export function SimulatorForm() {
           value={km}
           onChange={setKm}
           error={errorFor("kmPerYear")}
+          warning={plausibilityWarning("kmPerYear", parseWholeNumber(km))}
         />
         <NumberField
           id="consumption"
@@ -357,6 +377,10 @@ export function SimulatorForm() {
           value={consumption}
           onChange={setConsumption}
           error={errorFor("consumptionKWhPer100km")}
+          warning={plausibilityWarning(
+            "consumptionKWhPer100km",
+            parseDecimal(consumption),
+          )}
         />
       </FormSection>
 

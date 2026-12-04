@@ -6,7 +6,8 @@
   "Layout": {
     "skipToContent": "Aller au contenu principal",
     "brand": "Swiss Home Charging Optimizer",
-    "brandHomeLabel": "Swiss Home Charging Optimizer, retour à l'accueil"
+    "brandHomeLabel": "Swiss Home Charging Optimizer, retour à l'accueil",
+    "languageSwitcher": "Langue"
   },
   "Navigation": {
     "label": "Navigation principale",
@@ -125,7 +126,7 @@
     },
     "sources": {
       "title": "Sources",
-      "federalCouncil": "Conseil fédéral : « Bundesrat will Zugang zu Ladeinfrastruktur zu Hause verbessern », communiqué du 19 juin 2026 (en allemand)",
+      "federalCouncil": "Conseil fédéral : « Le Conseil fédéral souhaite améliorer l’accès aux infrastructures de recharge à domicile », communiqué du 19 juin 2026",
       "draftLaw": "Projet de modification de la loi sur l'énergie mis en consultation (PDF, en allemand)",
       "lawch2026": "law.ch : « Elektrofahrzeug-Ladeinfrastruktur zu Hause: Bundesrat will Zugang verbessern », 29 juin 2026 (en allemand)",
       "lawchTenants": "law.ch : « E-Ladestationen als neues Streitthema, Teil 1 – Installation einer E-Ladestation in Mehrfamilien-Miethäusern », octobre 2018 (en allemand)",
@@ -326,20 +327,21 @@
       "intro": "Toutes les sources ont été consultées et vérifiées en décembre 2026. La plupart sont en allemand.",
       "elcom": "ElCom : « Strompreise Schweiz », tarifs d'électricité par commune",
       "dataReadme": "Nos données : tarifs {year} par commune et leur documentation (GitHub)",
-      "tariffs2027": "Confédération : « Leicht sinkende Strompreise 2027 », communiqué du 8 septembre 2026",
+      "tariffs2027": "Confédération : « Légère baisse des prix de l’électricité en 2027 », communiqué du 8 septembre 2026",
       "tcsLosses": "TCS : « Elektroautos: 11 Prozent der Energie geht schon vor der Fahrt verloren », communiqué du 9 décembre 2025",
       "tcsPrices": "TCS : « Elektroauto unterwegs günstig laden: Die wichtigsten Spartipps für Pendler und Ferienreisen » (prix de référence, état février 2026)",
       "tcsNoWallbox": "TCS : « E-Auto ohne eigene Wallbox: Machbar oder unmöglich? », communiqué du 19 mars 2026 (PDF)",
       "srf": "SRF : « EKZ bieten neu dynamische Stromtarife an – viele andere noch nicht »",
       "adacLosses": "ADAC : « Ladeverluste beim Elektroauto: So viel Strom geht beim Laden verloren »",
       "adacConsumption": "ADAC : « ADAC Elektroauto Test (2026): Reichweite & Verbrauch im Vergleich »",
-      "sfoe": "Confédération (OFEN) : « Importeure neuer Fahrzeuge senken CO2-Emissionen deutlich »"
+      "sfoe": "Confédération (OFEN) : « Les émissions de CO2 des importateurs de véhicules neufs diminuent nettement »"
     },
     "transparency": {
       "title": "Transparence",
       "openCode": "Le code est ouvert : le code source de l'outil est public, sous licence MIT. <link>Voir le code sur GitHub</link>.",
       "reportError": "Vous avez repéré une valeur fausse ou une source dépassée ? <link>Signalez une erreur sur GitHub</link> (un compte GitHub est nécessaire).",
-      "analytics": "Statistiques de visite : nous comptons les pages vues de façon anonyme, sans cookies et sans les valeurs que vous saisissez (elles sont retirées des adresses avant tout envoi)."
+      "analytics": "Statistiques de visite : nous comptons les pages vues de façon anonyme, sans cookies et sans les valeurs que vous saisissez (elles sont retirées des adresses avant tout envoi).",
+      "languageCookie": "Le site utilise un seul cookie : il mémorise la langue que vous avez choisie."
     },
     "updatedAt": "Dernière mise à jour : {date}",
     "metaDescription": "Les formules, les hypothèses, les données ElCom et les sources du simulateur, expliquées simplement."
@@ -373,6 +375,10 @@
       "label": "Consommation affichée par la voiture",
       "unit": "kWh/100 km",
       "help": "Visible dans l'ordinateur de bord."
+    },
+    "plausibility": {
+      "kmPerYear": "Valeur inhabituelle : la plage habituelle va de {min} à {max} km par an. Vérifiez votre saisie, le calcul reste possible.",
+      "consumptionKWhPer100km": "Valeur inhabituelle : la plage habituelle va de {min} à {max} kWh/100 km. Vérifiez votre saisie, le calcul reste possible."
     },
     "chargingToday": {
       "legend": "Où rechargez-vous aujourd'hui ?",

@@ -17,6 +17,7 @@ import { Container, PageSection } from "@/components/layout/container";
 import { CallToActionBand } from "@/components/layout/cta-band";
 import { IconBadge } from "@/components/layout/icon-badge";
 import { buttonVariants } from "@/components/ui/button";
+import { LOCALE_SETTINGS } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { TARIFFS_YEAR } from "@/lib/data/tariffs";
 import {
@@ -45,7 +46,8 @@ export async function generateMetadata({
   });
   // The home page keeps the site title (no "Page · Site" template).
   return pageMetadata({
-    path: `/${locale}`,
+    locale: locale as Locale,
+    path: "",
     siteName: t("title"),
     description: t("description"),
   });
@@ -82,7 +84,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
     name: tSite("title"),
     description: tSite("description"),
     url: `${siteUrl()}/${locale}`,
-    language: locale,
+    language: LOCALE_SETTINGS[locale as Locale].tag,
   });
 
   // Example result: reference case A, computed by the engine.

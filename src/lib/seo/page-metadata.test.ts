@@ -1,13 +1,29 @@
 import { describe, expect, it } from "vitest";
 
+import { LOCALE_SETTINGS } from "../../i18n/locales";
+import { routing } from "../../i18n/routing";
+
 import { siteUrl } from "../site";
-import { pageMetadata } from "./page-metadata";
+import { languageAlternates, pageMetadata } from "./page-metadata";
+
+describe("languageAlternates", () => {
+  it("maps each locale's hreflang tag to the page, plus x-default", () => {
+    const alternates = languageAlternates("/simulator");
+    for (const locale of routing.locales) {
+      expect(alternates[LOCALE_SETTINGS[locale].tag]).toBe(
+        `/${locale}/simulator`,
+      );
+    }
+    expect(alternates["x-default"]).toBe(`/${routing.defaultLocale}/simulator`);
+  });
+});
 
 describe("pageMetadata", () => {
   it("sets the title, description, canonical URL and full share card", () => {
     expect(
       pageMetadata({
-        path: "/fr/simulator",
+        locale: "fr",
+        path: "/simulator",
         siteName: "Site",
         title: "Simulateur",
         description: "D",
@@ -15,7 +31,10 @@ describe("pageMetadata", () => {
     ).toEqual({
       title: "Simulateur",
       description: "D",
-      alternates: { canonical: "/fr/simulator" },
+      alternates: {
+        canonical: "/fr/simulator",
+        languages: languageAlternates("/simulator"),
+      },
       openGraph: {
         type: "website",
         locale: "fr_CH",
@@ -34,18 +53,20 @@ describe("pageMetadata", () => {
 
   it("keeps the site title when no page title is given (home)", () => {
     const metadata = pageMetadata({
-      path: "/fr",
+      locale: "fr",
+      path: "",
       siteName: "Site",
       description: "D",
     });
     expect(metadata.title).toBeUndefined();
-    expect(metadata.alternates).toEqual({ canonical: "/fr" });
+    expect(metadata.alternates?.canonical).toBe("/fr");
   });
 
   it("asks search engines not to index a page", () => {
     expect(
       pageMetadata({
-        path: "/fr/results",
+        locale: "fr",
+        path: "/results",
         siteName: "Site",
         title: "R",
         description: "D",

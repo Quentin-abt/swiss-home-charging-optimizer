@@ -2,9 +2,9 @@
  * Display formatting. The engine works in full precision; values are rounded
  * here, only for display (docs/calculation-model.md, "Rounding").
  *
- * Numbers use the Swiss conventions of the UI language: for French, the
- * fr-CH locale gives "1'478" (apostrophe as thousands separator) and "9,85"
- * (comma as decimal separator). Units (CHF, CHF/100 km…) live in the
+ * Numbers use the Swiss conventions of the UI language: "1'478" (apostrophe
+ * as thousands separator) everywhere, with "9,85" in French (fr-CH) and
+ * "9.85" in German and English (de-CH, en-CH). Units (CHF, CHF/100 km…) live in the
  * translated messages, not here.
  *
  * The thousands separator is fixed: locale data differs between JavaScript
@@ -27,7 +27,7 @@ function format(
     .join("");
 }
 
-/** UI language -> Swiss number locale ("fr" -> "fr-CH", later "de" -> "de-CH"). */
+/** UI language -> Swiss number and date locale ("de" -> "de-CH"). */
 export function swissLocale(language: string): string {
   return `${language}-CH`;
 }

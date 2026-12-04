@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { SiteAnalytics } from "@/components/layout/analytics";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { LOCALE_SETTINGS } from "@/i18n/locales";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
 
@@ -47,7 +48,7 @@ export default async function LocaleLayout({
   const t = await getTranslations("Layout");
 
   return (
-    <html lang={locale} className={sourceSans.variable}>
+    <html lang={LOCALE_SETTINGS[locale].tag} className={sourceSans.variable}>
       <body className="flex min-h-screen flex-col antialiased">
         <NextIntlClientProvider>
           {/* First focusable element: lets keyboard users skip the menu. */}

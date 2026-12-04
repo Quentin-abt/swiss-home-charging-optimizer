@@ -88,27 +88,31 @@ export function ResultsChart({ scenarios }: { scenarios: ChartScenario[] }) {
           {t("estimatedRange")}
         </p>
       )}
-      <table className="sr-only">
-        <caption>{t("title")}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{t("tableScenario")}</th>
-            <th scope="col">{t("tablePerYear")}</th>
-            <th scope="col">{t("tablePer100km")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {scenarios.map((s) => (
-            <tr key={s.name}>
-              <th scope="row">{s.name}</th>
-              <td>{range(s.annualCost, (n) => formatFrancs(n, language))}</td>
-              <td>
-                {range(s.costPer100km, (n) => formatTwoDecimals(n, language))}
-              </td>
+      {/* sr-only on the wrapper, not the table: a table ignores the 1 px
+          width and, with long (German) labels, widened the page. */}
+      <div className="sr-only">
+        <table>
+          <caption>{t("title")}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t("tableScenario")}</th>
+              <th scope="col">{t("tablePerYear")}</th>
+              <th scope="col">{t("tablePer100km")}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {scenarios.map((s) => (
+              <tr key={s.name}>
+                <th scope="row">{s.name}</th>
+                <td>{range(s.annualCost, (n) => formatFrancs(n, language))}</td>
+                <td>
+                  {range(s.costPer100km, (n) => formatTwoDecimals(n, language))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

@@ -1,0 +1,548 @@
+{
+  "Metadata": {
+    "title": "Swiss Home Charging Optimizer",
+    "description": "Was kostet mich das Laden meines Elektroautos wirklich, wenn ich in der Schweiz in einer Wohnung lebe?"
+  },
+  "Layout": {
+    "skipToContent": "Zum Hauptinhalt springen",
+    "brand": "Swiss Home Charging Optimizer",
+    "brandHomeLabel": "Swiss Home Charging Optimizer, zurück zur Startseite",
+    "languageSwitcher": "Sprache"
+  },
+  "Navigation": {
+    "label": "Hauptnavigation",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schliessen",
+    "home": "Startseite",
+    "simulator": "Rechner",
+    "myRights": "Meine Rechte",
+    "methodology": "Methodik"
+  },
+  "Footer": {
+    "tagline": "Kostenloses und unabhängiges Tool, um die Kosten des Ladens in einer Wohnung in der Schweiz zu verstehen.",
+    "status": "Projekt in Entwicklung.",
+    "linksLabel": "Nützliche Links",
+    "methodology": "Methodik und Quellen",
+    "code": "Quellcode (GitHub)",
+    "reportError": "Fehler melden"
+  },
+  "HomePage": {
+    "title": "Was kostet Sie das Laden Ihres Elektroautos <highlight>wirklich</highlight>, wenn Sie in einer Wohnung leben?",
+    "description": "Vergleichen Sie Ihre Lademöglichkeiten mit den Strompreisen Ihrer Gemeinde, und erfahren Sie, was Sie bei Ihrer Verwaltung beantragen können.",
+    "cta": "Meine Kosten berechnen",
+    "secondaryCta": "Zur Methodik",
+    "featuresTitle": "Was Ihnen das Tool bietet",
+    "features": {
+      "prices": {
+        "title": "Die Preise Ihrer Gemeinde",
+        "text": "Der Strompreis {year} Ihrer Gemeinde und Ihres Netzbetreibers, gemäss den offenen Daten der ElCom."
+      },
+      "options": {
+        "title": "Alle Möglichkeiten im Vergleich",
+        "text": "Öffentliches Laden langsam oder schnell, Laden am Arbeitsplatz, Ladestation zu Hause und gesteuertes Laden: in CHF pro Jahr und pro 100 km."
+      },
+      "action": {
+        "title": "Von der Zahl zum Handeln",
+        "text": "Ihre Rechte in Miete oder Stockwerkeigentum, und ein Brief, der bereit ist für Ihre Verwaltung."
+      }
+    },
+    "trust": "Kostenlos, unabhängig, ohne Anmeldung. Kein Konto und keine Datenbank: Ihre Eingaben bleiben in Ihrem Browser und in der Adresse der Seite. <method>Methodik</method> und <code>Code</code> sind offen.",
+    "howItWorks": {
+      "title": "So funktioniert es",
+      "stepLabel": "Schritt {number}",
+      "steps": {
+        "municipality": {
+          "title": "Ihre Gemeinde und Ihre Fahrten",
+          "text": "Geben Sie Ihre Gemeinde, Ihre Kilometer und Ihre heutigen Lademöglichkeiten an."
+        },
+        "compare": {
+          "title": "Wir vergleichen alle Möglichkeiten",
+          "text": "Öffentliches Laden, Laden am Arbeitsplatz, Ladestation zu Hause und gesteuertes Laden, in CHF pro Jahr und pro 100 km."
+        },
+        "act": {
+          "title": "Sie wissen, was Sie bei Ihrer Verwaltung beantragen können",
+          "text": "Ihre Rechte, Ihre Verhandlungsgrenze und ein Brief, der bereit zum Versand ist."
+        }
+      }
+    },
+    "example": {
+      "badge": "Beispiel",
+      "title": "Ein Blick auf das Ergebnis",
+      "description": "Eine Person, die zur Miete wohnt und nur öffentlich lädt: {km} km pro Jahr, {consumption} kWh/100 km. Beispielpreis zu Hause: {price} CHF/kWh inkl. MWST.",
+      "today": "Heute",
+      "home": "Ladestation zu Hause",
+      "perYear": "{amount} CHF/Jahr",
+      "savings": "Ersparnis: rund <highlight>{amount} CHF</highlight> pro Jahr",
+      "note": "Berechnet mit dem Rechner, mit dem ausführlichen Beispiel in der Methodik.",
+      "cta": "Meine Berechnung starten"
+    }
+  },
+  "SimulatorPage": {
+    "title": "Rechner",
+    "description": "Beschreiben Sie Ihre Situation mit wenigen Fragen. Die vorgeschlagenen Werte können Sie ändern.",
+    "metaDescription": "Berechnen Sie die jährlichen Ladekosten Ihres Elektroautos: öffentliches Laden, Laden am Arbeitsplatz, Ladestation zu Hause oder gesteuertes Laden, mit dem Strompreis Ihrer Gemeinde."
+  },
+  "ResultsPage": {
+    "title": "Ergebnisse",
+    "description": "Die jährlichen Kosten Ihres Ladens in drei Szenarien.",
+    "metaDescription": "Die jährlichen Kosten Ihres Ladens in drei Szenarien."
+  },
+  "MyRightsPage": {
+    "title": "Meine Rechte und nächste Schritte",
+    "description": "Was das Gesetz heute sagt, was sich ändern könnte, und wie Sie Ihr Gesuch stellen.",
+    "disclaimer": {
+      "title": "Allgemeine Information",
+      "text": "Diese Seite bietet allgemeine Informationen, keine Rechtsberatung. Sie ist auf dem Stand von Dezember 2026. Für einen konkreten Fall wenden Sie sich an einen Mieterverband oder an eine Anwältin oder einen Anwalt."
+    },
+    "tenant": {
+      "title": "Sie sind Mieterin oder Mieter",
+      "summary": "Ohne Klausel in Ihrem Mietvertrag brauchen Sie die schriftliche Zustimmung des Vermieters, der ablehnen kann.",
+      "noRight": "Heute haben Sie kein Recht auf eine Ladestation, ausser Ihr Mietvertrag sieht es vor.",
+      "consent": "Für die Installation einer Ladestation brauchen Sie die schriftliche Zustimmung des Vermieters (Art. 260a OR). Er kann ablehnen.",
+      "inWriting": "Regeln Sie mit dem Vermieter schriftlich: wer bezahlt, die Installation eines separaten Zählers und was am Ende des Mietverhältnisses geschieht. Wird die Ladestation entfernt oder nicht? Ist eine Entschädigung vorgesehen?"
+    },
+    "condo": {
+      "title": "Sie sind Stockwerkeigentümerin oder Stockwerkeigentümer",
+      "summary": "Je nach Parkplatz können Sie allein handeln, oder die Versammlung der Stockwerkeigentümer entscheidet.",
+      "closedBox": "Ihr Parkplatz ist eine geschlossene Box zu Sonderrecht: Grundsätzlich können Sie allein handeln, wenn keine Arbeiten an gemeinschaftlichen Teilen nötig sind.",
+      "sharedGarage": "Ihr Parkplatz ist offen, in einer gemeinsamen Garage: Die Versammlung der Stockwerkeigentümer entscheidet.",
+      "majorities": "Gilt die Massnahme als notwendig, braucht es die Mehrheit aller Stockwerkeigentümer (Art. 647c ZGB). Andernfalls braucht es die Mehrheit der Stockwerkeigentümer, die zugleich mehr als die Hälfte der Wertquoten vertreten (Art. 647d ZGB).",
+      "inPractice": "In der Praxis hat Ihr Gesuch bessere Chancen, wenn Sie die Kosten des Anschlusses übernehmen und die Ladestation einen eigenen Zähler hat."
+    },
+    "future": {
+      "title": "Was sich ändern wird: das Recht auf Laden",
+      "summary": "Ein Recht auf eine Basisinstallation ist geplant, aber noch nicht in Kraft.",
+      "project": "Der Bundesrat bereitet eine Revision des Energiegesetzes (EnG) vor, als Folge der Motion 23.3936. Die Vorlage war vom 19. Juni bis 12. Oktober 2026 in der Vernehmlassung. Sie ist noch nicht in Kraft, und das Datum des Inkrafttretens ist nicht bekannt.",
+      "basicInstallation": "Mieterinnen, Mieter und Stockwerkeigentümer könnten eine Basisinstallation verlangen: die Stromzuleitung bis zum Parkplatz, eine Messung des Verbrauchs und, falls nötig, ein Lastmanagement.",
+      "conditions": "Vorgesehene Bedingungen: im Gebäude wohnen, den Parkplatz mit der Wohnung beim gleichen Vermieter mieten (Untermieter eingeschlossen), und die Installation muss für den Eigentümer zumutbar sein. Bei einem Streit würden die Zivilgerichte entscheiden.",
+      "costs": "Die Kosten der Basisinstallation könnten in der Regel auf die Miete des Parkplatzes überwälzt werden. Die Ladestation selbst würde die Nutzerin oder der Nutzer bezahlen."
+    },
+    "steps": {
+      "title": "Ihre nächsten Schritte",
+      "readLease": "Lesen Sie Ihren Mietvertrag oder das Reglement der Stockwerkeigentümergemeinschaft noch einmal.",
+      "calculate": "Berechnen Sie Ihre Ersparnis mit <link>dem Rechner</link>.",
+      "write": "Schreiben Sie Ihrer Verwaltung: <link>Der Brief unten</link> ist bereit zum Ergänzen.",
+      "together": "Schlagen Sie eine gemeinsame Lösung mit anderen interessierten Mieterinnen und Mietern vor: Eine gemeinsame Installation mit Lastmanagement kostet pro Parkplatz weniger."
+    },
+    "sources": {
+      "title": "Quellen",
+      "federalCouncil": "Bundesrat: «Bundesrat will Zugang zu Ladeinfrastruktur zu Hause verbessern», Medienmitteilung vom 19. Juni 2026",
+      "draftLaw": "Entwurf der Änderung des Energiegesetzes, in der Vernehmlassung (PDF)",
+      "lawch2026": "law.ch: «Elektrofahrzeug-Ladeinfrastruktur zu Hause: Bundesrat will Zugang verbessern», 29. Juni 2026",
+      "lawchTenants": "law.ch: «E-Ladestationen als neues Streitthema, Teil 1 – Installation einer E-Ladestation in Mehrfamilien-Miethäusern», Oktober 2018",
+      "lawchCondo": "law.ch: «E-Ladestationen als neues Streitthema, Teil 2 – Installation einer E-Ladestation im Stockwerkeigentum», Oktober 2018",
+      "energieSchweiz": "EnergieSchweiz: «Ladeinfrastruktur in Mietobjekten»",
+      "co260a": "Obligationenrecht, Art. 260a (Fedlex)",
+      "cc647c": "Zivilgesetzbuch, Art. 647c (Fedlex)",
+      "cc647d": "Zivilgesetzbuch, Art. 647d (Fedlex)"
+    },
+    "letter": {
+      "title": "Brief an Ihre Verwaltung",
+      "intro": "Füllen Sie die Felder aus: Der Brief wird laufend angepasst. Lesen Sie ihn vor dem Versand durch.",
+      "prefilled": "Der Ort und die jährliche Ersparnis stammen aus Ihrer Berechnung.",
+      "fields": {
+        "name": "Ihr Vor- und Nachname",
+        "address": "Ihre Adresse",
+        "addressHelp": "Strasse, dann PLZ und Ort auf einer zweiten Zeile.",
+        "parkingNumber": "Nummer Ihres Parkplatzes",
+        "agency": "Name der Verwaltung"
+      },
+      "previewTitle": "Vorschau des Briefs",
+      "copy": "Brief kopieren",
+      "print": "Drucken",
+      "copied": "Brief kopiert.",
+      "copyFailed": "Das Kopieren hat nicht funktioniert: Markieren Sie den Text des Briefs und kopieren Sie ihn."
+    },
+    "metaDescription": "Mieterin, Mieter oder Stockwerkeigentümer in der Schweiz: was das Gesetz zur Installation einer Ladestation sagt, das geplante Recht auf Laden, und ein Brief an Ihre Verwaltung."
+  },
+  "MethodologyPage": {
+    "title": "Methodik und Quellen",
+    "description": "Wie das Tool Ihre Kosten berechnet, mit welchen Annahmen und welchen Daten.",
+    "summary": {
+      "title": "Kurz gesagt",
+      "p1": "Das Tool schätzt, was Sie das Laden Ihres Elektroautos in einem Jahr kostet. Es vergleicht drei Situationen: heute (ohne Ladestation zu Hause), mit einer Ladestation zu Hause zum Standardtarif, und mit einer gesteuerten Ladestation, die lädt, wenn der Strom günstiger ist.",
+      "p2": "Für jede Situation zeigt es die Kosten in CHF pro Jahr und in CHF pro 100 km.",
+      "p3": "Es zeigt auch, wie viel Sie mit einer Ladestation sparen würden, und bis zu welchem monatlichen Zuschlag sich die Ladestation für Sie lohnt."
+    },
+    "diagram": {
+      "title": "Die Berechnung in vier Schritten",
+      "energy": {
+        "title": "Energie",
+        "text": "Kilometer pro Jahr × Verbrauch des Autos"
+      },
+      "losses": {
+        "title": "Verluste",
+        "text": "Ein Teil des bezahlten Stroms geht beim Laden verloren"
+      },
+      "price": {
+        "title": "Preis je nach Ort",
+        "text": "Zu Hause, am Arbeitsplatz, öffentlich langsam (AC) oder schnell (DC)"
+      },
+      "cost": {
+        "title": "Jahreskosten",
+        "text": "In CHF pro Jahr, für jedes Szenario"
+      }
+    },
+    "calculation": {
+      "title": "So funktioniert die Berechnung",
+      "inWords": "In Worten",
+      "step1": "Energie: Aus den Kilometern pro Jahr und dem vom Auto angezeigten Verbrauch ergibt sich die Energie, die jedes Jahr in die Batterie fliesst.",
+      "step2": "Kosten pro Ladeort: Für jeden Ort (zu Hause, Arbeitsplatz, öffentlich langsam AC, öffentlich schnell DC) wird der dort geladene Anteil der Energie mit dem Preis pro kWh multipliziert. Dann wird durch den Ladewirkungsgrad geteilt, denn ein Teil des bezahlten Stroms geht beim Laden verloren.",
+      "step3": "Jahreskosten: Die Kosten aller Orte werden addiert. In den Szenarien mit Ladestation zu Hause kommt 12-mal der monatliche Zuschlag für den Parkplatz mit Ladestation dazu.",
+      "step4": "Kosten pro 100 km: die Jahreskosten geteilt durch die Anzahl gefahrener Hunderte Kilometer.",
+      "step5": "Ersparnis: die heutigen Kosten minus die Kosten des Szenarios.",
+      "step6": "Maximaler lohnender Zuschlag: die Differenz zwischen den heutigen Kosten und den Energiekosten mit einer Ladestation, geteilt durch 12 Monate.",
+      "inFormulas": "In Formeln",
+      "f1": "E = D / 100 × C",
+      "f2": "Kosten<sub>i</sub> = E × s<sub>i</sub> × p<sub>i</sub> / η<sub>i</sub>",
+      "f3": "Jahreskosten = Σ Kosten<sub>i</sub> + 12 × F",
+      "f4": "Kosten pro 100 km = Jahreskosten / (D / 100)",
+      "f5": "Ersparnis = Jahreskosten (heute) − Jahreskosten (Szenario)",
+      "f6": "Maximaler Zuschlag = (Jahreskosten (heute) − Energiekosten (Ladestation)) / 12",
+      "legend": "D: Kilometer pro Jahr. C: Verbrauch (kWh/100 km). E: Energie pro Jahr (kWh). i: Ladeort. s<sub>i</sub>: Anteil des Ladens an diesem Ort. p<sub>i</sub>: Preis pro kWh. η<sub>i</sub>: Ladewirkungsgrad. F: monatlicher Zuschlag (CHF/Monat), nur mit Ladestation zu Hause.",
+      "scenariosTitle": "Die drei Szenarien",
+      "s1": "Heute: Ihre heutige Aufteilung des Ladens, ohne Zuschlag.",
+      "s2": "Ladestation zu Hause: Der Anteil am Arbeitsplatz bleibt gleich; alles, was Sie öffentlich laden (langsam und schnell), wird zu Hause geladen, zum Standardtarif Ihrer Gemeinde, plus der monatliche Zuschlag.",
+      "s3": "Gesteuerte Ladestation: wie die Ladestation zu Hause, aber mit Ihrem Niedertarif- oder dynamischen Preis. Kennen Sie ihn nicht, ist das Ergebnis eine Spanne zwischen dem Standardtarif und dem Standardtarif minus {reduction} %."
+    },
+    "example": {
+      "title": "Beispiel Schritt für Schritt",
+      "intro": "Eine Person, die zur Miete wohnt, lädt nur öffentlich: {km} km pro Jahr, {consumption} kWh/100 km, {ac} % langsam (AC) und {dc} % schnell (DC). Für das Beispiel beträgt der Preis zu Hause {homePrice} CHF/kWh inkl. MWST; der Rechner verwendet den Tarif Ihrer Gemeinde.",
+      "energy": "Energie: {km} km / 100 × {consumption} kWh/100 km = {energy} kWh pro Jahr.",
+      "location": "{location}: {energy} kWh × {share} % × {price} CHF/kWh / {efficiency} = {cost} CHF pro Jahr.",
+      "today": "Kosten heute: {costs} = {total} CHF pro Jahr, also {per100km} CHF pro 100 km.",
+      "home": "Mit einer Ladestation zu Hause wird das öffentliche Laden zu Hause erledigt ({homeShare} %): {energy} kWh × {homeShare} % × {homePrice} CHF/kWh / {efficiency} = {cost} CHF pro Jahr, also {per100km} CHF pro 100 km.",
+      "savings": "Ersparnis: {today} − {home} = rund {savings} CHF pro Jahr.",
+      "rounding": "Die Beträge sind auf den Franken gerundet; die Berechnung selbst rechnet mit allen Nachkommastellen."
+    },
+    "locations": {
+      "home": "Zu Hause",
+      "work": "Am Arbeitsplatz",
+      "publicAC": "Öffentlich, langsam (AC)",
+      "publicDC": "Öffentlich, schnell (DC)"
+    },
+    "assumptions": {
+      "title": "Die Annahmen",
+      "intro": "Das sind die Ausgangswerte. Die meisten können Sie im Rechner unter «Annahmen ändern» anpassen.",
+      "colParameter": "Annahme",
+      "colValue": "Wert",
+      "colSource": "Quelle",
+      "colWhy": "Warum",
+      "editable": "Im Rechner änderbar",
+      "fixed": "Nicht änderbar",
+      "km": {
+        "name": "Kilometer pro Jahr",
+        "value": "{value} km/Jahr",
+        "source": "TCS, Referenzwert",
+        "why": "Vom TCS verwendete Referenz-Fahrleistung."
+      },
+      "consumption": {
+        "name": "Verbrauch",
+        "value": "{value} kWh/100 km",
+        "source": "ADAC, Tests 2026",
+        "why": "Es gibt keinen offiziellen Schweizer Durchschnitt in kWh: Das BFE veröffentlicht den Verbrauch der Neuwagen in Benzinäquivalent. Der Ausgangswert liegt in der vom ADAC gemessenen Spanne (13.4 bis 29.7 kWh/100 km je nach Modell). Ersetzen Sie ihn durch den Verbrauch, den Ihr Auto anzeigt."
+      },
+      "homePrice": {
+        "name": "Preis zu Hause",
+        "value": "Tarif {year} Ihrer Gemeinde und Ihres Netzbetreibers, inkl. MWST",
+        "source": "ElCom, offene Daten",
+        "why": "Regulierter Tarif Ihres Netzbetreibers."
+      },
+      "fallback": {
+        "name": "Ersatzpreis",
+        "value": "{value} CHF/kWh inkl. MWST ({exclVat} CHF/kWh exkl. MWST + {vat} %)",
+        "source": "Bund, Median {year} des Profils H4",
+        "why": "Wird verwendet, wenn der Tarif Ihrer Gemeinde nicht verfügbar ist."
+      },
+      "vat": {
+        "name": "MWST",
+        "value": "{value} %",
+        "source": "Schweizer Normalsatz seit 2024",
+        "why": "Die ElCom-Preise sind exkl. MWST; sie wird hinzugerechnet, um mit den öffentlichen Preisen vergleichen zu können, die inkl. MWST sind."
+      },
+      "efficiencyAC": {
+        "name": "Ladewirkungsgrad AC",
+        "value": "{value} %",
+        "source": "TCS, 26 gemessene Fahrzeuge (Dezember 2025)",
+        "why": "Rund 7 % Verluste bei der Umwandlung des Stroms und 4 % in der Batterie."
+      },
+      "efficiencyDC": {
+        "name": "Ladewirkungsgrad DC",
+        "value": "{value} %",
+        "source": "Abgeleitet aus den Messungen des TCS; im Einklang mit dem ADAC (1 bis 10 % Verluste im Fahrzeug)",
+        "why": "Beim Schnellladen wird der Strom in der Ladestation umgewandelt, vor dem Zähler: Diese Verluste bezahlt der Betreiber."
+      },
+      "publicAC": {
+        "name": "Öffentlicher Preis, langsam (AC)",
+        "value": "{value} CHF/kWh",
+        "source": "TCS, Referenzpreise 2026",
+        "why": "Medianpreis des öffentlichen langsamen Ladens (Spanne 0.40 bis 0.55 CHF/kWh)."
+      },
+      "publicDC": {
+        "name": "Öffentlicher Preis, schnell (DC)",
+        "value": "{value} CHF/kWh",
+        "source": "TCS, Referenzpreise 2026",
+        "why": "Medianpreis des Schnellladens (bis 0.65 CHF/kWh)."
+      },
+      "work": {
+        "name": "Preis am Arbeitsplatz",
+        "value": "{value} CHF/kWh",
+        "source": "Wahl des Projekts",
+        "why": "Ausgangswert; geben Sie den Preis an, den Ihr Arbeitgeber verlangt."
+      },
+      "surcharge": {
+        "name": "Monatlicher Zuschlag",
+        "value": "{value} CHF/Monat",
+        "source": "Wahl des Projekts",
+        "why": "Ausgangswert; geben Sie den Betrag an, den Ihre Verwaltung oder Ihre Stockwerkeigentümergemeinschaft verlangt."
+      },
+      "reduction": {
+        "name": "Ersparnis durch Steuerung (wenn Preis unbekannt)",
+        "value": "bis {value} %",
+        "source": "SRF, zu den dynamischen Tarifen der EKZ",
+        "why": "Angekündigte Grössenordnung (bis zu einem Fünftel): ein angekündigtes Maximum, kein gemessener Wert. Kennen Sie Ihren Niedertarif- oder dynamischen Preis, geben Sie ihn ein."
+      }
+    },
+    "data": {
+      "title": "Die Daten",
+      "elcom": "Der Preis zu Hause stammt aus den von der ElCom (Eidgenössische Elektrizitätskommission) veröffentlichten Tarifen {year} für jede Gemeinde und jeden Netzbetreiber: Profil H4 (5-Zimmer-Wohnung, 4'500 kWh pro Jahr), Standardprodukt. Dieser Preis umfasst Energie, Netznutzung, Messung, kommunale Abgaben und den Netzzuschlag des Bundes. Hat Ihre Gemeinde mehrere Netzbetreiber, fragt der Rechner nach Ihrem.",
+      "vat": "Die ElCom-Preise werden exkl. MWST veröffentlicht, die Preise des öffentlichen Ladens dagegen inkl. MWST. Damit Vergleichbares verglichen wird, rechnet das Tool die MWST ({vat} %) zu den ElCom-Preisen hinzu: Alle in der Berechnung verwendeten Preise sind inkl. MWST.",
+      "fixedCosts": "Fixkosten (Jahresgrundgebühr) werden nicht gezählt: Das Tool berechnet die zusätzlichen Kosten des Ladens, und die Grundgebühr bezahlen Sie mit oder ohne Elektroauto.",
+      "fallback": "Hat Ihre Gemeinde keinen Tarif {year}, oder wählen Sie keine Gemeinde, verwendet das Tool den Schweizer Median {year} des Profils H4: {exclVat} CHF/kWh exkl. MWST, also {value} CHF/kWh inkl. MWST.",
+      "answers": "Im Rechner ersetzen zwei einfache Fragen die Prozentangaben. Am Arbeitsplatz: Nie = {never} %, Manchmal = {sometimes} %, Oft = {often} %. Der Rest wird öffentlich geladen: ganz langsam (AC), ganz schnell (DC), oder halb-halb, wenn Sie «Beides» antworten. In diesem Modus beträgt der Anteil zu Hause 0 %, denn die Frage beschreibt Ihre Situation ohne Ladestation. Mit «Genaue Aufteilung» können Sie die vier Prozentwerte auch direkt eingeben."
+    },
+    "limits": {
+      "title": "Die Grenzen",
+      "longTrips": "Das Schnellladen auf langen Fahrten wird nicht vom täglichen Laden getrennt.",
+      "offPeak": "Die ElCom-Daten enthalten keine Niedertarife pro Gemeinde, und die Tarifstrukturen unterscheiden sich je nach Anbieter (zum Beispiel hat CKW die Tag-/Nachttarife 2025 abgeschafft). Darum verwendet die gesteuerte Ladestation Ihren Preis oder eine Spanne.",
+      "chargerCost": "Der Kauf- und Installationspreis der Ladestation wird nicht berücksichtigt: Mieterinnen und Mieter bezahlen in der Regel eher einen monatlichen Zuschlag.",
+      "smartRange": "Der untere Wert der Spanne der gesteuerten Ladestation entspricht einem angekündigten Maximum, nicht einem gemessenen Wert.",
+      "consumption": "Der vorgegebene Verbrauch ist ein Richtwert: Ihrer kann je nach Auto stark abweichen.",
+      "median": "Der aus unseren Daten berechnete Median weicht um rund 0.4 Rp./kWh vom offiziellen Median ab, weil die Berechnungsmethode der ElCom nicht veröffentlicht ist. Die Preise pro Gemeinde entsprechen genau der Quelle (zum Beispiel für CKW überprüft).",
+      "siselen": "Für Siselen (BE) enthalten die ElCom-Daten keinen Tarif {year}: Es wird der Ersatzpreis verwendet.",
+      "mergers": "Eine Gemeindefusion, die am 1. Januar {year} in Kraft getreten ist, erscheint noch nicht unter dem neuen Namen."
+    },
+    "sources": {
+      "title": "Quellen",
+      "intro": "Alle Quellen wurden im Dezember 2026 aufgerufen und überprüft. Die meisten sind auf Deutsch.",
+      "elcom": "ElCom: «Strompreise Schweiz», Strompreise pro Gemeinde",
+      "dataReadme": "Unsere Daten: Tarife {year} pro Gemeinde und ihre Dokumentation (GitHub)",
+      "tariffs2027": "Bund: «Leicht sinkende Strompreise 2027», Medienmitteilung vom 8. September 2026",
+      "tcsLosses": "TCS: «Elektroautos: 11 Prozent der Energie geht schon vor der Fahrt verloren», Medienmitteilung vom 9. Dezember 2025",
+      "tcsPrices": "TCS: «Elektroauto unterwegs günstig laden: Die wichtigsten Spartipps für Pendler und Ferienreisen» (Referenzpreise, Stand Februar 2026)",
+      "tcsNoWallbox": "TCS: «E-Auto ohne eigene Wallbox: Machbar oder unmöglich?», Medienmitteilung vom 19. März 2026 (PDF)",
+      "srf": "SRF: «EKZ bieten neu dynamische Stromtarife an – viele andere noch nicht»",
+      "adacLosses": "ADAC: «Ladeverluste beim Elektroauto: So viel Strom geht beim Laden verloren»",
+      "adacConsumption": "ADAC: «ADAC Elektroauto Test (2026): Reichweite & Verbrauch im Vergleich»",
+      "sfoe": "Bund (BFE): «Importeure neuer Fahrzeuge senken CO2-Emissionen deutlich»"
+    },
+    "transparency": {
+      "title": "Transparenz",
+      "openCode": "Der Code ist offen: Der Quellcode des Tools ist öffentlich, unter MIT-Lizenz. <link>Code auf GitHub ansehen</link>.",
+      "reportError": "Haben Sie einen falschen Wert oder eine veraltete Quelle entdeckt? <link>Melden Sie einen Fehler auf GitHub</link> (ein GitHub-Konto ist nötig).",
+      "analytics": "Besuchsstatistik: Wir zählen die Seitenaufrufe anonym, ohne Cookies und ohne die Werte, die Sie eingeben (sie werden vor jedem Versand aus den Adressen entfernt).",
+      "languageCookie": "Die Website verwendet ein einziges Cookie: Es speichert die Sprache, die Sie gewählt haben."
+    },
+    "updatedAt": "Letzte Aktualisierung: {date}",
+    "metaDescription": "Die Formeln, die Annahmen, die ElCom-Daten und die Quellen des Rechners, einfach erklärt."
+  },
+  "NotFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "backHome": "Zurück zur Startseite"
+  },
+  "Simulator": {
+    "municipality": {
+      "label": "Ihre Gemeinde",
+      "placeholder": "Gemeinde suchen",
+      "loading": "Gemeinden werden geladen…",
+      "loadError": "Die Tarife der Gemeinden konnten nicht geladen werden: Es wird der Schweizer Median verwendet.",
+      "noResult": "Keine Gemeinde gefunden. Ohne Gemeinde wird der Schweizer Median verwendet.",
+      "option": "{name} ({canton})",
+      "selected": "Gewählte Gemeinde: {name} ({canton})",
+      "change": "Gemeinde ändern",
+      "help": "Ohne Gemeinde wird der Schweizer Median verwendet ({price} CHF/kWh inkl. MWST)."
+    },
+    "operator": {
+      "legend": "Ihre Gemeinde hat mehrere Netzbetreiber. Welcher liefert Ihnen den Strom?",
+      "option": "{name} – {price} CHF/kWh inkl. MWST"
+    },
+    "km": {
+      "label": "Kilometer pro Jahr",
+      "unit": "km/Jahr"
+    },
+    "consumption": {
+      "label": "Vom Auto angezeigter Verbrauch",
+      "unit": "kWh/100 km",
+      "help": "Sichtbar im Bordcomputer."
+    },
+    "plausibility": {
+      "kmPerYear": "Ungewöhnlicher Wert: Üblich sind {min} bis {max} km pro Jahr. Prüfen Sie Ihre Eingabe; die Berechnung ist trotzdem möglich.",
+      "consumptionKWhPer100km": "Ungewöhnlicher Wert: Üblich sind {min} bis {max} kWh/100 km. Prüfen Sie Ihre Eingabe; die Berechnung ist trotzdem möglich."
+    },
+    "chargingToday": {
+      "legend": "Wo laden Sie heute?",
+      "work": {
+        "legend": "Am Arbeitsplatz",
+        "never": "Nie",
+        "sometimes": "Manchmal",
+        "often": "Oft"
+      },
+      "public": {
+        "legend": "Öffentlich, eher",
+        "ac": "Langsam (AC)",
+        "dc": "Schnell (DC)",
+        "both": "Beides"
+      },
+      "showPrecise": "Genaue Aufteilung",
+      "showSimple": "Zurück zu den einfachen Fragen"
+    },
+    "precise": {
+      "legend": "Aufteilung Ihres Ladens (%)",
+      "home": "Zu Hause",
+      "work": "Am Arbeitsplatz",
+      "publicAC": "Öffentlich, langsam (AC)",
+      "publicDC": "Öffentlich, schnell (DC)",
+      "total": "Total: {total} %"
+    },
+    "surcharge": {
+      "label": "Monatlicher Zuschlag für einen Parkplatz mit Ladestation (optional)",
+      "unit": "CHF/Monat",
+      "help": "Betrag, den Ihre Verwaltung oder Ihre Stockwerkeigentümergemeinschaft für einen Parkplatz mit Ladestation verlangt. Lassen Sie 0, wenn Sie es nicht wissen."
+    },
+    "assumptions": {
+      "toggle": "Annahmen ändern",
+      "homePrice": "Preis zu Hause (CHF/kWh inkl. MWST)",
+      "homePriceHelp": "Vorausgefüllt mit dem Tarif Ihrer Gemeinde.",
+      "workPrice": "Preis am Arbeitsplatz (CHF/kWh inkl. MWST)",
+      "publicACPrice": "Öffentlicher Preis, langsam AC (CHF/kWh inkl. MWST)",
+      "publicDCPrice": "Öffentlicher Preis, schnell DC (CHF/kWh inkl. MWST)",
+      "smartPrice": "Niedertarif- oder dynamischer Preis (CHF/kWh inkl. MWST, optional)",
+      "smartPriceHelp": "Ohne diesen Preis wird die gesteuerte Ladestation mit einer Spanne geschätzt.",
+      "efficiencyAC": "Ladewirkungsgrad AC (%)",
+      "efficiencyDC": "Ladewirkungsgrad DC (%)",
+      "whereFrom": "Woher stammen diese Werte?"
+    },
+    "submit": "Berechnen",
+    "errorSummary": "Einige Felder müssen korrigiert werden.",
+    "errorItem": "{field}: {message}",
+    "sections": {
+      "home": "Ihre Wohnung",
+      "car": "Ihr Auto",
+      "charging": "Ihr Laden heute",
+      "parking": "Ihr Parkplatz"
+    }
+  },
+  "Validation": {
+    "NOT_A_FINITE_NUMBER": "Geben Sie eine Zahl ein.",
+    "NEGATIVE_VALUE": "Der Wert darf nicht negativ sein.",
+    "ZERO_VALUE": "Der Wert muss grösser als 0 sein.",
+    "SHARES_NOT_100_PERCENT": "Die Summe der Anteile muss 100 % ergeben.",
+    "EFFICIENCY_OUT_OF_RANGE": "Der Wirkungsgrad muss zwischen 0 (ausgeschlossen) und 100 % liegen.",
+    "REDUCTION_OUT_OF_RANGE": "Die Reduktion muss zwischen 0 und 100 % liegen.",
+    "OPERATOR_REQUIRED": "Wählen Sie Ihren Netzbetreiber."
+  },
+  "Fields": {
+    "kmPerYear": "Kilometer pro Jahr",
+    "consumptionKWhPer100km": "Verbrauch",
+    "monthlySurcharge": "Monatlicher Zuschlag",
+    "smartChargingPrice": "Niedertarif- oder dynamischer Preis",
+    "smartChargingReduction": "Reduktion durch Steuerung",
+    "operator": "Netzbetreiber",
+    "shares": {
+      "total": "Aufteilung des Ladens",
+      "home": "Anteil zu Hause",
+      "work": "Anteil am Arbeitsplatz",
+      "publicAC": "Anteil öffentlich langsam (AC)",
+      "publicDC": "Anteil öffentlich schnell (DC)"
+    },
+    "prices": {
+      "home": "Preis zu Hause",
+      "work": "Preis am Arbeitsplatz",
+      "publicAC": "Öffentlicher Preis langsam (AC)",
+      "publicDC": "Öffentlicher Preis schnell (DC)"
+    },
+    "efficiencies": {
+      "ac": "Wirkungsgrad AC",
+      "dc": "Wirkungsgrad DC"
+    }
+  },
+  "Results": {
+    "loading": "Berechnung läuft…",
+    "invalidLink": "Dieser Ergebnis-Link ist unvollständig oder ungültig.",
+    "invalidValues": "Einige Werte dieses Links sind ungültig:",
+    "toSimulator": "Eine Berechnung starten",
+    "headline": {
+      "savings": "Mit einer Ladestation zu Hause würden Sie rund <highlight>{amount} CHF</highlight> pro Jahr sparen.",
+      "noSavings": "Eine Ladestation zu Hause würde Ihnen in Ihrer Situation nichts sparen."
+    },
+    "fallbackNotice": "Tarif Ihrer Gemeinde nicht verfügbar: Es wird der Schweizer Median verwendet.",
+    "scenarios": {
+      "today": "Heute",
+      "homeCharger": "Ladestation zu Hause",
+      "smartCharger": "Gesteuerte Ladestation"
+    },
+    "card": {
+      "perYear": "{amount} CHF/Jahr",
+      "per100km": "{amount} CHF/100 km",
+      "perYearRange": "{min} – {max} CHF/Jahr",
+      "per100kmRange": "{min} – {max} CHF/100 km",
+      "surchargeIncluded": "Davon {amount} CHF/Jahr Zuschlag für den Parkplatz mit Ladestation.",
+      "estimate": "Geschätzte Spanne: Ihr Niedertarif- oder dynamischer Preis ist nicht bekannt.",
+      "smartPrice": "Mit Ihrem Preis von {price} CHF/kWh inkl. MWST.",
+      "estimateBadge": "Schätzung",
+      "recommended": "Empfohlen"
+    },
+    "chart": {
+      "title": "Jährliche Ladekosten pro Szenario",
+      "estimatedRange": "Geschätzte Spanne",
+      "tableScenario": "Szenario",
+      "tablePerYear": "CHF pro Jahr",
+      "tablePer100km": "CHF pro 100 km"
+    },
+    "toMyRights": "Meine Rechte und nächste Schritte",
+    "transparency": {
+      "elcom": "Berechnet mit: {municipality}, {operator}, {price} CHF/kWh inkl. MWST (ElCom {year}).",
+      "fallback": "Berechnet mit dem Schweizer Median: {price} CHF/kWh inkl. MWST (ElCom {year}).",
+      "user": "Berechnet mit einem Preis zu Hause von {price} CHF/kWh inkl. MWST (von Ihnen eingegeben).",
+      "methodology": "Methodik und Quellen"
+    },
+    "negotiationLimit": {
+      "title": "Ihre Verhandlungsgrenze",
+      "positive": "Ab einem Zuschlag von {amount} CHF pro Monat würde Ihnen die Ladestation nichts mehr sparen. Behalten Sie diese Zahl für sich.",
+      "noSavings": "Eine Ladestation zu Hause würde Ihnen in Ihrer Situation nichts sparen.",
+      "private": "Nur für Sie"
+    }
+  },
+  "Letter": {
+    "placeholders": {
+      "name": "[Ihr Name]",
+      "address": "[Ihre Adresse]",
+      "parkingNumber": "[Parkplatz-Nr.]",
+      "agency": "[Name der Verwaltung]",
+      "place": "[Ort]"
+    },
+    "placeDate": "{place}, {date}",
+    "subject": "Gesuch um Bewilligung einer Ladestation auf dem Parkplatz Nr. {parkingNumber}",
+    "salutation": "Sehr geehrte Damen und Herren",
+    "request": "Ich möchte auf meinem Parkplatz Nr. {parkingNumber} ein Elektrofahrzeug laden können. Ich ersuche Sie deshalb um die Bewilligung, auf diesem Parkplatz eine Ladestation zu installieren oder installieren zu lassen, mit einer separaten Messung des verbrauchten Stroms.",
+    "savings": "Nach meinen Berechnungen könnte ich mit einer Ladestation zu Hause gegenüber meiner heutigen Situation rund {amount} CHF pro Jahr sparen.",
+    "costs": "Gerne bespreche ich mit Ihnen eine Beteiligung an den Kosten oder einen angemessenen monatlichen Zuschlag für den Parkplatz mit Ladestation.",
+    "federalProject": "Zu Ihrer Information: Der Bundesrat hat im Juni 2026 eine Vorlage für ein Recht auf Laden für Mieterinnen, Mieter und Stockwerkeigentümer in die Vernehmlassung geschickt (Revision des Energiegesetzes). Diese Vorlage ist noch nicht in Kraft, geht aber in die Richtung meines Gesuchs.",
+    "reply": "Für eine schriftliche Antwort danke ich Ihnen.",
+    "closing": "Freundliche Grüsse"
+  },
+  "ShareImage": {
+    "alt": "Swiss Home Charging Optimizer: Was kostet Sie das Laden Ihres Elektroautos wirklich, wenn Sie in einer Wohnung leben?",
+    "tagline": "Kostenlos und unabhängig · Strompreise ElCom {year}"
+  },
+  "CallToAction": {
+    "title": "Berechnen Sie Ihre tatsächlichen Kosten",
+    "text": "Ein paar Fragen genügen. Kostenlos, ohne Anmeldung.",
+    "button": "Meine Kosten berechnen"
+  },
+  "Disclosure": {
+    "show": "Details anzeigen",
+    "hide": "Details ausblenden"
+  }
+}

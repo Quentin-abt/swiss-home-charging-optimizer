@@ -19,8 +19,10 @@ MVP launch target: December 31, 2026.
 - Static data pre-computed at build time into `/data` (ElCom tariffs per
   municipality, TCS 2026 public charging prices).
 - Stack: Next.js (App Router), TypeScript strict, Tailwind CSS, shadcn/ui, pnpm.
-- i18n with next-intl from day one. MVP in French only; German comes later.
-  No hardcoded UI strings: all text lives in `messages/*.json`.
+- i18n with next-intl: French, German and English (`/fr`, `/de`, `/en`;
+  `/` follows the browser, default `/de`); Italian next (ADR 0013).
+  No hardcoded UI strings: all text lives in `messages/*.json`, the same
+  keys in every file (checked by `src/i18n/messages.test.ts`).
 - Calculation engine in `src/lib/engine`: pure TypeScript, no UI or framework
   dependency, covered by Vitest tests.
 - Charts: Recharts (later). Hosting: Vercel (later).
@@ -32,7 +34,7 @@ In: input form (municipality, km/year, vehicle consumption, charging mix),
 home charger with smart/off-peak charging), results in CHF/year and
 CHF/100 km, "My rights & next steps" page, methodology & sources page,
 mobile-first, analytics.
-Out (V2): shared solar (ZEV/LEG via PVGIS), German version, real dynamic
+Out (V2): shared solar (ZEV/LEG via PVGIS), real dynamic
 prices via API, building manager mode.
 
 ## Working rules
@@ -51,21 +53,24 @@ prices via API, building manager mode.
 
 - Code, comments, docs, commit messages, README, pull request descriptions:
   English.
-- UI content: French (German later).
+- UI content: French, German (Swiss Standard German: ss, formal "Sie") and
+  English; Italian next. A new or changed text goes into every
+  `messages/*.json`.
 - Chat with the project owner: always reply in French.
 
 ## Commands
 
 Node 24 (`.nvmrc`) and pnpm 12 (`packageManager` in `package.json`).
 
-- `pnpm dev`: start the dev server (http://localhost:3000, redirects to `/fr`)
+- `pnpm dev`: start the dev server (http://localhost:3000, redirects to the
+  browser language, `/de` by default)
 - `pnpm build`: production build
 - `pnpm lint`: ESLint
 - `pnpm format` / `pnpm format:check`: Prettier (write / check only)
 - `pnpm typecheck`: generate Next.js route types, then `tsc --noEmit`
 - `pnpm test` / `pnpm test:watch`: Vitest
 - `pnpm test:coverage`: Vitest with coverage; fails below 80% on `src/lib`
-  (engine, data, form, format, letter, methodology, analytics, seo)
+  (engine, data, form, format, letter, methodology, analytics, seo, sources)
 - `pnpm data:tariffs`: fetch ElCom tariffs into `data/` (manual, needs the
   network; never run in CI). Yearly update: `scripts/README.md`
 
@@ -74,7 +79,7 @@ test:coverage and build. Run them locally before pushing.
 
 ## Project structure
 
-- `src/app/[locale]/`: pages (`/fr/...`); `layout.tsx` renders `<html lang>`,
+- `src/app/[locale]/`: pages (`/fr/...`, `/de/...`, `/en/...`); `layout.tsx` renders `<html lang>`,
   header, main and footer. `src/app/layout.tsx` is a pass-through.
 - `src/components/ui/`: shadcn/ui components (add with `pnpm exec shadcn add <name>`).
 - `src/components/layout/`: header, navigation (`nav-items.ts`), footer,
@@ -83,9 +88,12 @@ test:coverage and build. Run them locally before pushing.
 - `src/components/simulator/`, `src/components/results/`,
   `src/components/letter/`: simulator form, results view and the letter to
   the property manager (client components).
-- `src/i18n/`: next-intl routing (locale list), request config, navigation.
+- `src/i18n/`: next-intl routing (locale list, default locale, cookie),
+  `locales.ts` (per-language settings: switcher label, `lang`/hreflang tag,
+  Open Graph locale), request config, navigation, catalogue test.
 - `src/proxy.ts`: next-intl locale redirect (Next.js 16 name for middleware).
-- `messages/fr.json`: all UI strings, typed via `src/global.d.ts`.
+- `messages/{fr,de,en}.json`: all UI strings; `fr.json` is the reference
+  typed via `src/global.d.ts`.
 - `src/lib/engine/`: pure TypeScript calculation engine + Vitest tests.
   `calculate.ts` (formulas), `validation.ts` (error codes, no text),
   `constants.ts` (defaults with sources), `types.ts`.
@@ -96,7 +104,8 @@ test:coverage and build. Run them locally before pushing.
   display rounding, fr-CH numbers. `src/lib/letter/`: letter generation.
 - `src/app/[locale]/my-rights/sources.ts`,
   `src/app/[locale]/methodology/sources.ts`: checked sources of those pages
-  (re-check them when updating the pages).
+  (re-check them when updating the pages); links per language through
+  `src/lib/sources/links.ts` (Fedlex, admin.ch).
 - Methodology page: every figure is read from the code (`constants.ts`,
   `TARIFFS_YEAR`, `VAT_RATE`, `WORK_SHARES`) or computed by
   `src/lib/methodology/worked-example.ts`; never copy a value into

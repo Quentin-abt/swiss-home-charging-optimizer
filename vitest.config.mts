@@ -18,6 +18,7 @@ export default defineConfig({
         "src/lib/methodology/**/*.ts",
         "src/lib/analytics/**/*.ts",
         "src/lib/seo/**/*.ts",
+        "src/lib/sources/**/*.ts",
         "src/lib/site.ts",
       ],
       // Tests, test helpers and type-only files contain no logic to cover.

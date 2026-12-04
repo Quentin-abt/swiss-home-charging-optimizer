@@ -106,3 +106,35 @@ describe("letterToText", () => {
     expect(blocks.at(-1)).toBe("Camille Dupont");
   });
 });
+
+describe("buildLetter in German and English", () => {
+  const letterIn = async (language: "de" | "en") => {
+    const catalogue = (await import(`../../../messages/${language}.json`))
+      .default;
+    const tr = createTranslator({
+      locale: language,
+      messages: catalogue,
+      namespace: "Letter",
+    });
+    return buildLetter(
+      { ...FILLED, municipality: "Bern", annualSavings: 700 },
+      (key, values) => tr(key, values),
+      language,
+    );
+  };
+
+  it("follows Swiss German letter conventions", async () => {
+    const letter = await letterIn("de");
+    expect(letter.placeDate).toBe("Bern, 2. Dezember 2026");
+    expect(letter.salutation).toBe("Sehr geehrte Damen und Herren");
+    expect(letter.closing).toBe("Freundliche Grüsse");
+    expect(letter.paragraphs.join(" ")).toContain("700 CHF");
+  });
+
+  it("uses a formal English letter", async () => {
+    const letter = await letterIn("en");
+    expect(letter.placeDate).toBe("Bern, 2 December 2026");
+    expect(letter.salutation).toBe("Dear Sir or Madam,");
+    expect(letter.closing).toBe("Yours faithfully,");
+  });
+});

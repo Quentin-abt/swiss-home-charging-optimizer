@@ -12,15 +12,15 @@ charging my EV really cost me, and which option saves me the most?"_
 The MVP compares three scenarios (current situation, home charger with the
 standard tariff, home charger with smart/off-peak charging) and shows the
 result in CHF/year and CHF/100 km, based on public data (ElCom electricity
-tariffs, TCS public charging prices). The interface is in French; German will
-follow.
+tariffs, TCS public charging prices). The interface is in French, German and English (`/fr`, `/de`, `/en`);
+Italian will follow.
 
 ## Stack
 
 - [Next.js](https://nextjs.org/) 16 (App Router) and React 19
 - TypeScript (strict mode)
 - [Tailwind CSS](https://tailwindcss.com/) v4 and [shadcn/ui](https://ui.shadcn.com/)
-- [next-intl](https://next-intl.dev/) for internationalisation (`/fr/...`)
+- [next-intl](https://next-intl.dev/) for internationalisation (`/fr`, `/de`, `/en`)
 - [Vitest](https://vitest.dev/) for unit tests, ESLint and Prettier
 - pnpm, Node.js 24 LTS, GitHub Actions CI
 
@@ -44,7 +44,7 @@ pnpm install
 pnpm dev
 ```
 
-Then open <http://localhost:3000> (redirects to `/fr`).
+Then open <http://localhost:3000> (redirects to the browser language, `/de` by default).
 
 ### Scripts
 
@@ -88,7 +88,7 @@ src/
   components/results/          # Results view and chart
   components/letter/           # Letter to the property manager (My rights page)
   proxy.ts                     # Locale redirect (Next.js 16 "proxy")
-messages/fr.json               # Every UI string
+messages/{fr,de,en}.json       # Every UI string, one file per language
 data/                          # Generated datasets, e.g. tariffs-2027.json (see README)
 scripts/                       # Data-fetch scripts, run manually (see README)
 docs/                          # Architecture, design system, calculation model, ADRs
