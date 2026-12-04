@@ -28,7 +28,8 @@ export async function generateMetadata({
     namespace: "Metadata",
   });
   return pageMetadata({
-    path: `/${locale}/my-rights`,
+    locale: locale as Locale,
+    path: "/my-rights",
     siteName: tSite("title"),
     title: t("title"),
     description: t("metaDescription"),
