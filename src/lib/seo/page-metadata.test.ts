@@ -4,10 +4,11 @@ import { siteUrl } from "../site";
 import { pageMetadata } from "./page-metadata";
 
 describe("pageMetadata", () => {
-  it("sets the title, description, canonical URL and share card", () => {
+  it("sets the title, description, canonical URL and full share card", () => {
     expect(
       pageMetadata({
         path: "/fr/simulator",
+        siteName: "Site",
         title: "Simulateur",
         description: "D",
       }),
@@ -16,16 +17,27 @@ describe("pageMetadata", () => {
       description: "D",
       alternates: { canonical: "/fr/simulator" },
       openGraph: {
+        type: "website",
+        locale: "fr_CH",
+        siteName: "Site",
         title: "Simulateur",
         description: "D",
         url: "/fr/simulator",
       },
-      twitter: { title: "Simulateur", description: "D" },
+      twitter: {
+        card: "summary_large_image",
+        title: "Simulateur",
+        description: "D",
+      },
     });
   });
 
   it("keeps the site title when no page title is given (home)", () => {
-    const metadata = pageMetadata({ path: "/fr", description: "D" });
+    const metadata = pageMetadata({
+      path: "/fr",
+      siteName: "Site",
+      description: "D",
+    });
     expect(metadata.title).toBeUndefined();
     expect(metadata.alternates).toEqual({ canonical: "/fr" });
   });
@@ -34,6 +46,7 @@ describe("pageMetadata", () => {
     expect(
       pageMetadata({
         path: "/fr/results",
+        siteName: "Site",
         title: "R",
         description: "D",
         noIndex: true,

@@ -31,12 +31,6 @@ export async function generateMetadata({
     // Pages set their own title; it is rendered as "Page · Site name".
     title: { default: t("title"), template: `%s · ${t("title")}` },
     description: t("description"),
-    openGraph: {
-      type: "website",
-      siteName: t("title"),
-      locale: "fr_CH",
-    },
-    twitter: { card: "summary_large_image" },
   };
 }
 

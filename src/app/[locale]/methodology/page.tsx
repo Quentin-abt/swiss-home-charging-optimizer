@@ -57,8 +57,13 @@ export async function generateMetadata({
     locale: locale as Locale,
     namespace: "MethodologyPage",
   });
+  const tSite = await getTranslations({
+    locale: locale as Locale,
+    namespace: "Metadata",
+  });
   return pageMetadata({
     path: `/${locale}/methodology`,
+    siteName: tSite("title"),
     title: t("title"),
     description: t("metaDescription"),
   });

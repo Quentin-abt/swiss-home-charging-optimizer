@@ -15,8 +15,13 @@ export async function generateMetadata({
     locale: locale as Locale,
     namespace: "SimulatorPage",
   });
+  const tSite = await getTranslations({
+    locale: locale as Locale,
+    namespace: "Metadata",
+  });
   return pageMetadata({
     path: `/${locale}/simulator`,
+    siteName: tSite("title"),
     title: t("title"),
     description: t("metaDescription"),
   });

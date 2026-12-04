@@ -34,7 +34,11 @@ export async function generateMetadata({
     namespace: "Metadata",
   });
   // The home page keeps the site title (no "Page · Site" template).
-  return pageMetadata({ path: `/${locale}`, description: t("description") });
+  return pageMetadata({
+    path: `/${locale}`,
+    siteName: t("title"),
+    description: t("description"),
+  });
 }
 
 // Home page.
