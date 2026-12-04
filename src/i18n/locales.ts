@@ -29,4 +29,16 @@ export const LOCALE_SETTINGS: Record<AppLocale, LocaleSettings> = {
     tag: "fr-CH",
     openGraphLocale: "fr_CH",
   },
+  de: {
+    label: "DE",
+    name: "Deutsch",
+    tag: "de-CH",
+    openGraphLocale: "de_CH",
+  },
+  en: {
+    label: "EN",
+    name: "English",
+    tag: "en",
+    openGraphLocale: "en_GB",
+  },
 };

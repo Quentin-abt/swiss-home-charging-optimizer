@@ -525,6 +525,7 @@ export default function MethodologyPage({
             })}
           </p>
           <p>{t("transparency.analytics")}</p>
+          <p>{t("transparency.languageCookie")}</p>
         </Section>
 
         <p className="text-sm text-muted-foreground">

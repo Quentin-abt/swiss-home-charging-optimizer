@@ -1,0 +1,547 @@
+{
+  "Metadata": {
+    "title": "Swiss Home Charging Optimizer",
+    "description": "How much does charging my electric car really cost when I live in an apartment in Switzerland?"
+  },
+  "Layout": {
+    "skipToContent": "Skip to main content",
+    "brand": "Swiss Home Charging Optimizer",
+    "brandHomeLabel": "Swiss Home Charging Optimizer, back to the home page"
+  },
+  "Navigation": {
+    "label": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "home": "Home",
+    "simulator": "Calculator",
+    "myRights": "My rights",
+    "methodology": "Methodology"
+  },
+  "Footer": {
+    "tagline": "A free, independent tool to understand the cost of charging when you live in an apartment in Switzerland.",
+    "status": "Project in development.",
+    "linksLabel": "Useful links",
+    "methodology": "Methodology and sources",
+    "code": "Source code (GitHub)",
+    "reportError": "Report an error"
+  },
+  "HomePage": {
+    "title": "How much does charging your electric car <highlight>really</highlight> cost when you live in an apartment?",
+    "description": "Compare your charging options with the electricity prices of your municipality, and know what to ask your property manager.",
+    "cta": "Calculate my cost",
+    "secondaryCta": "See the method",
+    "featuresTitle": "What the tool gives you",
+    "features": {
+      "prices": {
+        "title": "Your municipality’s prices",
+        "text": "The {year} electricity tariff of your municipality and your grid operator, from ElCom’s open data."
+      },
+      "options": {
+        "title": "Every option compared",
+        "text": "Slow or fast public charging, charging at work, a home charger and smart charging: in CHF per year and per 100 km."
+      },
+      "action": {
+        "title": "From figures to action",
+        "text": "Your rights as a tenant or condominium owner, and a letter ready to send to your property manager."
+      }
+    },
+    "trust": "Free, independent, no sign-up. No account and no database: what you enter stays in your browser and in the page address. Open <method>method</method> and <code>code</code>.",
+    "howItWorks": {
+      "title": "How it works",
+      "stepLabel": "Step {number}",
+      "steps": {
+        "municipality": {
+          "title": "Your municipality and your driving",
+          "text": "Enter your municipality, your kilometres and where you charge today."
+        },
+        "compare": {
+          "title": "We compare every option",
+          "text": "Public charging, charging at work, a home charger and smart charging, in CHF per year and per 100 km."
+        },
+        "act": {
+          "title": "You know what to ask your property manager",
+          "text": "Your rights, your negotiation limit and a letter ready to send."
+        }
+      }
+    },
+    "example": {
+      "badge": "Example",
+      "title": "A preview of the result",
+      "description": "A tenant who only charges in public: {km} km per year, {consumption} kWh/100 km. Example home price: {price} CHF/kWh incl. VAT.",
+      "today": "Today",
+      "home": "Home charger",
+      "perYear": "{amount} CHF/year",
+      "savings": "Savings: about <highlight>{amount} CHF</highlight> per year",
+      "note": "Calculated by the calculator, with the detailed example in the methodology.",
+      "cta": "Run my calculation"
+    }
+  },
+  "SimulatorPage": {
+    "title": "Calculator",
+    "description": "Describe your situation in a few questions. You can change the suggested values.",
+    "metaDescription": "Calculate the annual cost of charging your electric car: public charging, charging at work, a home charger or smart charging, with your municipality’s electricity tariff."
+  },
+  "ResultsPage": {
+    "title": "Results",
+    "description": "The annual cost of your charging in three scenarios.",
+    "metaDescription": "The annual cost of your charging in three scenarios."
+  },
+  "MyRightsPage": {
+    "title": "My rights and next steps",
+    "description": "What the law says today, what could change, and how to make your request.",
+    "disclaimer": {
+      "title": "General information",
+      "text": "This page gives general information, not legal advice. It is up to date as of December 2026. For a specific case, contact a tenants’ association or a lawyer."
+    },
+    "tenant": {
+      "title": "You are a tenant",
+      "summary": "Unless your lease says otherwise, you need the landlord’s written consent, and the landlord may refuse.",
+      "noRight": "Today you have no right to a charger, unless your lease provides for one.",
+      "consent": "To install a charger, you need the landlord’s written consent (Art. 260a CO, Swiss Code of Obligations). The landlord may refuse.",
+      "inWriting": "Agree in writing with the landlord: who pays, the installation of a separate meter, and what happens when the lease ends. Will the charger be removed or not? Is compensation provided for?"
+    },
+    "condo": {
+      "title": "You own a condominium",
+      "summary": "Depending on your parking space, you may act alone, or the meeting of condominium owners decides.",
+      "closedBox": "Your parking space is a closed garage box held as an exclusive right: in principle you may act alone, if no work is needed on the common parts.",
+      "sharedGarage": "Your parking space is open, in a shared garage: the meeting of condominium owners decides.",
+      "majorities": "If the measure is considered necessary, a majority of all the condominium owners is required (Art. 647c CC, Swiss Civil Code). Otherwise, a majority of the condominium owners is required, who must also represent more than half of the ownership shares (Art. 647d CC).",
+      "inPractice": "In practice, your request stands a better chance if you pay for the connection and the charger has its own meter."
+    },
+    "future": {
+      "title": "What will change: the right to charge",
+      "summary": "A right to a basic installation is planned, but it is not yet in force.",
+      "project": "The Federal Council is preparing a revision of the Energy Act (EnA), following motion 23.3936. The draft was in consultation from 19 June to 12 October 2026. It is not yet in force, and its date of entry into force is not known.",
+      "basicInstallation": "Tenants and condominium owners could require a basic installation: the power supply up to the parking space, metering of the consumption and, if needed, load management.",
+      "conditions": "Planned conditions: living in the building, renting the parking space with the apartment from the same landlord (subtenants included), and the installation must be reasonable for the owner. In a dispute, the civil courts would decide.",
+      "costs": "The costs of the basic installation could generally be passed on in the rent of the parking space. The charger itself would be paid for by the user."
+    },
+    "steps": {
+      "title": "Your next steps",
+      "readLease": "Read your lease or the condominium regulations again.",
+      "calculate": "Calculate your savings with <link>the calculator</link>.",
+      "write": "Write to your property manager: <link>the letter below</link> is ready to complete.",
+      "together": "Suggest a joint solution with other interested tenants: a shared installation with load management costs less per parking space."
+    },
+    "sources": {
+      "title": "Sources",
+      "federalCouncil": "Federal Council: “Bundesrat will Zugang zu Ladeinfrastruktur zu Hause verbessern”, press release of 19 June 2026 (in German)",
+      "draftLaw": "Draft amendment of the Energy Act sent to consultation (PDF, in German)",
+      "lawch2026": "law.ch: “Elektrofahrzeug-Ladeinfrastruktur zu Hause: Bundesrat will Zugang verbessern”, 29 June 2026 (in German)",
+      "lawchTenants": "law.ch: “E-Ladestationen als neues Streitthema, Teil 1 – Installation einer E-Ladestation in Mehrfamilien-Miethäusern”, October 2018 (in German)",
+      "lawchCondo": "law.ch: “E-Ladestationen als neues Streitthema, Teil 2 – Installation einer E-Ladestation im Stockwerkeigentum”, October 2018 (in German)",
+      "energieSchweiz": "SwissEnergy: “Ladeinfrastruktur in Mietobjekten” (in German)",
+      "co260a": "Swiss Code of Obligations, Art. 260a (Fedlex)",
+      "cc647c": "Swiss Civil Code, Art. 647c (Fedlex)",
+      "cc647d": "Swiss Civil Code, Art. 647d (Fedlex)"
+    },
+    "letter": {
+      "title": "Letter to your property manager",
+      "intro": "Fill in the fields: the letter updates as you type. Read it through before sending it.",
+      "prefilled": "The place and the annual savings come from your calculation.",
+      "fields": {
+        "name": "Your first and last name",
+        "address": "Your address",
+        "addressHelp": "Street, then postcode and town on a second line.",
+        "parkingNumber": "Number of your parking space",
+        "agency": "Name of the property manager"
+      },
+      "previewTitle": "Letter preview",
+      "copy": "Copy the letter",
+      "print": "Print",
+      "copied": "Letter copied.",
+      "copyFailed": "Copying failed: select the text of the letter and copy it."
+    },
+    "metaDescription": "Tenant or condominium owner in Switzerland: what the law says about installing a charger, the planned right to charge, and a letter to send to your property manager."
+  },
+  "MethodologyPage": {
+    "title": "Methodology and sources",
+    "description": "How the tool calculates your costs, with which assumptions and which data.",
+    "summary": {
+      "title": "In short",
+      "p1": "The tool estimates how much charging your electric car costs you in a year. It compares three situations: today (without a home charger), with a home charger at the standard tariff, and with a smart charger that charges when electricity is cheaper.",
+      "p2": "For each situation, it gives the cost in CHF per year and in CHF per 100 km.",
+      "p3": "It also shows how much you would save with a charger, and up to which monthly surcharge the charger is still worth it for you."
+    },
+    "diagram": {
+      "title": "The calculation in four steps",
+      "energy": {
+        "title": "Energy",
+        "text": "Kilometres per year × the car’s consumption"
+      },
+      "losses": {
+        "title": "Losses",
+        "text": "Part of the electricity you pay for is lost while charging"
+      },
+      "price": {
+        "title": "Price by location",
+        "text": "Home, work, public slow (AC) or fast (DC)"
+      },
+      "cost": {
+        "title": "Annual cost",
+        "text": "In CHF per year, for each scenario"
+      }
+    },
+    "calculation": {
+      "title": "How the calculation works",
+      "inWords": "In words",
+      "step1": "Energy: from the kilometres per year and the consumption shown by the car, we get the energy that goes into the battery each year.",
+      "step2": "Cost per charging location: for each location (home, work, public slow AC, public fast DC), the share of the energy charged there is multiplied by the price per kWh. It is then divided by the charging efficiency, because part of the electricity you pay for is lost while charging.",
+      "step3": "Annual cost: the costs of all locations are added up. In the scenarios with a home charger, 12 times the monthly surcharge for the equipped parking space is added.",
+      "step4": "Cost per 100 km: the annual cost divided by the number of hundreds of kilometres driven.",
+      "step5": "Savings: today’s cost minus the cost of the scenario.",
+      "step6": "Maximum worthwhile surcharge: the difference between today’s cost and the energy cost with a charger, divided by 12 months.",
+      "inFormulas": "In formulas",
+      "f1": "E = D / 100 × C",
+      "f2": "Cost<sub>i</sub> = E × s<sub>i</sub> × p<sub>i</sub> / η<sub>i</sub>",
+      "f3": "Annual cost = Σ Cost<sub>i</sub> + 12 × F",
+      "f4": "Cost per 100 km = Annual cost / (D / 100)",
+      "f5": "Savings = Annual cost (today) − Annual cost (scenario)",
+      "f6": "Maximum surcharge = (Annual cost (today) − Energy cost (charger)) / 12",
+      "legend": "D: kilometres per year. C: consumption (kWh/100 km). E: energy per year (kWh). i: charging location. s<sub>i</sub>: share of charging at this location. p<sub>i</sub>: price per kWh. η<sub>i</sub>: charging efficiency. F: monthly surcharge (CHF/month), only with a home charger.",
+      "scenariosTitle": "The three scenarios",
+      "s1": "Today: your current charging split, without a surcharge.",
+      "s2": "Home charger: the share at work does not change; everything you charge in public (slow and fast) is charged at home, at your municipality’s standard tariff, plus the monthly surcharge.",
+      "s3": "Smart charger: like the home charger, but with your off-peak or dynamic price. If you do not know it, the result is a range between the standard tariff and the standard tariff minus {reduction}%."
+    },
+    "example": {
+      "title": "Step-by-step example",
+      "intro": "A tenant only charges in public: {km} km per year, {consumption} kWh/100 km, {ac}% slow charging (AC) and {dc}% fast charging (DC). For the example, the home price is {homePrice} CHF/kWh incl. VAT; the calculator uses your municipality’s tariff.",
+      "energy": "Energy: {km} km / 100 × {consumption} kWh/100 km = {energy} kWh per year.",
+      "location": "{location}: {energy} kWh × {share}% × {price} CHF/kWh / {efficiency} = {cost} CHF per year.",
+      "today": "Cost today: {costs} = {total} CHF per year, or {per100km} CHF per 100 km.",
+      "home": "With a home charger, the public charging is done at home ({homeShare}%): {energy} kWh × {homeShare}% × {homePrice} CHF/kWh / {efficiency} = {cost} CHF per year, or {per100km} CHF per 100 km.",
+      "savings": "Savings: {today} − {home} = about {savings} CHF per year.",
+      "rounding": "Amounts are rounded to the franc; the calculation itself keeps all decimals."
+    },
+    "locations": {
+      "home": "At home",
+      "work": "At work",
+      "publicAC": "Public, slow (AC)",
+      "publicDC": "Public, fast (DC)"
+    },
+    "assumptions": {
+      "title": "The assumptions",
+      "intro": "These are the starting values. Most of them can be changed in the calculator, under “Change the assumptions”.",
+      "colParameter": "Assumption",
+      "colValue": "Value",
+      "colSource": "Source",
+      "colWhy": "Why",
+      "editable": "Can be changed in the calculator",
+      "fixed": "Cannot be changed",
+      "km": {
+        "name": "Kilometres per year",
+        "value": "{value} km/year",
+        "source": "TCS, reference value",
+        "why": "Reference mileage used by the TCS."
+      },
+      "consumption": {
+        "name": "Consumption",
+        "value": "{value} kWh/100 km",
+        "source": "ADAC, 2026 tests",
+        "why": "There is no official Swiss average in kWh: the SFOE publishes the consumption of new cars in petrol equivalent. The starting value lies within the range measured by the ADAC (13.4 to 29.7 kWh/100 km depending on the model). Replace it with the consumption shown by your car."
+      },
+      "homePrice": {
+        "name": "Home price",
+        "value": "{year} tariff of your municipality and your grid operator, incl. VAT",
+        "source": "ElCom, open data",
+        "why": "Regulated tariff of your grid operator."
+      },
+      "fallback": {
+        "name": "Fallback price",
+        "value": "{value} CHF/kWh incl. VAT ({exclVat} CHF/kWh excl. VAT + {vat}%)",
+        "source": "Swiss Confederation, {year} median of the H4 profile",
+        "why": "Used when your municipality’s tariff is not available."
+      },
+      "vat": {
+        "name": "VAT",
+        "value": "{value}%",
+        "source": "Swiss standard rate since 2024",
+        "why": "ElCom prices exclude VAT; it is added to compare them with public prices, which include VAT."
+      },
+      "efficiencyAC": {
+        "name": "AC charging efficiency",
+        "value": "{value}%",
+        "source": "TCS, 26 vehicles measured (December 2025)",
+        "why": "About 7% losses in converting the current and 4% in the battery."
+      },
+      "efficiencyDC": {
+        "name": "DC charging efficiency",
+        "value": "{value}%",
+        "source": "Derived from the TCS measurements; consistent with the ADAC (1 to 10% losses in the vehicle)",
+        "why": "With fast charging, the current is converted in the charging station, before the meter: the operator pays for it."
+      },
+      "publicAC": {
+        "name": "Public price, slow (AC)",
+        "value": "{value} CHF/kWh",
+        "source": "TCS, 2026 reference prices",
+        "why": "Median price of slow public charging (range 0.40 to 0.55 CHF/kWh)."
+      },
+      "publicDC": {
+        "name": "Public price, fast (DC)",
+        "value": "{value} CHF/kWh",
+        "source": "TCS, 2026 reference prices",
+        "why": "Median price of fast charging (up to 0.65 CHF/kWh)."
+      },
+      "work": {
+        "name": "Price at work",
+        "value": "{value} CHF/kWh",
+        "source": "Project choice",
+        "why": "Starting value; enter the price charged by your employer."
+      },
+      "surcharge": {
+        "name": "Monthly surcharge",
+        "value": "{value} CHF/month",
+        "source": "Project choice",
+        "why": "Starting value; enter the amount asked by your property manager or your condominium owners’ association."
+      },
+      "reduction": {
+        "name": "Savings from smart charging (if price unknown)",
+        "value": "up to {value}%",
+        "source": "SRF, on EKZ’s dynamic tariffs",
+        "why": "Announced order of magnitude (up to a fifth): an announced maximum, not a measured value. If you know your off-peak or dynamic price, enter it."
+      }
+    },
+    "data": {
+      "title": "The data",
+      "elcom": "The home price comes from the {year} tariffs published by ElCom (the Swiss Federal Electricity Commission) for each municipality and each grid operator: H4 profile (5-room apartment, 4'500 kWh per year), standard product. This price includes energy, grid use, metering, municipal levies and the federal grid surcharge. If your municipality has several grid operators, the calculator asks you for yours.",
+      "vat": "ElCom prices are published excluding VAT, while public charging prices include VAT. To compare like with like, the tool adds VAT ({vat}%) to ElCom prices: all prices used in the calculation include VAT.",
+      "fixedCosts": "Fixed costs (annual standing charge) are not counted: the tool calculates the additional cost of charging, and the standing charge is paid with or without an electric car.",
+      "fallback": "If your municipality has no {year} tariff, or if you do not choose one, the tool uses the Swiss {year} median of the H4 profile: {exclVat} CHF/kWh excl. VAT, or {value} CHF/kWh incl. VAT.",
+      "answers": "In the calculator, two simple questions replace the percentages. At work: Never = {never}%, Sometimes = {sometimes}%, Often = {often}%. The rest is charged in public: all slow (AC), all fast (DC), or half and half if you answer “Both”. In this mode, the home share is 0%, because the question describes your situation without a charger. You can also enter the four percentages directly with “Exact split”."
+    },
+    "limits": {
+      "title": "The limits",
+      "longTrips": "Fast charging on long trips is not separated from everyday charging.",
+      "offPeak": "ElCom data contain no off-peak tariffs per municipality, and tariff structures vary between suppliers (for example, CKW dropped day/night tariffs in 2025). That is why the smart charger uses your price or a range.",
+      "chargerCost": "The purchase and installation price of the charger is not taken into account: tenants usually pay a monthly surcharge instead.",
+      "smartRange": "The low end of the smart charger’s range is an announced maximum, not a measured value.",
+      "consumption": "The default consumption is only indicative: yours can be very different depending on the car.",
+      "median": "The median calculated from our data differs by about 0.4 ct/kWh from the official median, because ElCom’s calculation method is not published. The prices per municipality match the source exactly (checked for example for CKW).",
+      "siselen": "For Siselen (BE), ElCom data contain no {year} tariff: the fallback price is used.",
+      "mergers": "A merger of municipalities that took effect on 1 January {year} would not yet appear under the new name."
+    },
+    "sources": {
+      "title": "Sources",
+      "intro": "All sources were consulted and checked in December 2026. Most of them are in German.",
+      "elcom": "ElCom: “Strompreise Schweiz”, electricity tariffs per municipality",
+      "dataReadme": "Our data: {year} tariffs per municipality and their documentation (GitHub)",
+      "tariffs2027": "Swiss Confederation: “Leicht sinkende Strompreise 2027”, press release of 8 September 2026",
+      "tcsLosses": "TCS: “Elektroautos: 11 Prozent der Energie geht schon vor der Fahrt verloren”, press release of 9 December 2025",
+      "tcsPrices": "TCS: “Elektroauto unterwegs günstig laden: Die wichtigsten Spartipps für Pendler und Ferienreisen” (reference prices, as of February 2026)",
+      "tcsNoWallbox": "TCS: “E-Auto ohne eigene Wallbox: Machbar oder unmöglich?”, press release of 19 March 2026 (PDF)",
+      "srf": "SRF: “EKZ bieten neu dynamische Stromtarife an – viele andere noch nicht”",
+      "adacLosses": "ADAC: “Ladeverluste beim Elektroauto: So viel Strom geht beim Laden verloren”",
+      "adacConsumption": "ADAC: “ADAC Elektroauto Test (2026): Reichweite & Verbrauch im Vergleich”",
+      "sfoe": "Swiss Confederation (SFOE): “Importeure neuer Fahrzeuge senken CO2-Emissionen deutlich”"
+    },
+    "transparency": {
+      "title": "Transparency",
+      "openCode": "The code is open: the tool’s source code is public, under the MIT licence. <link>See the code on GitHub</link>.",
+      "reportError": "Spotted a wrong value or an outdated source? <link>Report an error on GitHub</link> (a GitHub account is required).",
+      "analytics": "Visit statistics: we count page views anonymously, without cookies and without the values you enter (they are removed from the addresses before anything is sent).",
+      "languageCookie": "The site uses a single cookie: it remembers the language you chose."
+    },
+    "updatedAt": "Last updated: {date}",
+    "metaDescription": "The formulas, assumptions, ElCom data and sources of the calculator, explained simply."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Back to the home page"
+  },
+  "Simulator": {
+    "municipality": {
+      "label": "Your municipality",
+      "placeholder": "Search for a municipality",
+      "loading": "Loading municipalities…",
+      "loadError": "The municipalities’ tariffs could not be loaded: the Swiss median will be used.",
+      "noResult": "No municipality found. Without a municipality, the Swiss median is used.",
+      "option": "{name} ({canton})",
+      "selected": "Selected municipality: {name} ({canton})",
+      "change": "Change municipality",
+      "help": "Without a municipality, the Swiss median is used ({price} CHF/kWh incl. VAT)."
+    },
+    "operator": {
+      "legend": "Your municipality has several grid operators. Which one supplies your electricity?",
+      "option": "{name} – {price} CHF/kWh incl. VAT"
+    },
+    "km": {
+      "label": "Kilometres per year",
+      "unit": "km/year"
+    },
+    "consumption": {
+      "label": "Consumption shown by the car",
+      "unit": "kWh/100 km",
+      "help": "Shown on the on-board computer."
+    },
+    "plausibility": {
+      "kmPerYear": "Unusual value: the usual range is {min} to {max} km per year. Check what you entered; the calculation still works.",
+      "consumptionKWhPer100km": "Unusual value: the usual range is {min} to {max} kWh/100 km. Check what you entered; the calculation still works."
+    },
+    "chargingToday": {
+      "legend": "Where do you charge today?",
+      "work": {
+        "legend": "At work",
+        "never": "Never",
+        "sometimes": "Sometimes",
+        "often": "Often"
+      },
+      "public": {
+        "legend": "In public, mostly",
+        "ac": "Slow (AC)",
+        "dc": "Fast (DC)",
+        "both": "Both"
+      },
+      "showPrecise": "Exact split",
+      "showSimple": "Back to the simple questions"
+    },
+    "precise": {
+      "legend": "Split of your charging (%)",
+      "home": "At home",
+      "work": "At work",
+      "publicAC": "Public, slow (AC)",
+      "publicDC": "Public, fast (DC)",
+      "total": "Total: {total}%"
+    },
+    "surcharge": {
+      "label": "Monthly surcharge for an equipped parking space (optional)",
+      "unit": "CHF/month",
+      "help": "Amount asked by your property manager or your condominium owners’ association for a parking space with a charger. Leave 0 if you do not know."
+    },
+    "assumptions": {
+      "toggle": "Change the assumptions",
+      "homePrice": "Home price (CHF/kWh incl. VAT)",
+      "homePriceHelp": "Prefilled with your municipality’s tariff.",
+      "workPrice": "Price at work (CHF/kWh incl. VAT)",
+      "publicACPrice": "Public price, slow AC (CHF/kWh incl. VAT)",
+      "publicDCPrice": "Public price, fast DC (CHF/kWh incl. VAT)",
+      "smartPrice": "Off-peak or dynamic price (CHF/kWh incl. VAT, optional)",
+      "smartPriceHelp": "Without this price, the smart charger is estimated as a range.",
+      "efficiencyAC": "AC charging efficiency (%)",
+      "efficiencyDC": "DC charging efficiency (%)",
+      "whereFrom": "Where do these values come from?"
+    },
+    "submit": "Calculate",
+    "errorSummary": "Some fields need to be corrected.",
+    "errorItem": "{field}: {message}",
+    "sections": {
+      "home": "Your home",
+      "car": "Your car",
+      "charging": "Your charging today",
+      "parking": "Your parking space"
+    }
+  },
+  "Validation": {
+    "NOT_A_FINITE_NUMBER": "Enter a number.",
+    "NEGATIVE_VALUE": "The value cannot be negative.",
+    "ZERO_VALUE": "The value must be greater than 0.",
+    "SHARES_NOT_100_PERCENT": "The shares must add up to 100%.",
+    "EFFICIENCY_OUT_OF_RANGE": "The efficiency must be between 0 (excluded) and 100%.",
+    "REDUCTION_OUT_OF_RANGE": "The reduction must be between 0 and 100%.",
+    "OPERATOR_REQUIRED": "Choose your grid operator."
+  },
+  "Fields": {
+    "kmPerYear": "Kilometres per year",
+    "consumptionKWhPer100km": "Consumption",
+    "monthlySurcharge": "Monthly surcharge",
+    "smartChargingPrice": "Off-peak or dynamic price",
+    "smartChargingReduction": "Smart charging reduction",
+    "operator": "Grid operator",
+    "shares": {
+      "total": "Charging split",
+      "home": "Share at home",
+      "work": "Share at work",
+      "publicAC": "Share in public, slow (AC)",
+      "publicDC": "Share in public, fast (DC)"
+    },
+    "prices": {
+      "home": "Home price",
+      "work": "Price at work",
+      "publicAC": "Public price, slow (AC)",
+      "publicDC": "Public price, fast (DC)"
+    },
+    "efficiencies": {
+      "ac": "AC efficiency",
+      "dc": "DC efficiency"
+    }
+  },
+  "Results": {
+    "loading": "Calculating…",
+    "invalidLink": "This results link is incomplete or invalid.",
+    "invalidValues": "Some values in this link are not valid:",
+    "toSimulator": "Run a calculation",
+    "headline": {
+      "savings": "With a home charger, you would save about <highlight>{amount} CHF</highlight> per year.",
+      "noSavings": "A home charger would not save you money in your situation."
+    },
+    "fallbackNotice": "Your municipality’s tariff is not available: the Swiss median is used.",
+    "scenarios": {
+      "today": "Today",
+      "homeCharger": "Home charger",
+      "smartCharger": "Smart charger"
+    },
+    "card": {
+      "perYear": "{amount} CHF/year",
+      "per100km": "{amount} CHF/100 km",
+      "perYearRange": "{min} – {max} CHF/year",
+      "per100kmRange": "{min} – {max} CHF/100 km",
+      "surchargeIncluded": "Including {amount} CHF/year of surcharge for the equipped parking space.",
+      "estimate": "Estimated range: your off-peak or dynamic price is not known.",
+      "smartPrice": "With your price of {price} CHF/kWh incl. VAT.",
+      "estimateBadge": "Estimate",
+      "recommended": "Recommended"
+    },
+    "chart": {
+      "title": "Annual charging cost per scenario",
+      "estimatedRange": "Estimated range",
+      "tableScenario": "Scenario",
+      "tablePerYear": "CHF per year",
+      "tablePer100km": "CHF per 100 km"
+    },
+    "toMyRights": "My rights and next steps",
+    "transparency": {
+      "elcom": "Calculation based on: {municipality}, {operator}, {price} CHF/kWh incl. VAT (ElCom {year}).",
+      "fallback": "Calculation based on the Swiss median: {price} CHF/kWh incl. VAT (ElCom {year}).",
+      "user": "Calculation based on a home price of {price} CHF/kWh incl. VAT (entered by you).",
+      "methodology": "Methodology and sources"
+    },
+    "negotiationLimit": {
+      "title": "Your negotiation limit",
+      "positive": "Above a surcharge of {amount} CHF per month, the charger would no longer save you money. Keep this figure to yourself.",
+      "noSavings": "A home charger would not save you money in your situation.",
+      "private": "For you only"
+    }
+  },
+  "Letter": {
+    "placeholders": {
+      "name": "[Your name]",
+      "address": "[Your address]",
+      "parkingNumber": "[Space no.]",
+      "agency": "[Property manager’s name]",
+      "place": "[Place]"
+    },
+    "placeDate": "{place}, {date}",
+    "subject": "Request for permission to install a charger on parking space no. {parkingNumber}",
+    "salutation": "Dear Sir or Madam,",
+    "request": "I would like to be able to charge an electric vehicle on my parking space no. {parkingNumber}. I am therefore asking for your permission to install, or have installed, a charger on this space, with separate metering of the electricity consumed.",
+    "savings": "According to my calculations, a home charger would save me about {amount} CHF per year compared with my current situation.",
+    "costs": "I would be glad to discuss a contribution to the costs or a reasonable monthly surcharge for the equipped parking space.",
+    "federalProject": "For your information, in June 2026 the Federal Council sent to consultation a draft right to charge for tenants and condominium owners (revision of the Energy Act). This draft is not yet in force, but it supports my request.",
+    "reply": "I would be grateful for a written reply.",
+    "closing": "Yours faithfully,"
+  },
+  "ShareImage": {
+    "alt": "Swiss Home Charging Optimizer: how much does charging your electric car really cost when you live in an apartment?",
+    "tagline": "Free and independent · ElCom {year} electricity tariffs"
+  },
+  "CallToAction": {
+    "title": "Calculate your real cost",
+    "text": "A few questions are enough. Free, no sign-up.",
+    "button": "Calculate my cost"
+  },
+  "Disclosure": {
+    "show": "Show details",
+    "hide": "Hide details"
+  }
+}
