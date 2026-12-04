@@ -5,6 +5,7 @@ import { Suspense, use } from "react";
 
 import { PageIntro } from "@/components/layout/page-intro";
 import { ResultsView } from "@/components/results/results-view";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({
   params,
@@ -14,7 +15,17 @@ export async function generateMetadata({
     locale: locale as Locale,
     namespace: "ResultsPage",
   });
-  return { title: t("title") };
+  const tSite = await getTranslations({
+    locale: locale as Locale,
+    namespace: "Metadata",
+  });
+  return pageMetadata({
+    path: `/${locale}/results`,
+    siteName: tSite("title"),
+    title: t("title"),
+    description: t("metaDescription"),
+    noIndex: true,
+  });
 }
 
 export default function ResultsPage({

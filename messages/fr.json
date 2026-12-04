@@ -49,11 +49,13 @@
   },
   "SimulatorPage": {
     "title": "Simulateur",
-    "description": "Décrivez votre situation en quelques questions. Les valeurs proposées peuvent être modifiées."
+    "description": "Décrivez votre situation en quelques questions. Les valeurs proposées peuvent être modifiées.",
+    "metaDescription": "Calculez le coût annuel de la recharge de votre voiture électrique : recharge publique, au travail, borne à domicile ou recharge pilotée, avec le tarif d'électricité de votre commune."
   },
   "ResultsPage": {
     "title": "Résultats",
-    "description": "Le coût annuel de votre recharge selon trois scénarios."
+    "description": "Le coût annuel de votre recharge selon trois scénarios.",
+    "metaDescription": "Le coût annuel de votre recharge selon trois scénarios."
   },
   "MyRightsPage": {
     "title": "Mes droits et prochaines étapes",
@@ -117,7 +119,8 @@
       "print": "Imprimer",
       "copied": "Lettre copiée.",
       "copyFailed": "La copie a échoué : sélectionnez le texte de la lettre et copiez-le."
-    }
+    },
+    "metaDescription": "Locataire ou copropriétaire en Suisse : ce que dit la loi sur l'installation d'une borne de recharge, le projet de droit à la recharge, et une lettre à envoyer à votre régie."
   },
   "MethodologyPage": {
     "title": "Méthodologie et sources",
@@ -284,9 +287,11 @@
     "transparency": {
       "title": "Transparence",
       "openCode": "Le code est ouvert : le code source de l'outil est public, sous licence MIT. <link>Voir le code sur GitHub</link>.",
-      "reportError": "Vous avez repéré une valeur fausse ou une source dépassée ? <link>Signalez une erreur sur GitHub</link> (un compte GitHub est nécessaire)."
+      "reportError": "Vous avez repéré une valeur fausse ou une source dépassée ? <link>Signalez une erreur sur GitHub</link> (un compte GitHub est nécessaire).",
+      "analytics": "Statistiques de visite : nous comptons les pages vues de façon anonyme, sans cookies et sans les valeurs que vous saisissez (elles sont retirées des adresses avant tout envoi)."
     },
-    "updatedAt": "Dernière mise à jour : {date}"
+    "updatedAt": "Dernière mise à jour : {date}",
+    "metaDescription": "Les formules, les hypothèses, les données ElCom et les sources du simulateur, expliquées simplement."
   },
   "NotFound": {
     "title": "Page introuvable",
@@ -468,5 +473,9 @@
     "federalProject": "Pour information, le Conseil fédéral a mis en consultation en juin 2026 un projet de droit à la recharge pour les locataires et les copropriétaires (révision de la loi sur l'énergie). Ce projet n'est pas encore en vigueur, mais il va dans le sens de ma demande.",
     "reply": "Je vous remercie de me répondre par écrit.",
     "closing": "Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées."
+  },
+  "ShareImage": {
+    "alt": "Swiss Home Charging Optimizer : combien vous coûte vraiment la recharge de votre voiture électrique quand vous habitez en appartement ?",
+    "tagline": "Gratuit et indépendant · tarifs d'électricité ElCom {year}"
   }
 }

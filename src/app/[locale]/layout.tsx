@@ -3,9 +3,11 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { SiteAnalytics } from "@/components/layout/analytics";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { routing } from "@/i18n/routing";
+import { siteUrl } from "@/lib/site";
 
 import { sourceSans } from "../fonts";
 import "../globals.css";
@@ -24,6 +26,8 @@ export async function generateMetadata({
     namespace: "Metadata",
   });
   return {
+    // Relative URLs (canonical, Open Graph) resolve against the site address.
+    metadataBase: new URL(siteUrl()),
     // Pages set their own title; it is rendered as "Page · Site name".
     title: { default: t("title"), template: `%s · ${t("title")}` },
     description: t("description"),
@@ -62,6 +66,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer />
+          <SiteAnalytics />
         </NextIntlClientProvider>
       </body>
     </html>

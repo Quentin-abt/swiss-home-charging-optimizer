@@ -8,6 +8,7 @@ import { Suspense, use } from "react";
 import { PageIntro } from "@/components/layout/page-intro";
 import { LandlordLetter } from "@/components/letter/landlord-letter";
 import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 import { SOURCES } from "./sources";
 
@@ -19,7 +20,16 @@ export async function generateMetadata({
     locale: locale as Locale,
     namespace: "MyRightsPage",
   });
-  return { title: t("title") };
+  const tSite = await getTranslations({
+    locale: locale as Locale,
+    namespace: "Metadata",
+  });
+  return pageMetadata({
+    path: `/${locale}/my-rights`,
+    siteName: tSite("title"),
+    title: t("title"),
+    description: t("metaDescription"),
+  });
 }
 
 /** A titled section with a bullet list. */

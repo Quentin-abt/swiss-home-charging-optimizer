@@ -1,0 +1,6 @@
+# 0011. Privacy-preserving analytics with page views only
+
+- **Status:** Accepted (2026-12-04)
+- **Context:** We need to know whether the tool is used, without cookies or a consent banner. The simulator's inputs live in the URL of the results page (ADR 0009), so any analytics tool would receive them unless filtered. The project runs on the Vercel Hobby plan, whose Web Analytics counts page views only (no custom events) and keeps data for one month.
+- **Decision:** Use Vercel Web Analytics (`@vercel/analytics`, no cookies). Its `beforeSend` filter (`src/lib/analytics/sanitize-url.ts`, tested) removes the query string and hash from every URL, so only paths such as `/fr/results` are sent; Vercel's script only sends external referrers. No custom events. Indicators are page views: views of `/fr/results` = completed simulations; views of `/fr/my-rights` = interest in taking action.
+- **Consequences:** No input (municipality, prices, savings) ever reaches the statistics, which the methodology page states. Indicators are approximate (a reload counts as a new view) and only one month of history is kept. Custom events (e.g. letter copied) can be added later on a paid plan, still without any user value.
