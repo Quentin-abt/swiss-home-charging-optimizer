@@ -3,6 +3,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { SiteAnalytics } from "@/components/layout/analytics";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { routing } from "@/i18n/routing";
@@ -62,6 +63,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer />
+          <SiteAnalytics />
         </NextIntlClientProvider>
       </body>
     </html>
