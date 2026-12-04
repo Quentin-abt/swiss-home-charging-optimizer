@@ -11,7 +11,7 @@ files (target host: Vercel).
  ──────────                                    ─────────────────
  public sources ──▶ scripts/ ──▶ data/*.json ─┐
  (ElCom, TCS)                                 ├─▶ Next.js build ──▶ static pages
- messages/fr.json ────────────────────────────┤                         │
+ messages/*.json ─────────────────────────────┤                         │
  src/lib/engine (pure TS) ────────────────────┘                         ▼
                                               user inputs ──▶ engine ──▶ results
 ```
@@ -20,7 +20,7 @@ files (target host: Vercel).
 
 | Layer   | Location                             | Responsibility                                                                  |
 | ------- | ------------------------------------ | ------------------------------------------------------------------------------- |
-| Routing | `src/app/[locale]/`                  | One folder per page; the `[locale]` segment comes first (`/fr/...`).            |
+| Routing | `src/app/[locale]/`                  | One folder per page; the `[locale]` segment comes first (`/fr`, `/de`, `/en`).  |
 | UI      | `src/components/`                    | `ui/`: shadcn/ui primitives. `layout/`: header, footer, page bands, cards.      |
 | i18n    | `src/i18n/`, `messages/`             | Locale list, message loading, locale-aware links. All UI text is in `messages`. |
 | Engine  | `src/lib/engine/`                    | Pure TypeScript calculations, no React/Next.js import, unit-tested with Vitest. |
@@ -28,10 +28,12 @@ files (target host: Vercel).
 
 ## Request flow
 
-1. A visitor opens `/`. `src/proxy.ts` (next-intl) redirects to `/fr`.
+1. A visitor opens `/`. `src/proxy.ts` (next-intl) redirects to the
+   language of the `NEXT_LOCALE` cookie if set, else of the browser
+   (`Accept-Language`), else `/de` (ADR 0013).
 2. `app/[locale]/layout.tsx` validates the locale, sets `<html lang>`, and
    renders the header, `<main>` and footer.
-3. The page reads its text with `useTranslations`, from `messages/fr.json`.
+3. The page reads its text with `useTranslations`, from `messages/<locale>.json`.
 4. Unknown paths under `/fr/...` hit a catch-all route that renders the
    localized 404 page.
 
@@ -66,8 +68,8 @@ The work is split in two moments:
   Its `beforeSend` filter strips query strings and hashes, so the
   statistics only see paths like `/fr/results`, never the inputs
   (ADR 0011).
-- **Search engines:** each page has a French title and description, a
-  canonical URL and a generated share image (`opengraph-image.tsx`).
+- **Search engines:** each page has a title and description in its
+  language, a canonical URL, hreflang links to the other languages and a generated share image (`opengraph-image.tsx`).
   `sitemap.xml` lists the public pages; the results page is `noindex`.
   The site address comes from `NEXT_PUBLIC_SITE_URL`, else Vercel's
   production URL (`src/lib/site.ts`).
