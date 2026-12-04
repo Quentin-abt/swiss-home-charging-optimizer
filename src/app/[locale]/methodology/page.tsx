@@ -44,7 +44,7 @@ import {
 import { buildWorkedExample } from "@/lib/methodology/worked-example";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
-import { REPORT_ERROR_URL, REPOSITORY_URL, SOURCES } from "./sources";
+import { REPORT_ERROR_URL, REPOSITORY_URL, sources } from "./sources";
 
 /** Rows of the assumptions table (keys of MethodologyPage.assumptions). */
 type AssumptionKey =
@@ -491,7 +491,7 @@ export default function MethodologyPage({
         <Section id="sources" title={t("sources.title")}>
           <p>{t("sources.intro")}</p>
           <ul className="list-disc space-y-2 pl-5 text-sm">
-            {SOURCES.map((source) => (
+            {sources(locale).map((source) => (
               <li key={source.href}>
                 <a href={source.href} className={linkClass} rel="noreferrer">
                   {t(`sources.${source.labelKey}`, { year })}

@@ -13,7 +13,7 @@ import { LandlordLetter } from "@/components/letter/landlord-letter";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
-import { SOURCES } from "./sources";
+import { sources } from "./sources";
 
 export async function generateMetadata({
   params,
@@ -190,7 +190,7 @@ export default function MyRightsPage({
           {t("sources.title")}
         </h2>
         <ul className="list-disc space-y-2 pl-5 text-sm">
-          {SOURCES.map((source) => (
+          {sources(locale).map((source) => (
             <li key={source.href}>
               <a href={source.href} className={linkClass} rel="noreferrer">
                 {t(`sources.${source.labelKey}`)}
