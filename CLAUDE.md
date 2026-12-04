@@ -77,7 +77,9 @@ test:coverage and build. Run them locally before pushing.
 - `src/app/[locale]/`: pages (`/fr/...`); `layout.tsx` renders `<html lang>`,
   header, main and footer. `src/app/layout.tsx` is a pass-through.
 - `src/components/ui/`: shadcn/ui components (add with `pnpm exec shadcn add <name>`).
-- `src/components/layout/`: header, navigation (`nav-items.ts`), footer.
+- `src/components/layout/`: header, navigation (`nav-items.ts`), footer,
+  page bands (`Container`, `PageSection`), `IconBadge`, `CollapsibleCard`,
+  `CallToActionBand`. `src/components/home/`: home illustration (SVG).
 - `src/components/simulator/`, `src/components/results/`,
   `src/components/letter/`: simulator form, results view and the letter to
   the property manager (client components).

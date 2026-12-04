@@ -56,6 +56,7 @@ export function LandlordLetter() {
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label}</Label>
       <Input
+        className="bg-card"
         id={id}
         value={value}
         onChange={(event) => {
@@ -84,6 +85,7 @@ export function LandlordLetter() {
         <div className="space-y-1.5">
           <Label htmlFor="letter-address">{t("fields.address")}</Label>
           <Textarea
+            className="bg-card"
             id="letter-address"
             rows={2}
             value={address}
@@ -123,7 +125,7 @@ export function LandlordLetter() {
 
       <article
         aria-label={t("previewTitle")}
-        className="space-y-4 rounded-md border p-6 print:border-0 print:p-0"
+        className="space-y-4 rounded-xl border bg-card p-6 print:border-0 print:p-0"
       >
         <p className="whitespace-pre-line">{letter.sender.join("\n")}</p>
         <p>{letter.recipient}</p>

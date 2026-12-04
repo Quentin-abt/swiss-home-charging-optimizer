@@ -26,7 +26,7 @@
     "reportError": "Signaler une erreur"
   },
   "HomePage": {
-    "title": "Combien vous coûte vraiment la recharge de votre voiture électrique quand vous habitez en appartement ?",
+    "title": "Combien vous coûte <highlight>vraiment</highlight> la recharge de votre voiture électrique quand vous habitez en appartement ?",
     "description": "Comparez vos options de recharge avec les tarifs d'électricité de votre commune, et sachez quoi demander à votre régie.",
     "cta": "Calculer mon coût",
     "secondaryCta": "Voir la méthode",
@@ -45,7 +45,36 @@
         "text": "Vos droits de locataire ou de copropriétaire, et une lettre prête à envoyer à votre régie."
       }
     },
-    "trust": "Gratuit, indépendant, sans inscription. Aucun compte ni base de données : vos saisies restent dans votre navigateur et dans l'adresse de la page. <method>Méthode</method> et <code>code</code> ouverts."
+    "trust": "Gratuit, indépendant, sans inscription. Aucun compte ni base de données : vos saisies restent dans votre navigateur et dans l'adresse de la page. <method>Méthode</method> et <code>code</code> ouverts.",
+    "howItWorks": {
+      "title": "Comment ça marche",
+      "stepLabel": "Étape {number}",
+      "steps": {
+        "municipality": {
+          "title": "Votre commune et vos trajets",
+          "text": "Indiquez votre commune, vos kilomètres et où vous rechargez aujourd'hui."
+        },
+        "compare": {
+          "title": "On compare toutes les options",
+          "text": "Recharge publique, au travail, borne à domicile et recharge pilotée, en CHF par an et pour 100 km."
+        },
+        "act": {
+          "title": "Vous savez quoi demander à votre régie",
+          "text": "Vos droits, votre limite pour négocier et une lettre prête à envoyer."
+        }
+      }
+    },
+    "example": {
+      "badge": "Exemple",
+      "title": "Un aperçu du résultat",
+      "description": "Une personne locataire qui recharge uniquement en public : {km} km par an, {consumption} kWh/100 km. Prix à domicile d'exemple : {price} CHF/kWh TTC.",
+      "today": "Aujourd'hui",
+      "home": "Borne à domicile",
+      "perYear": "{amount} CHF/an",
+      "savings": "Économie : environ <highlight>{amount} CHF</highlight> par an",
+      "note": "Calculé par le simulateur, avec l'exemple détaillé dans la méthodologie.",
+      "cta": "Faire ma simulation"
+    }
   },
   "SimulatorPage": {
     "title": "Simulateur",
@@ -66,12 +95,14 @@
     },
     "tenant": {
       "title": "Vous êtes locataire",
+      "summary": "Sauf clause dans votre bail, il vous faut l'accord écrit du bailleur, qui peut refuser.",
       "noRight": "Aujourd'hui, vous n'avez pas de droit à une borne, sauf si votre bail le prévoit.",
       "consent": "Pour installer une borne, il vous faut l'accord écrit du bailleur (art. 260a CO). Il peut refuser.",
       "inWriting": "Réglez par écrit avec le bailleur : qui paie, la pose d'un compteur séparé, et ce qui se passe en fin de bail. La borne sera-t-elle retirée ou non ? Une indemnité est-elle prévue ?"
     },
     "condo": {
       "title": "Vous êtes copropriétaire (PPE)",
+      "summary": "Selon votre place, vous pouvez agir seul ou c'est l'assemblée des copropriétaires qui décide.",
       "closedBox": "Votre place est un box fermé en propriété exclusive : en principe, vous pouvez agir seul, si aucun travail n'est nécessaire sur les parties communes.",
       "sharedGarage": "Votre place est ouverte, dans un garage commun : c'est l'assemblée des copropriétaires qui décide.",
       "majorities": "Si la mesure est jugée nécessaire, il faut la majorité de tous les copropriétaires (art. 647c CC). Sinon, il faut la majorité des copropriétaires, qui doivent aussi représenter plus de la moitié des quotes-parts (art. 647d CC).",
@@ -79,6 +110,7 @@
     },
     "future": {
       "title": "Ce qui va changer : le droit à la recharge",
+      "summary": "Un droit à une installation de base est en projet, mais il n'est pas encore en vigueur.",
       "project": "Le Conseil fédéral prépare une révision de la loi sur l'énergie, à la suite de la motion 23.3936. Le projet a été mis en consultation du 19 juin au 12 octobre 2026. Il n'est pas encore en vigueur, et sa date d'entrée en vigueur n'est pas connue.",
       "basicInstallation": "Locataires et copropriétaires pourraient exiger une installation de base : l'alimentation électrique jusqu'à la place, un comptage de la consommation et, si nécessaire, une gestion de charge.",
       "conditions": "Conditions prévues : habiter l'immeuble, louer la place avec l'appartement auprès du même bailleur (sous-locataires compris), et l'installation doit être raisonnable pour le propriétaire. En cas de litige, ce sont les tribunaux civils qui trancheraient.",
@@ -130,6 +162,25 @@
       "p1": "L'outil estime combien vous coûte la recharge de votre voiture électrique en un an. Il compare trois situations : aujourd'hui (sans borne à domicile), avec une borne à domicile au tarif standard, et avec une borne pilotée qui recharge quand l'électricité est moins chère.",
       "p2": "Pour chaque situation, il donne le coût en CHF par an et en CHF pour 100 km.",
       "p3": "Il indique aussi combien vous économiseriez avec une borne, et jusqu'à quel supplément mensuel la borne reste avantageuse pour vous."
+    },
+    "diagram": {
+      "title": "Le calcul en quatre étapes",
+      "energy": {
+        "title": "Énergie",
+        "text": "Kilomètres par an × consommation de la voiture"
+      },
+      "losses": {
+        "title": "Pertes",
+        "text": "Une partie de l'électricité payée se perd pendant la recharge"
+      },
+      "price": {
+        "title": "Prix selon le lieu",
+        "text": "Domicile, travail, public lente (AC) ou rapide (DC)"
+      },
+      "cost": {
+        "title": "Coût annuel",
+        "text": "En CHF par an, pour chaque scénario"
+      }
     },
     "calculation": {
       "title": "Comment le calcul fonctionne",
@@ -433,7 +484,8 @@
       "surchargeIncluded": "Dont {amount} CHF/an de supplément pour la place équipée.",
       "estimate": "Fourchette estimée : votre prix heures creuses ou dynamique n'est pas connu.",
       "smartPrice": "Avec votre prix de {price} CHF/kWh TTC.",
-      "estimateBadge": "Estimation"
+      "estimateBadge": "Estimation",
+      "recommended": "Recommandé"
     },
     "chart": {
       "title": "Coût annuel de la recharge par scénario",
@@ -477,5 +529,14 @@
   "ShareImage": {
     "alt": "Swiss Home Charging Optimizer : combien vous coûte vraiment la recharge de votre voiture électrique quand vous habitez en appartement ?",
     "tagline": "Gratuit et indépendant · tarifs d'électricité ElCom {year}"
+  },
+  "CallToAction": {
+    "title": "Calculez votre coût réel",
+    "text": "Quelques questions suffisent. Gratuit, sans inscription.",
+    "button": "Calculer mon coût"
+  },
+  "Disclosure": {
+    "show": "Voir le détail",
+    "hide": "Masquer le détail"
   }
 }

@@ -11,7 +11,7 @@ export function Footer() {
   const tLayout = useTranslations("Layout");
 
   return (
-    <footer className="mt-16 border-t bg-muted print:hidden">
+    <footer className="border-t bg-muted print:hidden">
       <div className="mx-auto grid max-w-5xl gap-6 px-4 py-10 text-sm sm:grid-cols-[2fr_1fr] sm:px-6">
         <div className="space-y-2">
           <p className="flex items-center gap-2 font-semibold">
