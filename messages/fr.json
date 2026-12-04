@@ -484,7 +484,8 @@
       "surchargeIncluded": "Dont {amount} CHF/an de supplément pour la place équipée.",
       "estimate": "Fourchette estimée : votre prix heures creuses ou dynamique n'est pas connu.",
       "smartPrice": "Avec votre prix de {price} CHF/kWh TTC.",
-      "estimateBadge": "Estimation"
+      "estimateBadge": "Estimation",
+      "recommended": "Recommandé"
     },
     "chart": {
       "title": "Coût annuel de la recharge par scénario",

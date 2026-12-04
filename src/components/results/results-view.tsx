@@ -1,6 +1,11 @@
 "use client";
 
-import { ArrowRightIcon, EyeOffIcon, InfoIcon } from "lucide-react";
+import {
+  ArrowRightIcon,
+  BadgeCheckIcon,
+  EyeOffIcon,
+  InfoIcon,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
@@ -25,6 +30,7 @@ import {
 } from "@/lib/format/display";
 
 import { type ChartScenario, ResultsChart } from "./results-chart";
+import { useCountUp } from "./use-count-up";
 
 /** Top border color of each scenario card, matching the chart colors. */
 const TONE_BORDER: Record<ChartScenario["tone"], string> = {
@@ -88,6 +94,43 @@ export function ResultsView() {
   }
 
   return <Results params={parsed.params} result={result} />;
+}
+
+const HEADLINE_CLASS =
+  "max-w-3xl text-2xl leading-snug font-semibold tracking-tight text-balance sm:text-4xl sm:leading-tight";
+
+/**
+ * The savings sentence, with the amount counting up in under a second.
+ * The animated copy is hidden from screen readers, which read the same
+ * sentence with the final amount.
+ */
+function SavingsHeadline({ savings }: { savings: number }) {
+  const t = useTranslations("Results");
+  const language = useLocale();
+  const shown = useCountUp(savings, roundToTen);
+  const sentence = (amount: number) =>
+    t.rich("headline.savings", {
+      amount: formatFrancs(amount, language),
+      highlight: (chunks: ReactNode) => (
+        <span className="whitespace-nowrap text-primary tabular-nums">
+          {chunks}
+        </span>
+      ),
+    });
+
+  return (
+    // The invisible final sentence and the animated one share one grid
+    // cell: the block keeps its final size, so nothing below moves.
+    <p className={cn("grid", HEADLINE_CLASS)}>
+      <span aria-hidden className="invisible col-start-1 row-start-1">
+        {sentence(savings)}
+      </span>
+      <span aria-hidden className="col-start-1 row-start-1">
+        {sentence(shown)}
+      </span>
+      <span className="sr-only">{sentence(savings)}</span>
+    </p>
+  );
 }
 
 function Results({
@@ -172,18 +215,11 @@ function Results({
     <div className="mt-8 space-y-10">
       <div className="space-y-4">
         {/* The main figure: the clearest number on the page. */}
-        <p className="max-w-3xl text-2xl leading-snug font-semibold tracking-tight text-balance sm:text-4xl sm:leading-tight">
-          {savings !== null
-            ? t.rich("headline.savings", {
-                amount: francs(savings),
-                highlight: (chunks: ReactNode) => (
-                  <span className="whitespace-nowrap text-primary tabular-nums">
-                    {chunks}
-                  </span>
-                ),
-              })
-            : t("headline.noSavings")}
-        </p>
+        {savings !== null ? (
+          <SavingsHeadline savings={savings} />
+        ) : (
+          <p className={HEADLINE_CLASS}>{t("headline.noSavings")}</p>
+        )}
         {homePrice.source === "fallback" && (
           <p className="flex max-w-3xl gap-2 rounded-lg border border-estimate-border bg-estimate p-3 text-sm text-estimate-foreground">
             <InfoIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
@@ -199,12 +235,21 @@ function Results({
               className={cn(
                 "h-full gap-3 border-t-4 py-5",
                 TONE_BORDER[s.tone],
-                s.tone === "home" && "border-primary bg-accent",
+                // Highlighted only when the home charger saves money.
+                s.tone === "home" &&
+                  savings !== null &&
+                  "border-primary bg-accent",
               )}
             >
               <CardHeader className="px-5">
-                <CardTitle>
+                <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-base font-semibold">{s.name}</h2>
+                  {s.tone === "home" && savings !== null && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
+                      <BadgeCheckIcon aria-hidden className="size-3.5" />
+                      {t("card.recommended")}
+                    </span>
+                  )}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-1.5 px-5">
