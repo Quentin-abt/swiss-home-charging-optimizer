@@ -61,7 +61,7 @@ export default async function LocaleLayout({
           <main
             id="main-content"
             tabIndex={-1}
-            className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 focus:outline-none sm:px-6 sm:py-14 print:p-0"
+            className="w-full flex-1 focus:outline-none"
           >
             {children}
           </main>

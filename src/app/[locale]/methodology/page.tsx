@@ -28,6 +28,7 @@ import {
 } from "@/lib/format/display";
 import { buildWorkedExample } from "@/lib/methodology/worked-example";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { Container } from "@/components/layout/container";
 
 import { REPORT_ERROR_URL, REPOSITORY_URL, SOURCES } from "./sources";
 
@@ -205,237 +206,247 @@ export default function MethodologyPage({
   ];
 
   return (
-    <div
-      // Reading comfort: text lines limited to about 68 characters; the
-      // assumptions table keeps the full width.
-      className="max-w-4xl space-y-12 leading-relaxed sm:text-[1.0625rem] [&_li]:max-w-[68ch] [&_p]:max-w-[68ch]"
-    >
-      <PageIntro title={t("title")} description={t("description")} />
+    <Container className="py-10 sm:py-14 print:p-0">
+      <div
+        // Reading comfort: text lines limited to about 68 characters; the
+        // assumptions table keeps the full width.
+        className="max-w-4xl space-y-12 leading-relaxed sm:text-[1.0625rem] [&_li]:max-w-[68ch] [&_p]:max-w-[68ch]"
+      >
+        <PageIntro title={t("title")} description={t("description")} />
 
-      <Section id="en-bref" title={t("summary.title")}>
-        <p>{t("summary.p1")}</p>
-        <p>{t("summary.p2")}</p>
-        <p>{t("summary.p3")}</p>
-      </Section>
+        <Section id="en-bref" title={t("summary.title")}>
+          <p>{t("summary.p1")}</p>
+          <p>{t("summary.p2")}</p>
+          <p>{t("summary.p3")}</p>
+        </Section>
 
-      <Section id="calcul" title={t("calculation.title")}>
-        <h3 className="font-semibold">{t("calculation.inWords")}</h3>
-        <ol className="list-decimal space-y-3 pl-5 marker:font-semibold marker:text-primary">
-          {(
-            ["step1", "step2", "step3", "step4", "step5", "step6"] as const
-          ).map((step) => (
-            <li key={step}>{t(`calculation.${step}`)}</li>
-          ))}
-        </ol>
-        <h3 className="font-semibold">{t("calculation.inFormulas")}</h3>
-        <ol className="list-[parenthesized-decimal] space-y-1 rounded-md bg-muted p-4 pl-10 font-mono text-sm">
-          {(["f1", "f2", "f3", "f4", "f5", "f6"] as const).map((formula) => (
-            <li key={formula}>{t.rich(`calculation.${formula}`, { sub })}</li>
-          ))}
-        </ol>
-        <p className="text-sm text-muted-foreground">
-          {t.rich("calculation.legend", { sub })}
-        </p>
-        <h3 className="font-semibold">{t("calculation.scenariosTitle")}</h3>
-        <ul className="list-disc space-y-3 pl-5 marker:text-primary">
-          <li>{t("calculation.s1")}</li>
-          <li>{t("calculation.s2")}</li>
-          <li>
-            {t("calculation.s3", {
-              reduction: percent(SMART_CHARGING_REDUCTION),
-            })}
-          </li>
-        </ul>
-      </Section>
-
-      <Section id="exemple" title={t("example.title")}>
-        <p>
-          {t("example.intro", {
-            km: number(example.inputs.kmPerYear, 0),
-            consumption: number(example.inputs.consumptionKWhPer100km, 1),
-            ac: percent(example.inputs.shares.publicAC),
-            dc: percent(example.inputs.shares.publicDC),
-            homePrice,
-          })}
-        </p>
-        <ol className="list-decimal space-y-3 pl-5 marker:font-semibold marker:text-primary">
-          <li>
-            {t("example.energy", {
-              km: number(example.inputs.kmPerYear, 0),
-              consumption: number(example.inputs.consumptionKWhPer100km, 1),
-              energy,
-            })}
-          </li>
-          {example.todaySteps.map((step) => (
-            <li key={step.location}>
-              {t("example.location", {
-                location: t(`locations.${step.location}`),
-                energy,
-                share: percent(step.share),
-                price: price(step.pricePerKWh),
-                efficiency: number(step.efficiency),
-                cost: francs(step.cost),
+        <Section id="calcul" title={t("calculation.title")}>
+          <h3 className="font-semibold">{t("calculation.inWords")}</h3>
+          <ol className="list-decimal space-y-3 pl-5 marker:font-semibold marker:text-primary">
+            {(
+              ["step1", "step2", "step3", "step4", "step5", "step6"] as const
+            ).map((step) => (
+              <li key={step}>{t(`calculation.${step}`)}</li>
+            ))}
+          </ol>
+          <h3 className="font-semibold">{t("calculation.inFormulas")}</h3>
+          <ol className="list-[parenthesized-decimal] space-y-1 rounded-md bg-muted p-4 pl-10 font-mono text-sm">
+            {(["f1", "f2", "f3", "f4", "f5", "f6"] as const).map((formula) => (
+              <li key={formula}>{t.rich(`calculation.${formula}`, { sub })}</li>
+            ))}
+          </ol>
+          <p className="text-sm text-muted-foreground">
+            {t.rich("calculation.legend", { sub })}
+          </p>
+          <h3 className="font-semibold">{t("calculation.scenariosTitle")}</h3>
+          <ul className="list-disc space-y-3 pl-5 marker:text-primary">
+            <li>{t("calculation.s1")}</li>
+            <li>{t("calculation.s2")}</li>
+            <li>
+              {t("calculation.s3", {
+                reduction: percent(SMART_CHARGING_REDUCTION),
               })}
             </li>
-          ))}
-          <li>
-            {t("example.today", {
-              costs: example.todaySteps.map((s) => francs(s.cost)).join(" + "),
-              total: francs(example.todayAnnualCost),
-              per100km: formatTwoDecimals(example.todayCostPer100km, locale),
-            })}
-          </li>
-          <li>
-            {t("example.home", {
-              homeShare: percent(example.homeShare),
-              energy,
+          </ul>
+        </Section>
+
+        <Section id="exemple" title={t("example.title")}>
+          <p>
+            {t("example.intro", {
+              km: number(example.inputs.kmPerYear, 0),
+              consumption: number(example.inputs.consumptionKWhPer100km, 1),
+              ac: percent(example.inputs.shares.publicAC),
+              dc: percent(example.inputs.shares.publicDC),
               homePrice,
-              efficiency: number(example.assumptions.efficiencies.ac),
-              cost: francs(example.homeAnnualCost),
-              per100km: formatTwoDecimals(example.homeCostPer100km, locale),
             })}
-          </li>
-          <li>
-            {t("example.savings", {
-              today: francs(example.todayAnnualCost),
-              home: francs(example.homeAnnualCost),
-              savings: francs(example.savings),
-            })}
-          </li>
-        </ol>
-        <p className="text-sm text-muted-foreground">{t("example.rounding")}</p>
-      </Section>
-
-      <Section id="hypotheses" title={t("assumptions.title")}>
-        <p>{t("assumptions.intro")}</p>
-        {/* Scrolls inside its box if needed: the page itself never overflows. */}
-        <div className="overflow-x-auto rounded-md border">
-          <table className="w-full min-w-[36rem] text-left text-sm">
-            <caption className="sr-only">{t("assumptions.title")}</caption>
-            <thead className="bg-muted">
-              <tr>
-                <th scope="col" className="p-3">
-                  {t("assumptions.colParameter")}
-                </th>
-                <th scope="col" className="p-3">
-                  {t("assumptions.colValue")}
-                </th>
-                <th scope="col" className="p-3">
-                  {t("assumptions.colSource")}
-                </th>
-                <th scope="col" className="p-3">
-                  {t("assumptions.colWhy")}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {assumptionRows.map((row) => (
-                <tr key={row.key} className="border-t align-top">
-                  <th scope="row" className="p-3 font-medium">
-                    {t(`assumptions.${row.key}.name`)}
-                  </th>
-                  <td className="p-3">
-                    {row.value}
-                    <span className="mt-1 block text-xs text-muted-foreground">
-                      {row.editable
-                        ? t("assumptions.editable")
-                        : t("assumptions.fixed")}
-                    </span>
-                  </td>
-                  <td className="p-3">
-                    {t(`assumptions.${row.key}.source`, { year })}
-                  </td>
-                  <td className="p-3">{t(`assumptions.${row.key}.why`)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Section>
-
-      <Section id="donnees" title={t("data.title")}>
-        <p>{t("data.elcom", { year })}</p>
-        <p>{t("data.vat", { vat: percent(VAT_RATE) })}</p>
-        <p>{t("data.fixedCosts")}</p>
-        <p>
-          {t("data.fallback", {
-            year,
-            exclVat: price(FALLBACK_HOME_PRICE_EXCL_VAT),
-            value: price(FALLBACK_HOME_PRICE),
-          })}
-        </p>
-        <p>
-          {t("data.answers", {
-            never: percent(WORK_SHARES.never),
-            sometimes: percent(WORK_SHARES.sometimes),
-            often: percent(WORK_SHARES.often),
-          })}
-        </p>
-      </Section>
-
-      <Section id="limites" title={t("limits.title")}>
-        <ul className="list-disc space-y-3 pl-5 marker:text-primary">
-          {(
-            [
-              "longTrips",
-              "offPeak",
-              "chargerCost",
-              "smartRange",
-              "consumption",
-              "median",
-              "siselen",
-              "mergers",
-            ] as const
-          ).map((key) => (
-            <li key={key}>{t(`limits.${key}`, { year })}</li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="sources" title={t("sources.title")}>
-        <p>{t("sources.intro")}</p>
-        <ul className="list-disc space-y-2 pl-5 text-sm">
-          {SOURCES.map((source) => (
-            <li key={source.href}>
-              <a href={source.href} className={linkClass} rel="noreferrer">
-                {t(`sources.${source.labelKey}`, { year })}
-              </a>
+          </p>
+          <ol className="list-decimal space-y-3 pl-5 marker:font-semibold marker:text-primary">
+            <li>
+              {t("example.energy", {
+                km: number(example.inputs.kmPerYear, 0),
+                consumption: number(example.inputs.consumptionKWhPer100km, 1),
+                energy,
+              })}
             </li>
-          ))}
-        </ul>
-      </Section>
+            {example.todaySteps.map((step) => (
+              <li key={step.location}>
+                {t("example.location", {
+                  location: t(`locations.${step.location}`),
+                  energy,
+                  share: percent(step.share),
+                  price: price(step.pricePerKWh),
+                  efficiency: number(step.efficiency),
+                  cost: francs(step.cost),
+                })}
+              </li>
+            ))}
+            <li>
+              {t("example.today", {
+                costs: example.todaySteps
+                  .map((s) => francs(s.cost))
+                  .join(" + "),
+                total: francs(example.todayAnnualCost),
+                per100km: formatTwoDecimals(example.todayCostPer100km, locale),
+              })}
+            </li>
+            <li>
+              {t("example.home", {
+                homeShare: percent(example.homeShare),
+                energy,
+                homePrice,
+                efficiency: number(example.assumptions.efficiencies.ac),
+                cost: francs(example.homeAnnualCost),
+                per100km: formatTwoDecimals(example.homeCostPer100km, locale),
+              })}
+            </li>
+            <li>
+              {t("example.savings", {
+                today: francs(example.todayAnnualCost),
+                home: francs(example.homeAnnualCost),
+                savings: francs(example.savings),
+              })}
+            </li>
+          </ol>
+          <p className="text-sm text-muted-foreground">
+            {t("example.rounding")}
+          </p>
+        </Section>
 
-      <Section id="transparence" title={t("transparency.title")}>
-        <p>
-          {t.rich("transparency.openCode", {
-            link: (chunks: ReactNode) => (
-              <a href={REPOSITORY_URL} className={linkClass} rel="noreferrer">
-                {chunks}
-              </a>
-            ),
+        <Section id="hypotheses" title={t("assumptions.title")}>
+          <p>{t("assumptions.intro")}</p>
+          {/* Scrolls inside its box if needed: the page itself never overflows. */}
+          <div className="overflow-x-auto rounded-md border">
+            <table className="w-full min-w-[36rem] text-left text-sm">
+              <caption className="sr-only">{t("assumptions.title")}</caption>
+              <thead className="bg-muted">
+                <tr>
+                  <th scope="col" className="p-3">
+                    {t("assumptions.colParameter")}
+                  </th>
+                  <th scope="col" className="p-3">
+                    {t("assumptions.colValue")}
+                  </th>
+                  <th scope="col" className="p-3">
+                    {t("assumptions.colSource")}
+                  </th>
+                  <th scope="col" className="p-3">
+                    {t("assumptions.colWhy")}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {assumptionRows.map((row) => (
+                  <tr key={row.key} className="border-t align-top">
+                    <th scope="row" className="p-3 font-medium">
+                      {t(`assumptions.${row.key}.name`)}
+                    </th>
+                    <td className="p-3">
+                      {row.value}
+                      <span className="mt-1 block text-xs text-muted-foreground">
+                        {row.editable
+                          ? t("assumptions.editable")
+                          : t("assumptions.fixed")}
+                      </span>
+                    </td>
+                    <td className="p-3">
+                      {t(`assumptions.${row.key}.source`, { year })}
+                    </td>
+                    <td className="p-3">{t(`assumptions.${row.key}.why`)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Section>
+
+        <Section id="donnees" title={t("data.title")}>
+          <p>{t("data.elcom", { year })}</p>
+          <p>{t("data.vat", { vat: percent(VAT_RATE) })}</p>
+          <p>{t("data.fixedCosts")}</p>
+          <p>
+            {t("data.fallback", {
+              year,
+              exclVat: price(FALLBACK_HOME_PRICE_EXCL_VAT),
+              value: price(FALLBACK_HOME_PRICE),
+            })}
+          </p>
+          <p>
+            {t("data.answers", {
+              never: percent(WORK_SHARES.never),
+              sometimes: percent(WORK_SHARES.sometimes),
+              often: percent(WORK_SHARES.often),
+            })}
+          </p>
+        </Section>
+
+        <Section id="limites" title={t("limits.title")}>
+          <ul className="list-disc space-y-3 pl-5 marker:text-primary">
+            {(
+              [
+                "longTrips",
+                "offPeak",
+                "chargerCost",
+                "smartRange",
+                "consumption",
+                "median",
+                "siselen",
+                "mergers",
+              ] as const
+            ).map((key) => (
+              <li key={key}>{t(`limits.${key}`, { year })}</li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="sources" title={t("sources.title")}>
+          <p>{t("sources.intro")}</p>
+          <ul className="list-disc space-y-2 pl-5 text-sm">
+            {SOURCES.map((source) => (
+              <li key={source.href}>
+                <a href={source.href} className={linkClass} rel="noreferrer">
+                  {t(`sources.${source.labelKey}`, { year })}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="transparence" title={t("transparency.title")}>
+          <p>
+            {t.rich("transparency.openCode", {
+              link: (chunks: ReactNode) => (
+                <a href={REPOSITORY_URL} className={linkClass} rel="noreferrer">
+                  {chunks}
+                </a>
+              ),
+            })}
+          </p>
+          <p>
+            {t.rich("transparency.reportError", {
+              link: (chunks: ReactNode) => (
+                <a
+                  href={REPORT_ERROR_URL}
+                  className={linkClass}
+                  rel="noreferrer"
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
+          </p>
+          <p>{t("transparency.analytics")}</p>
+        </Section>
+
+        <p className="text-sm text-muted-foreground">
+          {t("updatedAt", {
+            date: new Intl.DateTimeFormat(`${locale}-CH`, {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            }).format(METHODOLOGY_UPDATED_AT),
           })}
         </p>
-        <p>
-          {t.rich("transparency.reportError", {
-            link: (chunks: ReactNode) => (
-              <a href={REPORT_ERROR_URL} className={linkClass} rel="noreferrer">
-                {chunks}
-              </a>
-            ),
-          })}
-        </p>
-        <p>{t("transparency.analytics")}</p>
-      </Section>
-
-      <p className="text-sm text-muted-foreground">
-        {t("updatedAt", {
-          date: new Intl.DateTimeFormat(`${locale}-CH`, {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-          }).format(METHODOLOGY_UPDATED_AT),
-        })}
-      </p>
-    </div>
+      </div>
+    </Container>
   );
 }

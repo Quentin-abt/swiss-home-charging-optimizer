@@ -6,6 +6,7 @@ import { use } from "react";
 import { PageIntro } from "@/components/layout/page-intro";
 import { SimulatorForm } from "@/components/simulator/simulator-form";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { Container } from "@/components/layout/container";
 
 export async function generateMetadata({
   params,
@@ -36,9 +37,11 @@ export default function SimulatorPage({
   const t = useTranslations("SimulatorPage");
 
   return (
-    <>
-      <PageIntro title={t("title")} description={t("description")} />
-      <SimulatorForm />
-    </>
+    <Container className="py-10 sm:py-14 print:p-0">
+      <>
+        <PageIntro title={t("title")} description={t("description")} />
+        <SimulatorForm />
+      </>
+    </Container>
   );
 }

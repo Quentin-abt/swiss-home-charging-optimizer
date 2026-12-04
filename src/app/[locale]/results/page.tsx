@@ -6,6 +6,7 @@ import { Suspense, use } from "react";
 import { PageIntro } from "@/components/layout/page-intro";
 import { ResultsView } from "@/components/results/results-view";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { Container } from "@/components/layout/container";
 
 export async function generateMetadata({
   params,
@@ -38,17 +39,19 @@ export default function ResultsPage({
   const tResults = useTranslations("Results");
 
   return (
-    <>
-      <PageIntro title={t("title")} description={t("description")} />
-      {/* The results are read from the URL in the browser: the page itself
+    <Container className="py-10 sm:py-14 print:p-0">
+      <>
+        <PageIntro title={t("title")} description={t("description")} />
+        {/* The results are read from the URL in the browser: the page itself
           stays static, and Suspense shows a short message meanwhile. */}
-      <Suspense
-        // Reserves the screen height while the results are computed in the
-        // browser, so the footer does not jump (layout shift).
-        fallback={<p className="mt-8 min-h-svh">{tResults("loading")}</p>}
-      >
-        <ResultsView />
-      </Suspense>
-    </>
+        <Suspense
+          // Reserves the screen height while the results are computed in the
+          // browser, so the footer does not jump (layout shift).
+          fallback={<p className="mt-8 min-h-svh">{tResults("loading")}</p>}
+        >
+          <ResultsView />
+        </Suspense>
+      </>
+    </Container>
   );
 }

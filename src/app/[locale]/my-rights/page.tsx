@@ -9,6 +9,7 @@ import { PageIntro } from "@/components/layout/page-intro";
 import { LandlordLetter } from "@/components/letter/landlord-letter";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { Container } from "@/components/layout/container";
 
 import { SOURCES } from "./sources";
 
@@ -57,104 +58,109 @@ export default function MyRightsPage({
   const t = useTranslations("MyRightsPage");
 
   return (
-    <div
-      // Reading comfort: text lines limited to about 68 characters.
-      className="max-w-4xl space-y-12 leading-relaxed sm:text-[1.0625rem] [&_li]:max-w-[68ch] [&_p]:max-w-[68ch]"
-    >
-      {/* Only the letter is printed (see the letter section). */}
-      <div className="space-y-12 print:hidden">
-        <PageIntro title={t("title")} description={t("description")} />
+    <Container className="py-10 sm:py-14 print:p-0">
+      <div
+        // Reading comfort: text lines limited to about 68 characters.
+        className="max-w-4xl space-y-12 leading-relaxed sm:text-[1.0625rem] [&_li]:max-w-[68ch] [&_p]:max-w-[68ch]"
+      >
+        {/* Only the letter is printed (see the letter section). */}
+        <div className="space-y-12 print:hidden">
+          <PageIntro title={t("title")} description={t("description")} />
 
-        <aside
-          aria-labelledby="disclaimer-title"
-          className="flex gap-3 rounded-xl bg-muted p-5"
-        >
-          <InfoIcon aria-hidden className="mt-1 size-5 shrink-0 text-primary" />
-          <div>
-            <h2 id="disclaimer-title" className="font-semibold">
-              {t("disclaimer.title")}
+          <aside
+            aria-labelledby="disclaimer-title"
+            className="flex gap-3 rounded-xl bg-muted p-5"
+          >
+            <InfoIcon
+              aria-hidden
+              className="mt-1 size-5 shrink-0 text-primary"
+            />
+            <div>
+              <h2 id="disclaimer-title" className="font-semibold">
+                {t("disclaimer.title")}
+              </h2>
+              <p className="mt-1">{t("disclaimer.text")}</p>
+            </div>
+          </aside>
+
+          <Section
+            title={t("tenant.title")}
+            items={[
+              t("tenant.noRight"),
+              t("tenant.consent"),
+              t("tenant.inWriting"),
+            ]}
+          />
+          <Section
+            title={t("condo.title")}
+            items={[
+              t("condo.closedBox"),
+              t("condo.sharedGarage"),
+              t("condo.majorities"),
+              t("condo.inPractice"),
+            ]}
+          />
+          <Section
+            title={t("future.title")}
+            items={[
+              t("future.project"),
+              t("future.basicInstallation"),
+              t("future.conditions"),
+              t("future.costs"),
+            ]}
+          />
+
+          <section className="space-y-3">
+            <h2 className="text-2xl font-semibold tracking-tight">
+              {t("steps.title")}
             </h2>
-            <p className="mt-1">{t("disclaimer.text")}</p>
-          </div>
-        </aside>
+            <ol className="list-decimal space-y-3 pl-5 marker:font-semibold marker:text-primary">
+              <li>{t("steps.readLease")}</li>
+              <li>
+                {t.rich("steps.calculate", {
+                  link: (chunks: ReactNode) => (
+                    <Link href="/simulator" className={linkClass}>
+                      {chunks}
+                    </Link>
+                  ),
+                })}
+              </li>
+              <li>
+                {t.rich("steps.write", {
+                  link: (chunks: ReactNode) => (
+                    <a href="#letter" className={linkClass}>
+                      {chunks}
+                    </a>
+                  ),
+                })}
+              </li>
+              <li>{t("steps.together")}</li>
+            </ol>
+          </section>
+        </div>
 
-        <Section
-          title={t("tenant.title")}
-          items={[
-            t("tenant.noRight"),
-            t("tenant.consent"),
-            t("tenant.inWriting"),
-          ]}
-        />
-        <Section
-          title={t("condo.title")}
-          items={[
-            t("condo.closedBox"),
-            t("condo.sharedGarage"),
-            t("condo.majorities"),
-            t("condo.inPractice"),
-          ]}
-        />
-        <Section
-          title={t("future.title")}
-          items={[
-            t("future.project"),
-            t("future.basicInstallation"),
-            t("future.conditions"),
-            t("future.costs"),
-          ]}
-        />
+        {/* Reads the simulator figures from the URL in the browser. */}
+        <div id="letter" className="scroll-mt-4">
+          <Suspense fallback={null}>
+            <LandlordLetter />
+          </Suspense>
+        </div>
 
-        <section className="space-y-3">
+        <section className="space-y-3 print:hidden">
           <h2 className="text-2xl font-semibold tracking-tight">
-            {t("steps.title")}
+            {t("sources.title")}
           </h2>
-          <ol className="list-decimal space-y-3 pl-5 marker:font-semibold marker:text-primary">
-            <li>{t("steps.readLease")}</li>
-            <li>
-              {t.rich("steps.calculate", {
-                link: (chunks: ReactNode) => (
-                  <Link href="/simulator" className={linkClass}>
-                    {chunks}
-                  </Link>
-                ),
-              })}
-            </li>
-            <li>
-              {t.rich("steps.write", {
-                link: (chunks: ReactNode) => (
-                  <a href="#letter" className={linkClass}>
-                    {chunks}
-                  </a>
-                ),
-              })}
-            </li>
-            <li>{t("steps.together")}</li>
-          </ol>
+          <ul className="list-disc space-y-2 pl-5 text-sm">
+            {SOURCES.map((source) => (
+              <li key={source.href}>
+                <a href={source.href} className={linkClass} rel="noreferrer">
+                  {t(`sources.${source.labelKey}`)}
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
-
-      {/* Reads the simulator figures from the URL in the browser. */}
-      <div id="letter" className="scroll-mt-4">
-        <Suspense fallback={null}>
-          <LandlordLetter />
-        </Suspense>
-      </div>
-
-      <section className="space-y-3 print:hidden">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          {t("sources.title")}
-        </h2>
-        <ul className="list-disc space-y-2 pl-5 text-sm">
-          {SOURCES.map((source) => (
-            <li key={source.href}>
-              <a href={source.href} className={linkClass} rel="noreferrer">
-                {t(`sources.${source.labelKey}`)}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+    </Container>
   );
 }
