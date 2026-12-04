@@ -93,10 +93,6 @@
       "title": "Information générale",
       "text": "Cette page donne une information générale, pas un conseil juridique. Elle est à jour en décembre 2026. Pour un cas précis, adressez-vous à une association de locataires ou à un avocat."
     },
-    "details": {
-      "show": "Voir le détail",
-      "hide": "Masquer le détail"
-    },
     "tenant": {
       "title": "Vous êtes locataire",
       "summary": "Sauf clause dans votre bail, il vous faut l'accord écrit du bailleur, qui peut refuser.",
@@ -166,6 +162,25 @@
       "p1": "L'outil estime combien vous coûte la recharge de votre voiture électrique en un an. Il compare trois situations : aujourd'hui (sans borne à domicile), avec une borne à domicile au tarif standard, et avec une borne pilotée qui recharge quand l'électricité est moins chère.",
       "p2": "Pour chaque situation, il donne le coût en CHF par an et en CHF pour 100 km.",
       "p3": "Il indique aussi combien vous économiseriez avec une borne, et jusqu'à quel supplément mensuel la borne reste avantageuse pour vous."
+    },
+    "diagram": {
+      "title": "Le calcul en quatre étapes",
+      "energy": {
+        "title": "Énergie",
+        "text": "Kilomètres par an × consommation de la voiture"
+      },
+      "losses": {
+        "title": "Pertes",
+        "text": "Une partie de l'électricité payée se perd pendant la recharge"
+      },
+      "price": {
+        "title": "Prix selon le lieu",
+        "text": "Domicile, travail, public lente (AC) ou rapide (DC)"
+      },
+      "cost": {
+        "title": "Coût annuel",
+        "text": "En CHF par an, pour chaque scénario"
+      }
     },
     "calculation": {
       "title": "Comment le calcul fonctionne",
@@ -518,5 +533,9 @@
     "title": "Calculez votre coût réel",
     "text": "Quelques questions suffisent. Gratuit, sans inscription.",
     "button": "Calculer mon coût"
+  },
+  "Disclosure": {
+    "show": "Voir le détail",
+    "hide": "Masquer le détail"
   }
 }

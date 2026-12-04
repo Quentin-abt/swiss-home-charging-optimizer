@@ -1,8 +1,23 @@
+import {
+  BatteryChargingIcon,
+  CalculatorIcon,
+  CoinsIcon,
+  DatabaseIcon,
+  ListOrderedIcon,
+  type LucideIcon,
+  MapPinIcon,
+  SlidersHorizontalIcon,
+  ZapOffIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { type Locale, useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { type ReactNode, use } from "react";
 
+import { CollapsibleCard } from "@/components/layout/collapsible-card";
+import { Container, PageSection } from "@/components/layout/container";
+import { IconBadge } from "@/components/layout/icon-badge";
+import { OpenDetailsOnHash } from "@/components/layout/open-details-on-hash";
 import { PageIntro } from "@/components/layout/page-intro";
 import { TARIFFS_YEAR } from "@/lib/data/tariffs";
 import {
@@ -28,7 +43,6 @@ import {
 } from "@/lib/format/display";
 import { buildWorkedExample } from "@/lib/methodology/worked-example";
 import { pageMetadata } from "@/lib/seo/page-metadata";
-import { Container } from "@/components/layout/container";
 
 import { REPORT_ERROR_URL, REPOSITORY_URL, SOURCES } from "./sources";
 
@@ -71,6 +85,17 @@ export async function generateMetadata({
 }
 
 const linkClass = "underline underline-offset-4";
+/** The four boxes of the calculation diagram, in order. */
+const DIAGRAM_STEPS: {
+  key: "energy" | "losses" | "price" | "cost";
+  icon: LucideIcon;
+}[] = [
+  { key: "energy", icon: BatteryChargingIcon },
+  { key: "losses", icon: ZapOffIcon },
+  { key: "price", icon: MapPinIcon },
+  { key: "cost", icon: CoinsIcon },
+];
+
 /** Rich-text tags used in the messages (<sub> in formulas). */
 const sub = (chunks: ReactNode) => <sub>{chunks}</sub>;
 
@@ -206,21 +231,69 @@ export default function MethodologyPage({
   ];
 
   return (
-    <Container className="py-10 sm:py-14 print:p-0">
-      <div
-        // Reading comfort: text lines limited to about 68 characters; the
-        // assumptions table keeps the full width.
-        className="max-w-4xl space-y-12 leading-relaxed sm:text-[1.0625rem] [&_li]:max-w-[68ch] [&_p]:max-w-[68ch]"
-      >
+    <div
+      // Reading comfort: text lines limited to about 68 characters; the
+      // assumptions table keeps the full width.
+      className="leading-relaxed sm:text-[1.0625rem] [&_li]:max-w-[68ch] [&_p]:max-w-[68ch]"
+    >
+      <OpenDetailsOnHash />
+      <Container className="py-10 sm:py-14">
         <PageIntro title={t("title")} description={t("description")} />
+      </Container>
 
+      {/* In short, with the diagram of the calculation. */}
+      <PageSection tone="tinted" className="space-y-10 [&>*]:max-w-4xl">
         <Section id="en-bref" title={t("summary.title")}>
           <p>{t("summary.p1")}</p>
           <p>{t("summary.p2")}</p>
           <p>{t("summary.p3")}</p>
         </Section>
 
-        <Section id="calcul" title={t("calculation.title")}>
+        <figure className="space-y-4">
+          <figcaption className="text-lg font-semibold">
+            {t("diagram.title")}
+          </figcaption>
+          {/* A list, so screen readers read the steps in order; the arrows
+              between the boxes are decorative. */}
+          <ol className="grid gap-3 sm:grid-cols-4 sm:gap-4">
+            {DIAGRAM_STEPS.map(({ key, icon }, index) => (
+              <li
+                key={key}
+                className="relative flex gap-3 rounded-2xl border bg-card p-4 sm:flex-col"
+              >
+                <IconBadge icon={icon} />
+                <div>
+                  <p className="font-semibold">
+                    <span className="sr-only">{index + 1}. </span>
+                    {t(`diagram.${key}.title`)}
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`diagram.${key}.text`)}
+                  </p>
+                </div>
+                {index < DIAGRAM_STEPS.length - 1 && (
+                  <span
+                    aria-hidden
+                    className="absolute -bottom-3 left-9 z-10 flex size-5 items-center justify-center rounded-full bg-primary text-[0.7rem] text-primary-foreground sm:top-1/2 sm:-right-3.5 sm:bottom-auto sm:left-auto sm:-translate-y-1/2"
+                  >
+                    <span className="sm:hidden">↓</span>
+                    <span className="hidden sm:inline">→</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </figure>
+      </PageSection>
+
+      {/* Technical details, folded: links to #calcul, #exemple,
+          #hypotheses or #donnees open the right card (OpenDetailsOnHash). */}
+      <PageSection className="reveal space-y-5 [&>*]:max-w-4xl">
+        <CollapsibleCard
+          id="calcul"
+          icon={CalculatorIcon}
+          title={t("calculation.title")}
+        >
           <h3 className="font-semibold">{t("calculation.inWords")}</h3>
           <ol className="list-decimal space-y-3 pl-5 marker:font-semibold marker:text-primary">
             {(
@@ -248,9 +321,13 @@ export default function MethodologyPage({
               })}
             </li>
           </ul>
-        </Section>
+        </CollapsibleCard>
 
-        <Section id="exemple" title={t("example.title")}>
+        <CollapsibleCard
+          id="exemple"
+          icon={ListOrderedIcon}
+          title={t("example.title")}
+        >
           <p>
             {t("example.intro", {
               km: number(example.inputs.kmPerYear, 0),
@@ -310,9 +387,13 @@ export default function MethodologyPage({
           <p className="text-sm text-muted-foreground">
             {t("example.rounding")}
           </p>
-        </Section>
+        </CollapsibleCard>
 
-        <Section id="hypotheses" title={t("assumptions.title")}>
+        <CollapsibleCard
+          id="hypotheses"
+          icon={SlidersHorizontalIcon}
+          title={t("assumptions.title")}
+        >
           <p>{t("assumptions.intro")}</p>
           {/* Scrolls inside its box if needed: the page itself never overflows. */}
           <div className="overflow-x-auto rounded-md border">
@@ -357,9 +438,13 @@ export default function MethodologyPage({
               </tbody>
             </table>
           </div>
-        </Section>
+        </CollapsibleCard>
 
-        <Section id="donnees" title={t("data.title")}>
+        <CollapsibleCard
+          id="donnees"
+          icon={DatabaseIcon}
+          title={t("data.title")}
+        >
           <p>{t("data.elcom", { year })}</p>
           <p>{t("data.vat", { vat: percent(VAT_RATE) })}</p>
           <p>{t("data.fixedCosts")}</p>
@@ -377,8 +462,10 @@ export default function MethodologyPage({
               often: percent(WORK_SHARES.often),
             })}
           </p>
-        </Section>
+        </CollapsibleCard>
+      </PageSection>
 
+      <PageSection tone="tinted" className="reveal [&>*]:max-w-4xl">
         <Section id="limites" title={t("limits.title")}>
           <ul className="list-disc space-y-3 pl-5 marker:text-primary">
             {(
@@ -397,7 +484,9 @@ export default function MethodologyPage({
             ))}
           </ul>
         </Section>
+      </PageSection>
 
+      <PageSection className="reveal space-y-12 [&>*]:max-w-4xl">
         <Section id="sources" title={t("sources.title")}>
           <p>{t("sources.intro")}</p>
           <ul className="list-disc space-y-2 pl-5 text-sm">
@@ -446,7 +535,7 @@ export default function MethodologyPage({
             }).format(METHODOLOGY_UPDATED_AT),
           })}
         </p>
-      </div>
-    </Container>
+      </PageSection>
+    </div>
   );
 }

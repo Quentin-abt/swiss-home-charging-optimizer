@@ -1,11 +1,4 @@
-import {
-  Building2Icon,
-  ChevronDownIcon,
-  InfoIcon,
-  KeyRoundIcon,
-  type LucideIcon,
-  ScaleIcon,
-} from "lucide-react";
+import { Building2Icon, InfoIcon, KeyRoundIcon, ScaleIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { type Locale, useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -13,8 +6,8 @@ import type { ReactNode } from "react";
 import { Suspense, use } from "react";
 
 import { Container, PageSection } from "@/components/layout/container";
+import { CollapsibleCard } from "@/components/layout/collapsible-card";
 import { CallToActionBand } from "@/components/layout/cta-band";
-import { IconBadge } from "@/components/layout/icon-badge";
 import { PageIntro } from "@/components/layout/page-intro";
 import { LandlordLetter } from "@/components/letter/landlord-letter";
 import { Link } from "@/i18n/navigation";
@@ -42,56 +35,14 @@ export async function generateMetadata({
   });
 }
 
-/**
- * One situation (tenant, condo owner, upcoming law): the title and a
- * one-sentence summary stay visible, the detailed points fold away in a
- * native <details>. The heading stays outside <summary>, so screen readers
- * keep it in the page outline (a heading inside <summary> is flattened).
- */
-function RightsCard({
-  icon,
-  title,
-  summary,
-  items,
-  showLabel,
-  hideLabel,
-}: {
-  icon: LucideIcon;
-  title: string;
-  summary: string;
-  items: string[];
-  showLabel: string;
-  hideLabel: string;
-}) {
+/** The detailed points of a situation. */
+function BulletList({ items }: { items: string[] }) {
   return (
-    <section className="rounded-2xl border bg-card p-5 sm:p-7">
-      <div className="flex gap-4">
-        <IconBadge icon={icon} />
-        <div className="space-y-1">
-          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-            {title}
-          </h2>
-          <p className="text-muted-foreground">{summary}</p>
-        </div>
-      </div>
-      <details className="group mt-4 sm:pl-15">
-        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-sm font-medium text-primary underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
-          <span className="group-open:hidden">{showLabel}</span>
-          <span className="hidden group-open:inline">{hideLabel}</span>
-          {/* Tells screen readers which section the button opens. */}
-          <span className="sr-only"> : {title}</span>
-          <ChevronDownIcon
-            aria-hidden
-            className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none"
-          />
-        </summary>
-        <ul className="mt-4 list-disc space-y-3 pl-5 marker:text-primary">
-          {items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </details>
-    </section>
+    <ul className="list-disc space-y-3 pl-5 marker:text-primary">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
   );
 }
 
@@ -107,10 +58,6 @@ export default function MyRightsPage({
   // The locale was already validated in app/[locale]/layout.tsx.
   setRequestLocale(locale as Locale);
   const t = useTranslations("MyRightsPage");
-  const detailLabels = {
-    showLabel: t("details.show"),
-    hideLabel: t("details.hide"),
-  };
 
   const steps: ReactNode[] = [
     t("steps.readLease"),
@@ -153,44 +100,48 @@ export default function MyRightsPage({
       <PageSection
         tone="tinted"
         className="space-y-5 print:hidden [&>*]:max-w-4xl"
-        // The section has no visible title: each card has its own heading.
-        aria-label={t("title")}
       >
-        <RightsCard
+        <CollapsibleCard
           icon={KeyRoundIcon}
           title={t("tenant.title")}
           summary={t("tenant.summary")}
-          items={[
-            t("tenant.noRight"),
-            t("tenant.consent"),
-            t("tenant.inWriting"),
-          ]}
-          {...detailLabels}
-        />
-        <RightsCard
+        >
+          <BulletList
+            items={[
+              t("tenant.noRight"),
+              t("tenant.consent"),
+              t("tenant.inWriting"),
+            ]}
+          />
+        </CollapsibleCard>
+        <CollapsibleCard
           icon={Building2Icon}
           title={t("condo.title")}
           summary={t("condo.summary")}
-          items={[
-            t("condo.closedBox"),
-            t("condo.sharedGarage"),
-            t("condo.majorities"),
-            t("condo.inPractice"),
-          ]}
-          {...detailLabels}
-        />
-        <RightsCard
+        >
+          <BulletList
+            items={[
+              t("condo.closedBox"),
+              t("condo.sharedGarage"),
+              t("condo.majorities"),
+              t("condo.inPractice"),
+            ]}
+          />
+        </CollapsibleCard>
+        <CollapsibleCard
           icon={ScaleIcon}
           title={t("future.title")}
           summary={t("future.summary")}
-          items={[
-            t("future.project"),
-            t("future.basicInstallation"),
-            t("future.conditions"),
-            t("future.costs"),
-          ]}
-          {...detailLabels}
-        />
+        >
+          <BulletList
+            items={[
+              t("future.project"),
+              t("future.basicInstallation"),
+              t("future.conditions"),
+              t("future.costs"),
+            ]}
+          />
+        </CollapsibleCard>
       </PageSection>
 
       {/* Next steps as a numbered timeline. */}
