@@ -374,6 +374,10 @@
       "unit": "kWh/100 km",
       "help": "Visible dans l'ordinateur de bord."
     },
+    "plausibility": {
+      "kmPerYear": "Valeur inhabituelle : la plage habituelle va de {min} à {max} km par an. Vérifiez votre saisie, le calcul reste possible.",
+      "consumptionKWhPer100km": "Valeur inhabituelle : la plage habituelle va de {min} à {max} kWh/100 km. Vérifiez votre saisie, le calcul reste possible."
+    },
     "chargingToday": {
       "legend": "Où rechargez-vous aujourd'hui ?",
       "work": {

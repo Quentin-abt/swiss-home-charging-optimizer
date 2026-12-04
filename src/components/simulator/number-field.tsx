@@ -1,8 +1,15 @@
+"use client";
+
+import { InfoIcon } from "lucide-react";
+import { useState } from "react";
+
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 /**
- * A labelled text input for numbers, with optional unit, help and error.
+ * A labelled text input for numbers, with optional unit, help, error and
+ * warning. The warning (an unusual value, non-blocking) only shows once the
+ * user leaves the field, so it does not flash while a number is typed.
  * type="text" + inputMode="decimal" (instead of type="number") lets users
  * type a comma as decimal separator, as usual in Switzerland, and still shows
  * a numeric keyboard on mobile.
@@ -15,6 +22,7 @@ export function NumberField({
   unit,
   help,
   error,
+  warning,
 }: {
   id: string;
   label: string;
@@ -23,11 +31,20 @@ export function NumberField({
   unit?: string;
   help?: string;
   error?: string;
+  warning?: string;
 }) {
+  const [isEditing, setIsEditing] = useState(false);
+  const shownWarning = isEditing || error ? undefined : warning;
   const unitId = `${id}-unit`;
   const helpId = `${id}-help`;
   const errorId = `${id}-error`;
-  const describedBy = [unit && unitId, help && helpId, error && errorId]
+  const warningId = `${id}-warning`;
+  const describedBy = [
+    unit && unitId,
+    help && helpId,
+    error && errorId,
+    shownWarning && warningId,
+  ]
     .filter(Boolean)
     .join(" ");
 
@@ -42,6 +59,8 @@ export function NumberField({
           autoComplete="off"
           value={value}
           onChange={(event) => onChange(event.target.value)}
+          onFocus={() => setIsEditing(true)}
+          onBlur={() => setIsEditing(false)}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy || undefined}
           className="max-w-40"
@@ -57,6 +76,19 @@ export function NumberField({
           {help}
         </p>
       )}
+      {/* Always rendered, so screen readers announce the warning when it
+          appears. Neutral colors: red is for errors, amber for estimates. */}
+      <div aria-live="polite">
+        {shownWarning && (
+          <p id={warningId} className="flex gap-1.5 text-sm">
+            <InfoIcon
+              aria-hidden
+              className="mt-0.5 size-4 shrink-0 text-primary"
+            />
+            {shownWarning}
+          </p>
+        )}
+      </div>
       {error && (
         <p id={errorId} className="text-sm font-medium text-destructive">
           {error}

@@ -14,22 +14,41 @@ export interface FormIssue {
   code: FormIssueCode;
 }
 
-/**
- * Parses a number typed in the form. Accepts a comma or a dot as decimal
- * separator and Swiss thousands separators ("15'000", "15 000").
- * Returns NaN when the text is empty or not a number, which the engine
- * reports as NOT_A_FINITE_NUMBER.
- */
-export function parseDecimal(raw: string): number {
-  const cleaned = raw
-    .trim()
-    .replace(/['’\s  ]/g, "")
-    .replace(",", ".");
-  if (cleaned === "") return Number.NaN;
-  return Number(cleaned);
+/** Spaces and apostrophes: thousands separators in every language. */
+const GROUP_SEPARATORS = /['’\s\u00a0\u202f]/g;
+
+/** Text -> number, or NaN when empty or not a number. */
+function toNumber(cleaned: string): number {
+  return cleaned === "" ? Number.NaN : Number(cleaned);
 }
 
-/** Parses an optional field: empty means "not given". */
+/**
+ * Parses a whole-number field (km per year, monthly surcharge). The comma
+ * is a thousands separator here, like the apostrophe and spaces: "15,000",
+ * "15'000" and "15 000" all give 15000, whatever the UI language. A dot
+ * stays a decimal point. Returns NaN when the text is empty or not a number,
+ * which the engine reports as NOT_A_FINITE_NUMBER.
+ */
+export function parseWholeNumber(raw: string): number {
+  return toNumber(raw.trim().replace(GROUP_SEPARATORS, "").replace(/,/g, ""));
+}
+
+/**
+ * Parses a decimal field (consumption, prices, efficiencies, shares). A
+ * comma or a dot is the decimal separator ("17,5" and "17.5" give 17.5),
+ * whatever the UI language, so a French speaker on the English pages gets
+ * the same result. Spaces and apostrophes are thousands separators.
+ */
+export function parseDecimal(raw: string): number {
+  return toNumber(raw.trim().replace(GROUP_SEPARATORS, "").replace(",", "."));
+}
+
+/** Parses an optional whole-number field: empty means "not given". */
+export function parseOptionalWholeNumber(raw: string): number | undefined {
+  return raw.trim() === "" ? undefined : parseWholeNumber(raw);
+}
+
+/** Parses an optional decimal field: empty means "not given". */
 export function parseOptionalDecimal(raw: string): number | undefined {
   return raw.trim() === "" ? undefined : parseDecimal(raw);
 }
