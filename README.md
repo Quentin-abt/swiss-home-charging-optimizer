@@ -97,6 +97,12 @@ docs/                          # Architecture, design system, calculation model,
 
 More detail in [`docs/architecture.md`](docs/architecture.md).
 
+### Environment variables
+
+| Variable               | Purpose                                                                                                                                                                                |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Optional. Public address of the site (e.g. a custom domain), used for canonical URLs, the sitemap and share images. Defaults to Vercel's production URL, then `http://localhost:3000`. |
+
 ## License
 
 [MIT](LICENSE)

@@ -60,6 +60,18 @@ The work is split in two moments:
   No server processes the inputs; they are only in the URL, which the static
   host receives when the page is loaded (ADR 0009).
 
+## Analytics and search engines
+
+- **Analytics:** Vercel Web Analytics counts page views without cookies.
+  Its `beforeSend` filter strips query strings and hashes, so the
+  statistics only see paths like `/fr/results`, never the inputs
+  (ADR 0011).
+- **Search engines:** each page has a French title and description, a
+  canonical URL and a generated share image (`opengraph-image.tsx`).
+  `sitemap.xml` lists the public pages; the results page is `noindex`.
+  The site address comes from `NEXT_PUBLIC_SITE_URL`, else Vercel's
+  production URL (`src/lib/site.ts`).
+
 The engine never fetches data itself, which keeps it deterministic and
 testable.
 

@@ -65,7 +65,7 @@ Node 24 (`.nvmrc`) and pnpm 12 (`packageManager` in `package.json`).
 - `pnpm typecheck`: generate Next.js route types, then `tsc --noEmit`
 - `pnpm test` / `pnpm test:watch`: Vitest
 - `pnpm test:coverage`: Vitest with coverage; fails below 80% on `src/lib`
-  (engine, data, form, format, letter, methodology)
+  (engine, data, form, format, letter, methodology, analytics, seo)
 - `pnpm data:tariffs`: fetch ElCom tariffs into `data/` (manual, needs the
   network; never run in CI). Yearly update: `scripts/README.md`
 
@@ -103,6 +103,13 @@ test:coverage and build. Run them locally before pushing.
 - `src/lib/engine/reference-cases.ts`: inputs of the documented reference
   cases, shared by the tests and the methodology page.
 - `.github/ISSUE_TEMPLATE/`: French error report template.
+- `src/lib/analytics/`: the analytics `beforeSend` filter. Analytics must
+  never receive user inputs: keep stripping query strings and hashes, and
+  never add values to events (ADR 0011). Page views only (Vercel Hobby).
+- `src/lib/seo/`, `src/app/sitemap.ts`, `src/app/robots.ts`,
+  `src/app/[locale]/opengraph-image.tsx`: page metadata, sitemap, robots,
+  share image, JSON-LD. Site address: `siteUrl()` in `src/lib/site.ts`
+  (`NEXT_PUBLIC_SITE_URL` for a custom domain).
 - `data/`, `scripts/`: generated static datasets (committed) and the scripts
   producing them.
 - `docs/architecture.md`, `docs/adr/`: architecture overview and ADRs.
