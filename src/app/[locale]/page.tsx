@@ -15,7 +15,11 @@ import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { TARIFFS_YEAR } from "@/lib/data/tariffs";
 import { pageMetadata } from "@/lib/seo/page-metadata";
-import { REPOSITORY_URL } from "@/lib/site";
+import {
+  serializeJsonLd,
+  webApplicationJsonLd,
+} from "@/lib/seo/structured-data";
+import { REPOSITORY_URL, siteUrl } from "@/lib/site";
 
 const FEATURES: { key: "prices" | "options" | "action"; icon: LucideIcon }[] = [
   { key: "prices", icon: MapPinIcon },
@@ -47,9 +51,20 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
   // The locale was already validated in app/[locale]/layout.tsx.
   setRequestLocale(locale as Locale);
   const t = useTranslations("HomePage");
+  const tSite = useTranslations("Metadata");
+  const jsonLd = webApplicationJsonLd({
+    name: tSite("title"),
+    description: tSite("description"),
+    url: `${siteUrl()}/${locale}`,
+    language: locale,
+  });
 
   return (
     <div className="space-y-16 sm:space-y-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <section className="max-w-3xl space-y-6 pt-2 sm:pt-6">
         <h1 className="text-3xl leading-tight font-bold tracking-tight text-balance sm:text-5xl sm:leading-[1.1]">
           {t("title")}
