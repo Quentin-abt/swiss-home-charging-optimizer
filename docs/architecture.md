@@ -21,7 +21,7 @@ files (target host: Vercel).
 | Layer   | Location                             | Responsibility                                                                  |
 | ------- | ------------------------------------ | ------------------------------------------------------------------------------- |
 | Routing | `src/app/[locale]/`                  | One folder per page; the `[locale]` segment comes first (`/fr/...`).            |
-| UI      | `src/components/`                    | `ui/`: shadcn/ui primitives. `layout/`: header, navigation, footer.             |
+| UI      | `src/components/`                    | `ui/`: shadcn/ui primitives. `layout/`: header, footer, page bands, cards.      |
 | i18n    | `src/i18n/`, `messages/`             | Locale list, message loading, locale-aware links. All UI text is in `messages`. |
 | Engine  | `src/lib/engine/`                    | Pure TypeScript calculations, no React/Next.js import, unit-tested with Vitest. |
 | Data    | `data/`, `scripts/`, `src/lib/data/` | Static datasets generated from public sources by scripts, plus typed lookups.   |
