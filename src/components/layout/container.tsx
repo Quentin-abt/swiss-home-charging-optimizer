@@ -24,7 +24,10 @@ export function PageSection({
 }: ComponentProps<"section"> & { tone?: "default" | "tinted" }) {
   return (
     <section
-      className={cn("py-12 sm:py-16", tone === "tinted" && "bg-surface-tint")}
+      className={cn(
+        "py-12 sm:py-16 print:p-0",
+        tone === "tinted" && "bg-surface-tint print:bg-transparent",
+      )}
       {...props}
     >
       <Container className={className}>{children}</Container>

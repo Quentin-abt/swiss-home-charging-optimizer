@@ -93,14 +93,20 @@
       "title": "Information générale",
       "text": "Cette page donne une information générale, pas un conseil juridique. Elle est à jour en décembre 2026. Pour un cas précis, adressez-vous à une association de locataires ou à un avocat."
     },
+    "details": {
+      "show": "Voir le détail",
+      "hide": "Masquer le détail"
+    },
     "tenant": {
       "title": "Vous êtes locataire",
+      "summary": "Sauf clause dans votre bail, il vous faut l'accord écrit du bailleur, qui peut refuser.",
       "noRight": "Aujourd'hui, vous n'avez pas de droit à une borne, sauf si votre bail le prévoit.",
       "consent": "Pour installer une borne, il vous faut l'accord écrit du bailleur (art. 260a CO). Il peut refuser.",
       "inWriting": "Réglez par écrit avec le bailleur : qui paie, la pose d'un compteur séparé, et ce qui se passe en fin de bail. La borne sera-t-elle retirée ou non ? Une indemnité est-elle prévue ?"
     },
     "condo": {
       "title": "Vous êtes copropriétaire (PPE)",
+      "summary": "Selon votre place, vous pouvez agir seul ou c'est l'assemblée des copropriétaires qui décide.",
       "closedBox": "Votre place est un box fermé en propriété exclusive : en principe, vous pouvez agir seul, si aucun travail n'est nécessaire sur les parties communes.",
       "sharedGarage": "Votre place est ouverte, dans un garage commun : c'est l'assemblée des copropriétaires qui décide.",
       "majorities": "Si la mesure est jugée nécessaire, il faut la majorité de tous les copropriétaires (art. 647c CC). Sinon, il faut la majorité des copropriétaires, qui doivent aussi représenter plus de la moitié des quotes-parts (art. 647d CC).",
@@ -108,6 +114,7 @@
     },
     "future": {
       "title": "Ce qui va changer : le droit à la recharge",
+      "summary": "Un droit à une installation de base est en projet, mais il n'est pas encore en vigueur.",
       "project": "Le Conseil fédéral prépare une révision de la loi sur l'énergie, à la suite de la motion 23.3936. Le projet a été mis en consultation du 19 juin au 12 octobre 2026. Il n'est pas encore en vigueur, et sa date d'entrée en vigueur n'est pas connue.",
       "basicInstallation": "Locataires et copropriétaires pourraient exiger une installation de base : l'alimentation électrique jusqu'à la place, un comptage de la consommation et, si nécessaire, une gestion de charge.",
       "conditions": "Conditions prévues : habiter l'immeuble, louer la place avec l'appartement auprès du même bailleur (sous-locataires compris), et l'installation doit être raisonnable pour le propriétaire. En cas de litige, ce sont les tribunaux civils qui trancheraient.",
