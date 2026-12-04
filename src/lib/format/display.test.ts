@@ -13,6 +13,21 @@ import {
 describe("swissLocale", () => {
   it("maps the UI language to its Swiss locale", () => {
     expect(swissLocale("fr")).toBe("fr-CH");
+    expect(swissLocale("de")).toBe("de-CH");
+    expect(swissLocale("en")).toBe("en-CH");
+  });
+});
+
+describe("German and English (de-CH, en-CH)", () => {
+  it("use the same apostrophe as thousands separator", () => {
+    expect(formatFrancs(1477.91, "de")).toBe("1'478");
+    expect(formatFrancs(1477.91, "en")).toBe("1'478");
+  });
+
+  it("use a decimal point", () => {
+    expect(formatTwoDecimals(9.8527, "de")).toBe("9.85");
+    expect(formatTwoDecimals(9.8527, "en")).toBe("9.85");
+    expect(formatPricePerKWh(0.286465, "de")).toBe("0.2865");
   });
 });
 
