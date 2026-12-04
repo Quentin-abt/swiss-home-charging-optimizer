@@ -197,33 +197,44 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
             <span className="inline-block rounded-full bg-badge px-3 py-1 text-xs font-semibold tracking-wide text-primary uppercase">
               {t("example.badge")}
             </span>
+            {/* Each row: label and amount, with its bar underneath. The bar
+                sits inside the <dd> (a <dl> row may only hold <dt>/<dd>)
+                and is placed across the whole row. */}
             <dl className="space-y-4">
-              <div className="space-y-1.5">
-                <div className="flex items-baseline justify-between gap-4">
-                  <dt>{t("example.today")}</dt>
-                  <dd className="font-semibold tabular-nums">
-                    {t("example.perYear", {
-                      amount: formatFrancs(example.todayAnnualCost, locale),
-                    })}
-                  </dd>
-                </div>
-                <div aria-hidden className="h-3 rounded-full bg-chart-today" />
-              </div>
-              <div className="space-y-1.5">
-                <div className="flex items-baseline justify-between gap-4">
-                  <dt>{t("example.home")}</dt>
-                  <dd className="font-semibold tabular-nums">
-                    {t("example.perYear", {
-                      amount: formatFrancs(example.homeAnnualCost, locale),
-                    })}
-                  </dd>
-                </div>
+              {[
+                {
+                  key: "today" as const,
+                  cost: example.todayAnnualCost,
+                  bar: "bg-chart-today",
+                  width: "100%",
+                },
+                {
+                  key: "home" as const,
+                  cost: example.homeAnnualCost,
+                  bar: "bg-chart-home",
+                  width: homeBarWidth,
+                },
+              ].map((row) => (
                 <div
-                  aria-hidden
-                  className="h-3 rounded-full bg-chart-home"
-                  style={{ width: homeBarWidth }}
-                />
-              </div>
+                  key={row.key}
+                  className="relative flex items-baseline justify-between gap-4 pb-[1.125rem]"
+                >
+                  <dt>{t(`example.${row.key}`)}</dt>
+                  <dd className="font-semibold tabular-nums">
+                    {t("example.perYear", {
+                      amount: formatFrancs(row.cost, locale),
+                    })}
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "absolute bottom-0 left-0 h-3 rounded-full",
+                        row.bar,
+                      )}
+                      style={{ width: row.width }}
+                    />
+                  </dd>
+                </div>
+              ))}
             </dl>
             {exampleSavings !== null && (
               <p className="text-xl font-semibold tabular-nums">
