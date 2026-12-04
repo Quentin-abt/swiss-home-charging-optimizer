@@ -26,7 +26,7 @@
     "reportError": "Signaler une erreur"
   },
   "HomePage": {
-    "title": "Combien vous coûte vraiment la recharge de votre voiture électrique quand vous habitez en appartement ?",
+    "title": "Combien vous coûte <highlight>vraiment</highlight> la recharge de votre voiture électrique quand vous habitez en appartement ?",
     "description": "Comparez vos options de recharge avec les tarifs d'électricité de votre commune, et sachez quoi demander à votre régie.",
     "cta": "Calculer mon coût",
     "secondaryCta": "Voir la méthode",
@@ -45,7 +45,36 @@
         "text": "Vos droits de locataire ou de copropriétaire, et une lettre prête à envoyer à votre régie."
       }
     },
-    "trust": "Gratuit, indépendant, sans inscription. Aucun compte ni base de données : vos saisies restent dans votre navigateur et dans l'adresse de la page. <method>Méthode</method> et <code>code</code> ouverts."
+    "trust": "Gratuit, indépendant, sans inscription. Aucun compte ni base de données : vos saisies restent dans votre navigateur et dans l'adresse de la page. <method>Méthode</method> et <code>code</code> ouverts.",
+    "howItWorks": {
+      "title": "Comment ça marche",
+      "stepLabel": "Étape {number}",
+      "steps": {
+        "municipality": {
+          "title": "Votre commune et vos trajets",
+          "text": "Indiquez votre commune, vos kilomètres et où vous rechargez aujourd'hui."
+        },
+        "compare": {
+          "title": "On compare toutes les options",
+          "text": "Recharge publique, au travail, borne à domicile et recharge pilotée, en CHF par an et pour 100 km."
+        },
+        "act": {
+          "title": "Vous savez quoi demander à votre régie",
+          "text": "Vos droits, votre limite pour négocier et une lettre prête à envoyer."
+        }
+      }
+    },
+    "example": {
+      "badge": "Exemple",
+      "title": "Un aperçu du résultat",
+      "description": "Une personne locataire qui recharge uniquement en public : {km} km par an, {consumption} kWh/100 km. Prix à domicile d'exemple : {price} CHF/kWh TTC.",
+      "today": "Aujourd'hui",
+      "home": "Borne à domicile",
+      "perYear": "{amount} CHF/an",
+      "savings": "Économie : environ <highlight>{amount} CHF</highlight> par an",
+      "note": "Calculé par le simulateur, avec l'exemple détaillé dans la méthodologie.",
+      "cta": "Faire ma simulation"
+    }
   },
   "SimulatorPage": {
     "title": "Simulateur",
@@ -477,5 +506,10 @@
   "ShareImage": {
     "alt": "Swiss Home Charging Optimizer : combien vous coûte vraiment la recharge de votre voiture électrique quand vous habitez en appartement ?",
     "tagline": "Gratuit et indépendant · tarifs d'électricité ElCom {year}"
+  },
+  "CallToAction": {
+    "title": "Calculez votre coût réel",
+    "text": "Quelques questions suffisent. Gratuit, sans inscription.",
+    "button": "Calculer mon coût"
   }
 }

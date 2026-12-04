@@ -94,7 +94,8 @@ export default async function ShareImage({
           letterSpacing: "-0.01em",
         }}
       >
-        {t("HomePage.title")}
+        {/* Plain text: the highlight tag is only styled on the web page. */}
+        {t.markup("HomePage.title", { highlight: (chunks) => chunks })}
       </div>
       <div
         style={{

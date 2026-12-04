@@ -174,3 +174,15 @@
     transform: none;
   }
 }
+
+/* Home illustration: the wallbox bolt pulses gently (motion accepted only). */
+@keyframes bolt-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bolt {
+    animation: bolt-pulse 2.4s ease-in-out infinite;
+  }
+}
