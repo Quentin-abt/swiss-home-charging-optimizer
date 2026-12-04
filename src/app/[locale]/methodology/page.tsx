@@ -414,6 +414,7 @@ export default function MethodologyPage({
             ),
           })}
         </p>
+        <p>{t("transparency.analytics")}</p>
       </Section>
 
       <p className="text-sm text-muted-foreground">

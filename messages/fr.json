@@ -284,7 +284,8 @@
     "transparency": {
       "title": "Transparence",
       "openCode": "Le code est ouvert : le code source de l'outil est public, sous licence MIT. <link>Voir le code sur GitHub</link>.",
-      "reportError": "Vous avez repéré une valeur fausse ou une source dépassée ? <link>Signalez une erreur sur GitHub</link> (un compte GitHub est nécessaire)."
+      "reportError": "Vous avez repéré une valeur fausse ou une source dépassée ? <link>Signalez une erreur sur GitHub</link> (un compte GitHub est nécessaire).",
+      "analytics": "Statistiques de visite : nous comptons les pages vues de façon anonyme, sans cookies et sans les valeurs que vous saisissez (elles sont retirées des adresses avant tout envoi)."
     },
     "updatedAt": "Dernière mise à jour : {date}"
   },
