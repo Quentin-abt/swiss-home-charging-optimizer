@@ -50,7 +50,7 @@ export function ResultsView() {
   const parsed = fromSearchParams(useSearchParams());
 
   const toSimulator = (
-    <Link href="/simulator" className={buttonVariants({ className: "mt-4" })}>
+    <Link href="/simulator" className={cn(buttonVariants(), "mt-4")}>
       {t("toSimulator")}
     </Link>
   );
@@ -273,10 +273,10 @@ function Results({
             annualSavings: savings ?? undefined,
           }),
         }}
-        className={buttonVariants({
-          size: "lg",
-          className: "h-12 w-full px-6 text-base sm:w-auto",
-        })}
+        className={cn(
+          buttonVariants({ size: "lg" }),
+          "h-12 w-full px-6 text-base sm:w-auto",
+        )}
       >
         {t("toMyRights")}
         <ArrowRightIcon aria-hidden />
