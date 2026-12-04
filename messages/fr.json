@@ -473,5 +473,9 @@
     "federalProject": "Pour information, le Conseil fédéral a mis en consultation en juin 2026 un projet de droit à la recharge pour les locataires et les copropriétaires (révision de la loi sur l'énergie). Ce projet n'est pas encore en vigueur, mais il va dans le sens de ma demande.",
     "reply": "Je vous remercie de me répondre par écrit.",
     "closing": "Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées."
+  },
+  "ShareImage": {
+    "alt": "Swiss Home Charging Optimizer : combien vous coûte vraiment la recharge de votre voiture électrique quand vous habitez en appartement ?",
+    "tagline": "Gratuit et indépendant · tarifs d'électricité ElCom {year}"
   }
 }
