@@ -7,6 +7,7 @@ import { SiteAnalytics } from "@/components/layout/analytics";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { routing } from "@/i18n/routing";
+import { siteUrl } from "@/lib/site";
 
 import { sourceSans } from "../fonts";
 import "../globals.css";
@@ -25,9 +26,17 @@ export async function generateMetadata({
     namespace: "Metadata",
   });
   return {
+    // Relative URLs (canonical, Open Graph) resolve against the site address.
+    metadataBase: new URL(siteUrl()),
     // Pages set their own title; it is rendered as "Page · Site name".
     title: { default: t("title"), template: `%s · ${t("title")}` },
     description: t("description"),
+    openGraph: {
+      type: "website",
+      siteName: t("title"),
+      locale: "fr_CH",
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 

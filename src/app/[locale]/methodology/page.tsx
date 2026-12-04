@@ -27,6 +27,7 @@ import {
   formatTwoDecimals,
 } from "@/lib/format/display";
 import { buildWorkedExample } from "@/lib/methodology/worked-example";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 import { REPORT_ERROR_URL, REPOSITORY_URL, SOURCES } from "./sources";
 
@@ -56,7 +57,11 @@ export async function generateMetadata({
     locale: locale as Locale,
     namespace: "MethodologyPage",
   });
-  return { title: t("title") };
+  return pageMetadata({
+    path: `/${locale}/methodology`,
+    title: t("title"),
+    description: t("metaDescription"),
+  });
 }
 
 const linkClass = "underline underline-offset-4";

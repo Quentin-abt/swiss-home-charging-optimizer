@@ -6,13 +6,15 @@ import {
   ScaleIcon,
   ShieldCheckIcon,
 } from "lucide-react";
+import type { Metadata } from "next";
 import { type Locale, useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { type ReactNode, use } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { TARIFFS_YEAR } from "@/lib/data/tariffs";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 import { REPOSITORY_URL } from "@/lib/site";
 
 const FEATURES: { key: "prices" | "options" | "action"; icon: LucideIcon }[] = [
@@ -23,7 +25,19 @@ const FEATURES: { key: "prices" | "options" | "action"; icon: LucideIcon }[] = [
 
 const linkClass = "font-medium text-primary underline underline-offset-4";
 
-// Home page: uses the default site title from the layout metadata.
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({
+    locale: locale as Locale,
+    namespace: "Metadata",
+  });
+  // The home page keeps the site title (no "Page · Site" template).
+  return pageMetadata({ path: `/${locale}`, description: t("description") });
+}
+
+// Home page.
 export default function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
   // The locale was already validated in app/[locale]/layout.tsx.

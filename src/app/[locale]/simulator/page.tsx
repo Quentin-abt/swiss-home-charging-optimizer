@@ -5,6 +5,7 @@ import { use } from "react";
 
 import { PageIntro } from "@/components/layout/page-intro";
 import { SimulatorForm } from "@/components/simulator/simulator-form";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({
   params,
@@ -14,7 +15,11 @@ export async function generateMetadata({
     locale: locale as Locale,
     namespace: "SimulatorPage",
   });
-  return { title: t("title") };
+  return pageMetadata({
+    path: `/${locale}/simulator`,
+    title: t("title"),
+    description: t("metaDescription"),
+  });
 }
 
 export default function SimulatorPage({
