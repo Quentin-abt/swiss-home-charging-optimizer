@@ -33,6 +33,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-surface-tint: var(--surface-tint);
+  --color-badge: var(--badge);
+  --color-on-primary-muted: var(--on-primary-muted);
+  --shadow-card:
+    0 1px 2px rgb(21 25 29 / 0.04), 0 8px 24px -12px rgb(21 25 29 / 0.18);
   --color-estimate: var(--estimate);
   --color-estimate-foreground: var(--estimate-foreground);
   --color-estimate-border: var(--estimate-border);
@@ -75,6 +80,13 @@
   --input: #7c848c;
   --ring: #1f5d3f;
 
+  /* Very light green for alternating section backgrounds. */
+  --surface-tint: #eef5f0;
+  /* Round icon badges (accent icon on light green). */
+  --badge: #d9ebdf;
+  /* Secondary text on the fir-green call-to-action band. */
+  --on-primary-muted: #d4e7da;
+
   /* Errors only. */
   --destructive: #b42318;
 
@@ -106,5 +118,59 @@
   :focus-visible {
     outline: 3px solid var(--ring);
     outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Cards: fine border, soft shadow and a 2 px lift on hover. */
+  .card-lift {
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* On the fir-green band, the focus ring is white to stay visible. */
+  .on-accent :focus-visible {
+    outline-color: #ffffff;
+  }
+}
+
+/*
+ * Sections appear softly while scrolling, in CSS only (scroll-driven
+ * animations). Content is visible by default: the animation only exists
+ * where the browser supports it AND the user accepts motion; elsewhere
+ * (e.g. Firefox today, reduced motion, print) nothing is ever hidden.
+ */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/* No movement at all for users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .card-lift,
+  .card-lift:hover {
+    transition: none;
+    transform: none;
   }
 }
