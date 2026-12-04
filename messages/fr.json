@@ -19,15 +19,37 @@
   },
   "Footer": {
     "tagline": "Outil gratuit et indépendant pour comprendre le coût de la recharge en appartement en Suisse.",
-    "status": "Projet en cours de développement."
+    "status": "Projet en cours de développement.",
+    "linksLabel": "Liens utiles",
+    "methodology": "Méthodologie et sources",
+    "code": "Code source (GitHub)",
+    "reportError": "Signaler une erreur"
   },
   "HomePage": {
-    "title": "Recharger sa voiture électrique en appartement",
-    "description": "Comprenez le coût réel de votre recharge et découvrez l'option la plus avantageuse."
+    "title": "Combien vous coûte vraiment la recharge de votre voiture électrique quand vous habitez en appartement ?",
+    "description": "Comparez vos options de recharge avec les tarifs d'électricité de votre commune, et sachez quoi demander à votre régie.",
+    "cta": "Calculer mon coût",
+    "secondaryCta": "Voir la méthode",
+    "featuresTitle": "Ce que l'outil vous apporte",
+    "features": {
+      "prices": {
+        "title": "Les prix de votre commune",
+        "text": "Le tarif d'électricité {year} de votre commune et de votre gestionnaire de réseau, d'après les données ouvertes de l'ElCom."
+      },
+      "options": {
+        "title": "Toutes les options comparées",
+        "text": "Recharge publique lente ou rapide, recharge au travail, borne à domicile et recharge pilotée : en CHF par an et pour 100 km."
+      },
+      "action": {
+        "title": "Du chiffre à l'action",
+        "text": "Vos droits de locataire ou de copropriétaire, et une lettre prête à envoyer à votre régie."
+      }
+    },
+    "trust": "Gratuit, indépendant, sans inscription. Aucun compte ni base de données : vos saisies restent dans votre navigateur et dans l'adresse de la page. <method>Méthode</method> et <code>code</code> ouverts."
   },
   "SimulatorPage": {
     "title": "Simulateur",
-    "description": "Décrivez votre situation : le calcul prend moins d'une minute."
+    "description": "Décrivez votre situation en quelques questions. Les valeurs proposées peuvent être modifiées."
   },
   "ResultsPage": {
     "title": "Résultats",
@@ -341,7 +363,13 @@
     },
     "submit": "Calculer",
     "errorSummary": "Certains champs sont à corriger.",
-    "errorItem": "{field} : {message}"
+    "errorItem": "{field} : {message}",
+    "sections": {
+      "home": "Votre logement",
+      "car": "Votre voiture",
+      "charging": "Votre recharge aujourd'hui",
+      "parking": "Votre place de parc"
+    }
   },
   "Validation": {
     "NOT_A_FINITE_NUMBER": "Saisissez un nombre.",
@@ -383,7 +411,7 @@
     "invalidValues": "Certaines valeurs de ce lien ne sont pas valides :",
     "toSimulator": "Faire une simulation",
     "headline": {
-      "savings": "Avec une borne à domicile, vous économiseriez environ {amount} CHF par an.",
+      "savings": "Avec une borne à domicile, vous économiseriez environ <highlight>{amount} CHF</highlight> par an.",
       "noSavings": "Une borne à domicile ne vous ferait pas économiser dans votre situation."
     },
     "fallbackNotice": "Tarif de votre commune indisponible : la médiane suisse est utilisée.",
@@ -399,12 +427,12 @@
       "per100kmRange": "{min} – {max} CHF/100 km",
       "surchargeIncluded": "Dont {amount} CHF/an de supplément pour la place équipée.",
       "estimate": "Fourchette estimée : votre prix heures creuses ou dynamique n'est pas connu.",
-      "smartPrice": "Avec votre prix de {price} CHF/kWh TTC."
+      "smartPrice": "Avec votre prix de {price} CHF/kWh TTC.",
+      "estimateBadge": "Estimation"
     },
     "chart": {
       "title": "Coût annuel de la recharge par scénario",
       "estimatedRange": "Fourchette estimée",
-      "cost": "Coût",
       "tableScenario": "Scénario",
       "tablePerYear": "CHF par an",
       "tablePer100km": "CHF pour 100 km"
@@ -419,7 +447,8 @@
     "negotiationLimit": {
       "title": "Votre limite pour négocier",
       "positive": "Au-delà de {amount} CHF par mois de supplément, la borne ne vous ferait plus économiser. Gardez ce chiffre pour vous.",
-      "noSavings": "Une borne à domicile ne vous ferait pas économiser dans votre situation."
+      "noSavings": "Une borne à domicile ne vous ferait pas économiser dans votre situation.",
+      "private": "Pour vous seulement"
     }
   },
   "Letter": {

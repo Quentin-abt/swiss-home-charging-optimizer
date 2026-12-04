@@ -245,7 +245,7 @@ export function SimulatorForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="mt-8 max-w-xl space-y-8"
+      className="mt-8 max-w-2xl space-y-6"
     >
       {issues.length > 0 && (
         <div
@@ -274,159 +274,174 @@ export function SimulatorForm() {
       )}
 
       {/* 1. Municipality and grid operator */}
-      <MunicipalityField
-        tariffs={tariffs}
-        loadFailed={loadFailed}
-        selected={municipality}
-        onSelect={selectMunicipality}
-        help={t("municipality.help", {
-          price: formatPricePerKWh(FALLBACK_HOME_PRICE, language),
-        })}
-      />
-      {providers.length > 1 && (
-        <fieldset
-          aria-describedby={errorFor("operator") ? "operator-error" : undefined}
-        >
-          <legend className="text-sm font-medium">
-            {t("operator.legend")}
-          </legend>
-          <RadioGroup
-            id="operator"
-            value={operatorName ?? ""}
-            onValueChange={(value) => {
-              setOperatorName(value);
-              setHomePriceText(null);
-            }}
-            className="mt-3"
-          >
-            {providers.map((p, index) => (
-              <div key={p.operatorName} className="flex items-center gap-2">
-                <RadioGroupItem
-                  value={p.operatorName}
-                  id={`operator-${index}`}
-                />
-                <Label htmlFor={`operator-${index}`} className="font-normal">
-                  {t("operator.option", {
-                    name: p.operatorName,
-                    price: formatPricePerKWh(p.priceCHFPerKWhInclVat, language),
-                  })}
-                </Label>
-              </div>
-            ))}
-          </RadioGroup>
-          {errorFor("operator") && (
-            <p
-              id="operator-error"
-              className="mt-2 text-sm font-medium text-destructive"
-            >
-              {errorFor("operator")}
-            </p>
-          )}
-        </fieldset>
-      )}
-
-      {/* 2–3. Distance and consumption */}
-      <NumberField
-        id="km"
-        label={t("km.label")}
-        unit={t("km.unit")}
-        value={km}
-        onChange={setKm}
-        error={errorFor("kmPerYear")}
-      />
-      <NumberField
-        id="consumption"
-        label={t("consumption.label")}
-        unit={t("consumption.unit")}
-        help={t("consumption.help")}
-        value={consumption}
-        onChange={setConsumption}
-        error={errorFor("consumptionKWhPer100km")}
-      />
-
-      {/* 4. Where do you charge today? */}
-      <fieldset className="space-y-4">
-        <legend className="text-base font-semibold">
-          {t("chargingToday.legend")}
-        </legend>
-        {preciseMode ? (
+      <FormSection id="section-home" title={t("sections.home")}>
+        <MunicipalityField
+          tariffs={tariffs}
+          loadFailed={loadFailed}
+          selected={municipality}
+          onSelect={selectMunicipality}
+          help={t("municipality.help", {
+            price: formatPricePerKWh(FALLBACK_HOME_PRICE, language),
+          })}
+        />
+        {providers.length > 1 && (
           <fieldset
-            aria-describedby={errorFor("shares") ? "shares-error" : undefined}
-            className="space-y-3"
+            aria-describedby={
+              errorFor("operator") ? "operator-error" : undefined
+            }
           >
             <legend className="text-sm font-medium">
-              {t("precise.legend")}
+              {t("operator.legend")}
             </legend>
-            {SHARE_KEYS.map((key) => (
-              <NumberField
-                key={key}
-                id={FIELD_INPUT_IDS[`shares.${key}`]}
-                label={t(`precise.${key}`)}
-                unit="%"
-                value={precise[key]}
-                onChange={(value) => setPrecise({ ...precise, [key]: value })}
-                error={errorFor(`shares.${key}`)}
-              />
-            ))}
-            <p className="text-sm" aria-live="polite">
-              {t("precise.total", { total: text(preciseTotal) })}
-            </p>
-            {errorFor("shares") && (
+            <RadioGroup
+              id="operator"
+              value={operatorName ?? ""}
+              onValueChange={(value) => {
+                setOperatorName(value);
+                setHomePriceText(null);
+              }}
+              className="mt-3"
+            >
+              {providers.map((p, index) => (
+                <div key={p.operatorName} className="flex items-center gap-2">
+                  <RadioGroupItem
+                    value={p.operatorName}
+                    id={`operator-${index}`}
+                  />
+                  <Label htmlFor={`operator-${index}`} className="font-normal">
+                    {t("operator.option", {
+                      name: p.operatorName,
+                      price: formatPricePerKWh(
+                        p.priceCHFPerKWhInclVat,
+                        language,
+                      ),
+                    })}
+                  </Label>
+                </div>
+              ))}
+            </RadioGroup>
+            {errorFor("operator") && (
               <p
-                id="shares-error"
-                className="text-sm font-medium text-destructive"
+                id="operator-error"
+                className="mt-2 text-sm font-medium text-destructive"
               >
-                {errorFor("shares")}
+                {errorFor("operator")}
               </p>
             )}
           </fieldset>
-        ) : (
-          <>
-            <ChoiceGroup
-              name="work"
-              legend={t("chargingToday.work.legend")}
-              value={work}
-              onChange={(value) => setWork(value as WorkFrequency)}
-              options={(["never", "sometimes", "often"] as const).map((v) => ({
-                value: v,
-                label: t(`chargingToday.work.${v}`),
-              }))}
-            />
-            <ChoiceGroup
-              name="public"
-              legend={t("chargingToday.public.legend")}
-              value={publicType}
-              onChange={(value) => setPublicType(value as PublicChargingType)}
-              options={(["ac", "dc", "both"] as const).map((v) => ({
-                value: v,
-                label: t(`chargingToday.public.${v}`),
-              }))}
-            />
-          </>
         )}
-        <Button
-          type="button"
-          variant="link"
-          className="h-auto p-0 underline"
-          aria-expanded={preciseMode}
-          onClick={togglePrecise}
-        >
-          {preciseMode
-            ? t("chargingToday.showSimple")
-            : t("chargingToday.showPrecise")}
-        </Button>
-      </fieldset>
+      </FormSection>
+
+      {/* 2–3. Distance and consumption */}
+      <FormSection id="section-car" title={t("sections.car")}>
+        <NumberField
+          id="km"
+          label={t("km.label")}
+          unit={t("km.unit")}
+          value={km}
+          onChange={setKm}
+          error={errorFor("kmPerYear")}
+        />
+        <NumberField
+          id="consumption"
+          label={t("consumption.label")}
+          unit={t("consumption.unit")}
+          help={t("consumption.help")}
+          value={consumption}
+          onChange={setConsumption}
+          error={errorFor("consumptionKWhPer100km")}
+        />
+      </FormSection>
+
+      {/* 4. Where do you charge today? */}
+      <FormSection id="section-charging" title={t("sections.charging")}>
+        <fieldset className="space-y-5">
+          <legend className="mb-4 text-base font-medium">
+            {t("chargingToday.legend")}
+          </legend>
+          {preciseMode ? (
+            <fieldset
+              aria-describedby={errorFor("shares") ? "shares-error" : undefined}
+              className="space-y-3"
+            >
+              <legend className="text-sm font-medium">
+                {t("precise.legend")}
+              </legend>
+              {SHARE_KEYS.map((key) => (
+                <NumberField
+                  key={key}
+                  id={FIELD_INPUT_IDS[`shares.${key}`]}
+                  label={t(`precise.${key}`)}
+                  unit="%"
+                  value={precise[key]}
+                  onChange={(value) => setPrecise({ ...precise, [key]: value })}
+                  error={errorFor(`shares.${key}`)}
+                />
+              ))}
+              <p className="text-sm" aria-live="polite">
+                {t("precise.total", { total: text(preciseTotal) })}
+              </p>
+              {errorFor("shares") && (
+                <p
+                  id="shares-error"
+                  className="text-sm font-medium text-destructive"
+                >
+                  {errorFor("shares")}
+                </p>
+              )}
+            </fieldset>
+          ) : (
+            <>
+              <ChoiceGroup
+                name="work"
+                legend={t("chargingToday.work.legend")}
+                value={work}
+                onChange={(value) => setWork(value as WorkFrequency)}
+                options={(["never", "sometimes", "often"] as const).map(
+                  (v) => ({
+                    value: v,
+                    label: t(`chargingToday.work.${v}`),
+                  }),
+                )}
+              />
+              <ChoiceGroup
+                name="public"
+                legend={t("chargingToday.public.legend")}
+                value={publicType}
+                onChange={(value) => setPublicType(value as PublicChargingType)}
+                options={(["ac", "dc", "both"] as const).map((v) => ({
+                  value: v,
+                  label: t(`chargingToday.public.${v}`),
+                }))}
+              />
+            </>
+          )}
+          <Button
+            type="button"
+            variant="link"
+            className="h-auto p-0 underline"
+            aria-expanded={preciseMode}
+            onClick={togglePrecise}
+          >
+            {preciseMode
+              ? t("chargingToday.showSimple")
+              : t("chargingToday.showPrecise")}
+          </Button>
+        </fieldset>
+      </FormSection>
 
       {/* 5. Monthly surcharge */}
-      <NumberField
-        id="surcharge"
-        label={t("surcharge.label")}
-        unit={t("surcharge.unit")}
-        help={t("surcharge.help")}
-        value={surcharge}
-        onChange={setSurcharge}
-        error={errorFor("monthlySurcharge")}
-      />
+      <FormSection id="section-parking" title={t("sections.parking")}>
+        <NumberField
+          id="surcharge"
+          label={t("surcharge.label")}
+          unit={t("surcharge.unit")}
+          help={t("surcharge.help")}
+          value={surcharge}
+          onChange={setSurcharge}
+          error={errorFor("monthlySurcharge")}
+        />
+      </FormSection>
 
       {/* 6. Assumptions (collapsed) and submit */}
       <Collapsible open={assumptionsOpen} onOpenChange={setAssumptionsOpen}>
@@ -502,7 +517,11 @@ export function SimulatorForm() {
         </CollapsibleContent>
       </Collapsible>
 
-      <Button type="submit" size="lg">
+      <Button
+        type="submit"
+        size="lg"
+        className="h-12 w-full px-8 text-base sm:w-auto"
+      >
         {t("submit")}
       </Button>
     </form>
@@ -530,20 +549,47 @@ function ChoiceGroup({
         name={name}
         value={value}
         onValueChange={onChange}
-        className="mt-2 flex flex-wrap gap-x-6 gap-y-2"
+        className="mt-2 flex flex-wrap gap-2"
       >
         {options.map((option) => (
-          <div key={option.value} className="flex items-center gap-2">
+          // The whole option is the click target; the selected one is
+          // highlighted with the accent border and tint.
+          <Label
+            key={option.value}
+            htmlFor={`${name}-${option.value}`}
+            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 font-normal has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-accent"
+          >
             <RadioGroupItem
               value={option.value}
               id={`${name}-${option.value}`}
             />
-            <Label htmlFor={`${name}-${option.value}`} className="font-normal">
-              {option.label}
-            </Label>
-          </div>
+            {option.label}
+          </Label>
         ))}
       </RadioGroup>
     </fieldset>
+  );
+}
+
+/** A titled block of the form, so the questions read as clear groups. */
+function FormSection({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section
+      aria-labelledby={`${id}-title`}
+      className="space-y-6 rounded-xl border bg-card p-5 sm:p-6"
+    >
+      <h2 id={`${id}-title`} className="text-lg font-semibold">
+        {title}
+      </h2>
+      {children}
+    </section>
   );
 }

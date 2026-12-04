@@ -1,3 +1,4 @@
+import { InfoIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { type Locale, useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -25,8 +26,8 @@ export async function generateMetadata({
 function Section({ title, items }: { title: string; items: string[] }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-semibold">{title}</h2>
-      <ul className="list-disc space-y-2 pl-5">
+      <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+      <ul className="list-disc space-y-3 pl-5 marker:text-primary">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -46,19 +47,25 @@ export default function MyRightsPage({
   const t = useTranslations("MyRightsPage");
 
   return (
-    <div className="max-w-3xl space-y-10">
+    <div
+      // Reading comfort: text lines limited to about 68 characters.
+      className="max-w-4xl space-y-12 leading-relaxed sm:text-[1.0625rem] [&_li]:max-w-[68ch] [&_p]:max-w-[68ch]"
+    >
       {/* Only the letter is printed (see the letter section). */}
-      <div className="space-y-10 print:hidden">
+      <div className="space-y-12 print:hidden">
         <PageIntro title={t("title")} description={t("description")} />
 
         <aside
           aria-labelledby="disclaimer-title"
-          className="rounded-md border bg-muted p-4"
+          className="flex gap-3 rounded-xl bg-muted p-5"
         >
-          <h2 id="disclaimer-title" className="font-semibold">
-            {t("disclaimer.title")}
-          </h2>
-          <p className="mt-1">{t("disclaimer.text")}</p>
+          <InfoIcon aria-hidden className="mt-1 size-5 shrink-0 text-primary" />
+          <div>
+            <h2 id="disclaimer-title" className="font-semibold">
+              {t("disclaimer.title")}
+            </h2>
+            <p className="mt-1">{t("disclaimer.text")}</p>
+          </div>
         </aside>
 
         <Section
@@ -89,8 +96,10 @@ export default function MyRightsPage({
         />
 
         <section className="space-y-3">
-          <h2 className="text-xl font-semibold">{t("steps.title")}</h2>
-          <ol className="list-decimal space-y-2 pl-5">
+          <h2 className="text-2xl font-semibold tracking-tight">
+            {t("steps.title")}
+          </h2>
+          <ol className="list-decimal space-y-3 pl-5 marker:font-semibold marker:text-primary">
             <li>{t("steps.readLease")}</li>
             <li>
               {t.rich("steps.calculate", {
@@ -123,7 +132,9 @@ export default function MyRightsPage({
       </div>
 
       <section className="space-y-3 print:hidden">
-        <h2 className="text-xl font-semibold">{t("sources.title")}</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          {t("sources.title")}
+        </h2>
         <ul className="list-disc space-y-2 pl-5 text-sm">
           {SOURCES.map((source) => (
             <li key={source.href}>

@@ -4,11 +4,9 @@
  * MethodologyPage.sources. (The CKW 2027 tariffs press release could not be
  * checked automatically, so it is not listed.)
  */
-export const REPOSITORY_URL =
-  "https://github.com/Quentin-abt/swiss-home-charging-optimizer";
+import { REPOSITORY_URL } from "@/lib/site";
 
-/** Opens a new GitHub issue with the French error report template. */
-export const REPORT_ERROR_URL = `${REPOSITORY_URL}/issues/new?template=signaler-une-erreur.md`;
+export { REPORT_ERROR_URL, REPOSITORY_URL } from "@/lib/site";
 
 export const SOURCES = [
   { labelKey: "elcom", href: "https://www.strompreis.elcom.admin.ch/" },

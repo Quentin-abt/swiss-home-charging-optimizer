@@ -1,38 +1,66 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Legend,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-} from "recharts";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 
 import { formatFrancs, formatTwoDecimals } from "@/lib/format/display";
+
+/** Which scenario a bar shows; decides its color. */
+export type ScenarioTone = "today" | "home" | "smart";
 
 /** One bar: a cost, or a range (min..max) for an estimate. */
 export interface ChartScenario {
   name: string;
+  tone: ScenarioTone;
   annualCost: { min: number; max: number };
   costPer100km: { min: number; max: number };
 }
 
 /**
- * Bar chart of the annual cost of each scenario. A range is drawn as a solid
- * bar up to the minimum plus a light segment up to the maximum ("estimated
- * range"). The SVG is hidden from screen readers; the same figures are given
- * in a table that only screen readers see.
+ * Recharts is the heaviest part of the page (about 110 KB compressed). It is
+ * only loaded when the chart enters the screen, in a box of fixed height:
+ * the figures appear first, the first load stays light on mobile (where the
+ * chart is below the cards), and nothing moves when the bars appear.
+ */
+const ChartBars = dynamic(
+  () => import("./chart-bars").then((module) => module.ChartBars),
+  { ssr: false },
+);
+
+/**
+ * Bar chart of the annual cost of each scenario: grey for today, accent for
+ * the home charger, light accent for smart charging. An estimated range is a
+ * solid bar up to the minimum plus an amber segment up to the maximum,
+ * separated by a white line so it does not rely on color alone. The SVG is
+ * hidden from screen readers; the same figures are in a table they can read.
  */
 export function ResultsChart({ scenarios }: { scenarios: ChartScenario[] }) {
   const t = useTranslations("Results.chart");
   const language = useLocale();
   const hasRange = scenarios.some((s) => s.annualCost.max > s.annualCost.min);
 
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [isNearScreen, setIsNearScreen] = useState(false);
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsNearScreen(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px" },
+    );
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
+
   const data = scenarios.map((s) => ({
     name: s.name,
+    tone: s.tone,
     cost: s.annualCost.min,
     range: s.annualCost.max - s.annualCost.min,
   }));
@@ -46,57 +74,20 @@ export function ResultsChart({ scenarios }: { scenarios: ChartScenario[] }) {
       : format(value.min);
 
   return (
-    <figure className="space-y-2">
-      <figcaption className="font-medium">{t("title")}</figcaption>
-      <div aria-hidden className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart
-            data={data}
-            margin={{ top: 8, right: 8, bottom: 8, left: 8 }}
-          >
-            <CartesianGrid vertical={false} stroke="var(--border)" />
-            <XAxis
-              dataKey="name"
-              tickLine={false}
-              // Show every label, wrapped on two lines on small screens.
-              interval={0}
-              tick={{ fontSize: 12, width: 80 }}
-              height={40}
-            />
-            <YAxis
-              tickLine={false}
-              tickFormatter={(value: number) => formatFrancs(value, language)}
-              width={56}
-            />
-            <Bar
-              dataKey="cost"
-              name={t("cost")}
-              stackId="cost"
-              fill="var(--primary)"
-              isAnimationActive={false}
-            />
-            {hasRange && (
-              <Bar
-                dataKey="range"
-                name={t("estimatedRange")}
-                stackId="cost"
-                // Light theme color, so the legend swatch matches the bar.
-                fill="var(--chart-1)"
-                isAnimationActive={false}
-              />
-            )}
-            {hasRange && (
-              <Legend
-                // Legend text in the normal text color (Recharts uses the bar
-                // color by default, too pale for the light segment).
-                formatter={(value: string) => (
-                  <span className="text-foreground">{value}</span>
-                )}
-              />
-            )}
-          </BarChart>
-        </ResponsiveContainer>
+    <figure className="space-y-3">
+      <figcaption className="text-lg font-semibold">{t("title")}</figcaption>
+      <div ref={boxRef} aria-hidden className="h-64 w-full sm:h-72">
+        {isNearScreen && <ChartBars data={data} />}
       </div>
+      {hasRange && (
+        <p
+          aria-hidden
+          className="flex items-center gap-2 text-sm text-muted-foreground"
+        >
+          <span className="inline-block size-3 rounded-sm bg-chart-range" />
+          {t("estimatedRange")}
+        </p>
+      )}
       <table className="sr-only">
         <caption>{t("title")}</caption>
         <thead>
