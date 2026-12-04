@@ -1,6 +1,13 @@
 "use client";
 
-import { ChevronDownIcon } from "lucide-react";
+import {
+  BriefcaseIcon,
+  ChevronDownIcon,
+  type LucideIcon,
+  PlugIcon,
+  PlugZapIcon,
+  ZapIcon,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
@@ -395,6 +402,7 @@ export function SimulatorForm() {
               <ChoiceGroup
                 name="work"
                 legend={t("chargingToday.work.legend")}
+                icon={BriefcaseIcon}
                 value={work}
                 onChange={(value) => setWork(value as WorkFrequency)}
                 options={(["never", "sometimes", "often"] as const).map(
@@ -412,6 +420,7 @@ export function SimulatorForm() {
                 options={(["ac", "dc", "both"] as const).map((v) => ({
                   value: v,
                   label: t(`chargingToday.public.${v}`),
+                  icon: PUBLIC_ICONS[v],
                 }))}
               />
             </>
@@ -528,23 +537,40 @@ export function SimulatorForm() {
   );
 }
 
-/** A labelled group of radio buttons (fieldset + legend). */
+/** Decorative icons of the public charging choices: slow, fast, both. */
+const PUBLIC_ICONS: Record<PublicChargingType, LucideIcon> = {
+  ac: PlugIcon,
+  dc: ZapIcon,
+  both: PlugZapIcon,
+};
+
+/**
+ * A labelled group of radio buttons (fieldset + legend), with optional
+ * decorative icons on the legend and on each option.
+ */
 function ChoiceGroup({
   name,
   legend,
+  icon: LegendIcon,
   value,
   onChange,
   options,
 }: {
   name: string;
   legend: string;
+  icon?: LucideIcon;
   value: string;
   onChange: (value: string) => void;
-  options: { value: string; label: string }[];
+  options: { value: string; label: string; icon?: LucideIcon }[];
 }) {
   return (
     <fieldset>
-      <legend className="text-sm font-medium">{legend}</legend>
+      <legend className="flex items-center gap-2 text-sm font-medium">
+        {LegendIcon && (
+          <LegendIcon aria-hidden className="size-4 text-primary" />
+        )}
+        {legend}
+      </legend>
       <RadioGroup
         name={name}
         value={value}
@@ -553,16 +579,23 @@ function ChoiceGroup({
       >
         {options.map((option) => (
           // The whole option is the click target; the selected one is
-          // highlighted with the accent border and tint.
+          // highlighted with the accent border (doubled by a ring, so the
+          // size does not change) and the light green tint.
           <Label
             key={option.value}
             htmlFor={`${name}-${option.value}`}
-            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 font-normal has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-accent"
+            className="group flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 font-normal transition-colors hover:border-primary/60 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-accent has-[[data-state=checked]]:ring-1 has-[[data-state=checked]]:ring-primary motion-reduce:transition-none"
           >
             <RadioGroupItem
               value={option.value}
               id={`${name}-${option.value}`}
             />
+            {option.icon && (
+              <option.icon
+                aria-hidden
+                className="size-4 text-muted-foreground group-has-[[data-state=checked]]:text-primary"
+              />
+            )}
             {option.label}
           </Label>
         ))}
