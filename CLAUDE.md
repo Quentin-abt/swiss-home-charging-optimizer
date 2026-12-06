@@ -70,7 +70,8 @@ Node 24 (`.nvmrc`) and pnpm 12 (`packageManager` in `package.json`).
 - `pnpm typecheck`: generate Next.js route types, then `tsc --noEmit`
 - `pnpm test` / `pnpm test:watch`: Vitest
 - `pnpm test:coverage`: Vitest with coverage; fails below 80% on `src/lib`
-  (engine, data, form, format, letter, methodology, analytics, seo, sources)
+  (engine, data, form, format, letter, methodology, analytics, seo, sources,
+  faq)
 - `pnpm data:tariffs`: fetch ElCom tariffs into `data/` (manual, needs the
   network; never run in CI). Yearly update: `scripts/README.md`
 
@@ -120,7 +121,12 @@ test:coverage and build. Run them locally before pushing.
 - `src/lib/seo/`, `src/app/sitemap.ts`, `src/app/robots.ts`,
   `src/app/[locale]/opengraph-image.tsx`: page metadata, sitemap, robots,
   share image, JSON-LD. Site address: `siteUrl()` in `src/lib/site.ts`
-  (`NEXT_PUBLIC_SITE_URL` for a custom domain).
+  (`NEXT_PUBLIC_SITE_URL`, https://www.homecharging.ch in production).
+  Titles, descriptions and FAQ wording follow `docs/seo/keyword-research.md`;
+  lengths are tested (`meta-lengths.test.ts`).
+- `src/lib/faq/`: figures of the home page FAQ (TCS test, tariff spread
+  from `data/`); FAQ texts hold placeholders only. FAQ answers repeat facts
+  already sourced on the site, never new ones.
 - `data/`, `scripts/`: generated static datasets (committed) and the scripts
   producing them.
 - `docs/architecture.md`, `docs/adr/`: architecture overview and ADRs.
