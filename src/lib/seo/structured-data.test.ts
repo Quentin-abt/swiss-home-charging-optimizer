@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { serializeJsonLd, webApplicationJsonLd } from "./structured-data";
+import {
+  faqPageJsonLd,
+  serializeJsonLd,
+  webApplicationJsonLd,
+  webSiteJsonLd,
+} from "./structured-data";
 
 describe("webApplicationJsonLd", () => {
   it("describes a free French web application in the utilities category", () => {
@@ -22,6 +27,56 @@ describe("webApplicationJsonLd", () => {
       inLanguage: "fr",
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "CHF" },
+    });
+  });
+});
+
+describe("webSiteJsonLd", () => {
+  it("gives the site name and its alternate name", () => {
+    expect(
+      webSiteJsonLd({
+        name: "Swiss Home Charging Optimizer",
+        alternateName: "HomeCharging.ch",
+        url: "https://www.homecharging.ch",
+        language: "de-CH",
+      }),
+    ).toEqual({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Swiss Home Charging Optimizer",
+      alternateName: "HomeCharging.ch",
+      url: "https://www.homecharging.ch",
+      inLanguage: "de-CH",
+    });
+  });
+});
+
+describe("faqPageJsonLd", () => {
+  it("lists each question with its accepted answer", () => {
+    expect(
+      faqPageJsonLd(
+        [
+          { question: "Q1?", answer: "A1." },
+          { question: "Q2?", answer: "A2." },
+        ],
+        "fr-CH",
+      ),
+    ).toEqual({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      inLanguage: "fr-CH",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Q1?",
+          acceptedAnswer: { "@type": "Answer", text: "A1." },
+        },
+        {
+          "@type": "Question",
+          name: "Q2?",
+          acceptedAnswer: { "@type": "Answer", text: "A2." },
+        },
+      ],
     });
   });
 });

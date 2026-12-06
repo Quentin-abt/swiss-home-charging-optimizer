@@ -100,3 +100,32 @@ export function getHomePriceOptions(
     .sort((a, b) => a.operatorName.localeCompare(b.operatorName, "fr"));
   return { kind: "found", municipality: municipality.name, providers };
 }
+
+/** Spread of home prices, CHF/kWh including VAT. */
+export interface TariffStatistics {
+  min: number;
+  median: number;
+  max: number;
+}
+
+/**
+ * Lowest, median and highest home price including VAT, over every
+ * municipality × grid operator pair of the data (not weighted by
+ * population): the "median of the municipalities" quoted on the home page.
+ * With an even number of pairs, the median is the mean of the two middle
+ * prices.
+ */
+export function tariffStatistics(data: TariffsFile): TariffStatistics {
+  const prices = data.municipalities
+    .flatMap((m) => m.tariffs.map((tariff) => withVat(tariff.priceCHFPerKWh)))
+    .sort((a, b) => a - b);
+  if (prices.length === 0) {
+    throw new Error("No tariffs in the data.");
+  }
+  const middle = Math.floor(prices.length / 2);
+  const median =
+    prices.length % 2 === 1
+      ? prices[middle]
+      : (prices[middle - 1] + prices[middle]) / 2;
+  return { min: prices[0], median, max: prices[prices.length - 1] };
+}

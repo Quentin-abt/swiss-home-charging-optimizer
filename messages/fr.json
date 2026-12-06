@@ -77,7 +77,28 @@
       "cta": "Faire ma simulation"
     },
     "metaTitle": "Voiture électrique sans borne : combien coûte la recharge ?",
-    "metaDescription": "Locataire ou copropriétaire en Suisse ? Comparez le coût de la recharge publique et d'une borne à domicile, avec le tarif d'électricité de votre commune."
+    "metaDescription": "Locataire ou copropriétaire en Suisse ? Comparez le coût de la recharge publique et d'une borne à domicile, avec le tarif d'électricité de votre commune.",
+    "faq": {
+      "title": "Questions fréquentes",
+      "items": {
+        "noCharger": {
+          "question": "Une voiture électrique sans borne à la maison, ça vaut le coup ?",
+          "answer": "Pour la recharge, c'est nettement plus cher. Dans un test du TCS (communiqué du 19 mars 2026), une voiture rechargée uniquement en public et sans abonnement ({dcShare} % de charge rapide DC) coûtait {publicCost} CHF aux 100 km, contre {privateCost} CHF avec une recharge surtout privée. Pour vous, la réponse dépend de votre commune et de vos habitudes : <link>faites le calcul avec le simulateur</link>."
+        },
+        "homeCharger": {
+          "question": "Une borne à la maison, ça vaut le coup quand on est locataire ?",
+          "answer": "Cela dépend surtout du supplément mensuel que demande votre régie pour une place équipée. Le simulateur compare le coût de votre recharge avec et sans borne, et indique jusqu'à quel supplément mensuel la borne reste avantageuse pour vous : <link>calculez votre limite</link>."
+        },
+        "homeCost": {
+          "question": "Combien coûte la recharge à la maison en Suisse ?",
+          "answer": "Cela dépend fortement de votre commune. Au tarif standard {year}, ménage type H4, TVA comprise, le kWh coûte de {min} à {max} CHF selon la commune et le gestionnaire de réseau. La médiane des communes est de {median} CHF/kWh (données ElCom). <link>Calculez le coût avec le tarif de votre commune</link>."
+        },
+        "rights": {
+          "question": "Puis-je exiger une borne de ma régie ?",
+          "answer": "Aujourd'hui, non : sauf clause dans votre bail, il vous faut l'accord écrit du bailleur, qui peut refuser (art. 260a CO). Un droit à une installation de base est en projet, mais il n'est pas encore en vigueur. <link>Vos droits en détail</link>."
+        }
+      }
+    }
   },
   "SimulatorPage": {
     "title": "Simulateur du coût de recharge",

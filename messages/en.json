@@ -77,7 +77,28 @@
       "cta": "Run my calculation"
     },
     "metaTitle": "EV charging in a rented apartment: what it really costs",
-    "metaDescription": "Renting or owning an apartment in Switzerland? Compare the cost of public charging and a home charger, with your municipality’s electricity tariff."
+    "metaDescription": "Renting or owning an apartment in Switzerland? Compare the cost of public charging and a home charger, with your municipality’s electricity tariff.",
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": {
+        "noCharger": {
+          "question": "Is an electric car worth it without a charger at home?",
+          "answer": "For charging, it costs much more. In a TCS test (press release of 19 March 2026), a car charged only in public and without a subscription ({dcShare}% DC fast charging) cost {publicCost} CHF per 100 km, against {privateCost} CHF when charged mostly in private. For you, the answer depends on your municipality and your habits: <link>work it out with the calculator</link>."
+        },
+        "homeCharger": {
+          "question": "Is a home charger worth it when you rent?",
+          "answer": "It mainly depends on the monthly surcharge your property manager asks for an equipped parking space. The calculator compares your charging cost with and without a charger, and shows up to which monthly surcharge the charger is still worth it for you: <link>calculate your limit</link>."
+        },
+        "homeCost": {
+          "question": "How much does charging at home cost in Switzerland?",
+          "answer": "It depends a lot on your municipality. At the {year} standard tariff, H4 household type, VAT included, a kWh costs from {min} to {max} CHF depending on the municipality and the grid operator. The median of the municipalities is {median} CHF/kWh (ElCom data). <link>Calculate the cost with your municipality’s tariff</link>."
+        },
+        "rights": {
+          "question": "Can I require my property manager to install a charger?",
+          "answer": "Not today: unless your lease says otherwise, you need the landlord’s written consent, and the landlord may refuse (Art. 260a CO). A right to a basic installation is planned, but it is not yet in force. <link>Your rights in detail</link>."
+        }
+      }
+    }
   },
   "SimulatorPage": {
     "title": "Charging cost calculator",

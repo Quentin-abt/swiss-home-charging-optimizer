@@ -1,3 +1,9 @@
+/**
+ * Domain name of the site, given to search engines as the site's alternate
+ * name (WebSite JSON-LD); the full name is Metadata.title in the messages.
+ */
+export const SITE_ALTERNATE_NAME = "HomeCharging.ch";
+
 /** Public links of the project, shared by the footer and the methodology page. */
 export const REPOSITORY_URL =
   "https://github.com/Quentin-abt/swiss-home-charging-optimizer";

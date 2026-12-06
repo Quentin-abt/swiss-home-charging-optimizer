@@ -77,7 +77,28 @@
       "cta": "Meine Berechnung starten"
     },
     "metaTitle": "E-Auto ohne eigene Wallbox: Was kostet das Laden?",
-    "metaDescription": "Mieter oder Stockwerkeigentümer in der Schweiz? Vergleichen Sie öffentliches Laden mit einer Wallbox (Ladestation) zu Hause, zum Strompreis Ihrer Gemeinde."
+    "metaDescription": "Mieter oder Stockwerkeigentümer in der Schweiz? Vergleichen Sie öffentliches Laden mit einer Wallbox (Ladestation) zu Hause, zum Strompreis Ihrer Gemeinde.",
+    "faq": {
+      "title": "Häufige Fragen",
+      "items": {
+        "noCharger": {
+          "question": "Lohnt sich ein Elektroauto ohne eigene Wallbox zu Hause?",
+          "answer": "Beim Laden zahlen Sie deutlich mehr. In einem Test des TCS (Medienmitteilung vom 19. März 2026) kostete ein Elektroauto, das nur öffentlich und ohne Abo geladen wurde ({dcShare} % Schnellladen DC), {publicCost} Franken pro 100 km. Bei mehrheitlich privater Ladung waren es {privateCost} Franken. Für Sie hängt die Antwort von Ihrer Gemeinde und Ihren Gewohnheiten ab: <link>Rechnen Sie es mit dem Rechner nach</link>."
+        },
+        "homeCharger": {
+          "question": "Lohnt sich eine Wallbox in der Mietwohnung?",
+          "answer": "Das hängt vor allem vom monatlichen Zuschlag ab, den Ihre Verwaltung für einen Parkplatz mit Ladestation verlangt. Der Rechner vergleicht Ihre Ladekosten mit und ohne Ladestation und zeigt, bis zu welchem monatlichen Zuschlag sich die Wallbox für Sie lohnt: <link>Berechnen Sie Ihre Grenze</link>."
+        },
+        "homeCost": {
+          "question": "Was kostet das Laden eines Elektroautos zu Hause in der Schweiz?",
+          "answer": "Das hängt stark von Ihrer Gemeinde ab. Beim Standardtarif {year}, Haushaltstyp H4, inkl. MWST, kostet die kWh je nach Gemeinde und Netzbetreiber zwischen {min} und {max} Franken. Der Median der Gemeinden liegt bei {median} CHF/kWh (ElCom-Daten). <link>Berechnen Sie die Kosten mit dem Tarif Ihrer Gemeinde</link>."
+        },
+        "rights": {
+          "question": "Kann ich von meiner Verwaltung eine Ladestation verlangen?",
+          "answer": "Heute nicht: Ohne Klausel in Ihrem Mietvertrag brauchen Sie die schriftliche Zustimmung des Vermieters, der ablehnen kann (Art. 260a OR). Ein Recht auf eine Basisinstallation ist geplant, aber noch nicht in Kraft. <link>Ihre Rechte im Detail</link>."
+        }
+      }
+    }
   },
   "SimulatorPage": {
     "title": "Ladekosten-Rechner",
