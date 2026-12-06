@@ -29,7 +29,7 @@ describe("pageMetadata", () => {
         description: "D",
       }),
     ).toEqual({
-      title: "Simulateur",
+      title: { absolute: "Simulateur" },
       description: "D",
       alternates: {
         canonical: "/fr/simulator",
@@ -51,14 +51,14 @@ describe("pageMetadata", () => {
     });
   });
 
-  it("keeps the site title when no page title is given (home)", () => {
+  it("uses /<locale> as the home page's canonical URL", () => {
     const metadata = pageMetadata({
       locale: "fr",
       path: "",
       siteName: "Site",
+      title: "T",
       description: "D",
     });
-    expect(metadata.title).toBeUndefined();
     expect(metadata.alternates?.canonical).toBe("/fr");
   });
 

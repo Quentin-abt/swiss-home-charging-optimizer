@@ -75,12 +75,15 @@
       "savings": "Ersparnis: rund <highlight>{amount} CHF</highlight> pro Jahr",
       "note": "Berechnet mit dem Rechner, mit dem ausführlichen Beispiel in der Methodik.",
       "cta": "Meine Berechnung starten"
-    }
+    },
+    "metaTitle": "E-Auto ohne eigene Wallbox: Was kostet das Laden?",
+    "metaDescription": "Mieter oder Stockwerkeigentümer in der Schweiz? Vergleichen Sie öffentliches Laden mit einer Wallbox (Ladestation) zu Hause, zum Strompreis Ihrer Gemeinde."
   },
   "SimulatorPage": {
-    "title": "Rechner",
+    "title": "Ladekosten-Rechner",
     "description": "Beschreiben Sie Ihre Situation mit wenigen Fragen. Die vorgeschlagenen Werte können Sie ändern.",
-    "metaDescription": "Berechnen Sie die jährlichen Ladekosten Ihres Elektroautos: öffentliches Laden, Laden am Arbeitsplatz, Ladestation zu Hause oder gesteuertes Laden, mit dem Strompreis Ihrer Gemeinde."
+    "metaDescription": "Berechnen Sie kostenlos Ihre Ladekosten pro Jahr und pro 100 km: öffentlich, am Arbeitsplatz, mit Wallbox zu Hause oder gesteuert, zum Tarif Ihrer Gemeinde.",
+    "metaTitle": "Ladekosten-Rechner: Elektroauto pro 100 km"
   },
   "ResultsPage": {
     "title": "Ergebnisse",
@@ -153,7 +156,8 @@
       "copied": "Brief kopiert.",
       "copyFailed": "Das Kopieren hat nicht funktioniert: Markieren Sie den Text des Briefs und kopieren Sie ihn."
     },
-    "metaDescription": "Mieterin, Mieter oder Stockwerkeigentümer in der Schweiz: was das Gesetz zur Installation einer Ladestation sagt, das geplante Recht auf Laden, und ein Brief an Ihre Verwaltung."
+    "metaDescription": "Wallbox (Ladestation) in der Mietwohnung oder im Stockwerkeigentum: Zustimmung, wer zahlt, geplantes Recht auf Laden. Mit Brief an Ihre Verwaltung.",
+    "metaTitle": "Wallbox als Mieter: Ihre Rechte und wer zahlt"
   },
   "MethodologyPage": {
     "title": "Methodik und Quellen",
@@ -344,7 +348,8 @@
       "languageCookie": "Die Website verwendet ein einziges Cookie: Es speichert die Sprache, die Sie gewählt haben."
     },
     "updatedAt": "Letzte Aktualisierung: {date}",
-    "metaDescription": "Die Formeln, die Annahmen, die ElCom-Daten und die Quellen des Rechners, einfach erklärt."
+    "metaDescription": "Die Formeln, Annahmen und Quellen des Rechners: ElCom-Strompreise pro Gemeinde, öffentliche Ladepreise des TCS und Ladeverluste, einfach erklärt.",
+    "metaTitle": "So berechnen wir die Ladekosten"
   },
   "NotFound": {
     "title": "Seite nicht gefunden",

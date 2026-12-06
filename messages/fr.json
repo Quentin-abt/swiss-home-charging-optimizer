@@ -75,12 +75,15 @@
       "savings": "Économie : environ <highlight>{amount} CHF</highlight> par an",
       "note": "Calculé par le simulateur, avec l'exemple détaillé dans la méthodologie.",
       "cta": "Faire ma simulation"
-    }
+    },
+    "metaTitle": "Voiture électrique sans borne : combien coûte la recharge ?",
+    "metaDescription": "Locataire ou copropriétaire en Suisse ? Comparez le coût de la recharge publique et d'une borne à domicile, avec le tarif d'électricité de votre commune."
   },
   "SimulatorPage": {
-    "title": "Simulateur",
+    "title": "Simulateur du coût de recharge",
     "description": "Décrivez votre situation en quelques questions. Les valeurs proposées peuvent être modifiées.",
-    "metaDescription": "Calculez le coût annuel de la recharge de votre voiture électrique : recharge publique, au travail, borne à domicile ou recharge pilotée, avec le tarif d'électricité de votre commune."
+    "metaDescription": "Calculez gratuitement le coût de votre recharge par an et aux 100 km : public, travail, borne à domicile ou recharge pilotée, au tarif de votre commune.",
+    "metaTitle": "Calculateur : recharge à la maison ou borne publique ?"
   },
   "ResultsPage": {
     "title": "Résultats",
@@ -153,7 +156,8 @@
       "copied": "Lettre copiée.",
       "copyFailed": "La copie a échoué : sélectionnez le texte de la lettre et copiez-le."
     },
-    "metaDescription": "Locataire ou copropriétaire en Suisse : ce que dit la loi sur l'installation d'une borne de recharge, le projet de droit à la recharge, et une lettre à envoyer à votre régie."
+    "metaDescription": "Locataire ou copropriétaire (PPE) : l'accord du bailleur, qui paie la borne, le projet de droit à la recharge. Avec une lettre prête pour votre régie.",
+    "metaTitle": "Borne de recharge locataire : vos droits et qui paie"
   },
   "MethodologyPage": {
     "title": "Méthodologie et sources",
@@ -344,7 +348,8 @@
       "languageCookie": "Le site utilise un seul cookie : il mémorise la langue que vous avez choisie."
     },
     "updatedAt": "Dernière mise à jour : {date}",
-    "metaDescription": "Les formules, les hypothèses, les données ElCom et les sources du simulateur, expliquées simplement."
+    "metaDescription": "Les formules, les hypothèses et les sources du calculateur : tarifs ElCom par commune, prix de la recharge publique du TCS et pertes de charge.",
+    "metaTitle": "Calcul du coût de recharge : méthode et sources"
   },
   "NotFound": {
     "title": "Page introuvable",

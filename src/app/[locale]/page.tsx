@@ -42,14 +42,18 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({
     locale: locale as Locale,
+    namespace: "HomePage",
+  });
+  const tSite = await getTranslations({
+    locale: locale as Locale,
     namespace: "Metadata",
   });
-  // The home page keeps the site title (no "Page · Site" template).
   return pageMetadata({
     locale: locale as Locale,
     path: "",
-    siteName: t("title"),
-    description: t("description"),
+    siteName: tSite("title"),
+    title: t("metaTitle"),
+    description: t("metaDescription"),
   });
 }
 

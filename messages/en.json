@@ -75,12 +75,15 @@
       "savings": "Savings: about <highlight>{amount} CHF</highlight> per year",
       "note": "Calculated by the calculator, with the detailed example in the methodology.",
       "cta": "Run my calculation"
-    }
+    },
+    "metaTitle": "EV charging in a rented apartment: what it really costs",
+    "metaDescription": "Renting or owning an apartment in Switzerland? Compare the cost of public charging and a home charger, with your municipality’s electricity tariff."
   },
   "SimulatorPage": {
-    "title": "Calculator",
+    "title": "Charging cost calculator",
     "description": "Describe your situation in a few questions. You can change the suggested values.",
-    "metaDescription": "Calculate the annual cost of charging your electric car: public charging, charging at work, a home charger or smart charging, with your municipality’s electricity tariff."
+    "metaDescription": "Calculate your charging cost per year and per 100 km for free: public, at work, a home charger or smart charging, with your municipality’s tariff.",
+    "metaTitle": "EV charging cost calculator for Switzerland"
   },
   "ResultsPage": {
     "title": "Results",
@@ -153,7 +156,8 @@
       "copied": "Letter copied.",
       "copyFailed": "Copying failed: select the text of the letter and copy it."
     },
-    "metaDescription": "Tenant or condominium owner in Switzerland: what the law says about installing a charger, the planned right to charge, and a letter to send to your property manager."
+    "metaDescription": "Tenant or condominium owner: landlord consent, who pays for a home charger, the planned right to charge, and a ready letter to your property manager.",
+    "metaTitle": "Home EV charger as a tenant in Switzerland: your rights"
   },
   "MethodologyPage": {
     "title": "Methodology and sources",
@@ -344,7 +348,8 @@
       "languageCookie": "The site uses a single cookie: it remembers the language you chose."
     },
     "updatedAt": "Last updated: {date}",
-    "metaDescription": "The formulas, assumptions, ElCom data and sources of the calculator, explained simply."
+    "metaDescription": "The formulas, assumptions and sources of the calculator: ElCom electricity tariffs per municipality, TCS public charging prices and charging losses.",
+    "metaTitle": "How we calculate EV charging costs"
   },
   "NotFound": {
     "title": "Page not found",

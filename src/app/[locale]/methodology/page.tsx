@@ -80,7 +80,7 @@ export async function generateMetadata({
     locale: locale as Locale,
     path: "/methodology",
     siteName: tSite("title"),
-    title: t("title"),
+    title: t("metaTitle"),
     description: t("metaDescription"),
   });
 }
