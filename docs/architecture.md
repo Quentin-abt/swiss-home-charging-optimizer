@@ -68,11 +68,19 @@ The work is split in two moments:
   Its `beforeSend` filter strips query strings and hashes, so the
   statistics only see paths like `/fr/results`, never the inputs
   (ADR 0011).
-- **Search engines:** each page has a title and description in its
-  language, a canonical URL, hreflang links to the other languages and a generated share image (`opengraph-image.tsx`).
-  `sitemap.xml` lists the public pages; the results page is `noindex`.
-  The site address comes from `NEXT_PUBLIC_SITE_URL`, else Vercel's
-  production URL (`src/lib/site.ts`).
+- **Search engines:** each page has a full title (at most 60 characters)
+  and a description (120 to 160 characters) in its language, worded from
+  the keyword research (`docs/seo/keyword-research.md`) and checked by
+  `src/lib/seo/meta-lengths.test.ts`; a canonical URL, hreflang links to
+  the other languages and a generated share image (`opengraph-image.tsx`).
+  The home page has WebSite (name and `HomeCharging.ch` alternate name),
+  WebApplication and FAQPage JSON-LD; the my-rights page has FAQPage
+  JSON-LD. FAQ answers only repeat sourced facts; the home FAQ figures come
+  from `src/lib/faq/home-faq.ts` (TCS test, ElCom tariff spread computed at
+  build time). `sitemap.xml` lists the public pages; the results page is
+  `noindex`. The site address comes from `NEXT_PUBLIC_SITE_URL`
+  (production: https://www.homecharging.ch), else Vercel's production URL
+  (`src/lib/site.ts`).
 
 The engine never fetches data itself, which keeps it deterministic and
 testable.

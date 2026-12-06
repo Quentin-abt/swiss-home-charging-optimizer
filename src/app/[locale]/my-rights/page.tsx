@@ -8,10 +8,13 @@ import { Suspense, use } from "react";
 import { Container, PageSection } from "@/components/layout/container";
 import { CollapsibleCard } from "@/components/layout/collapsible-card";
 import { CallToActionBand } from "@/components/layout/cta-band";
+import { FaqSection } from "@/components/layout/faq-section";
 import { PageIntro } from "@/components/layout/page-intro";
 import { LandlordLetter } from "@/components/letter/landlord-letter";
+import { LOCALE_SETTINGS } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { faqPageJsonLd, serializeJsonLd } from "@/lib/seo/structured-data";
 
 import { sources } from "./sources";
 
@@ -31,7 +34,7 @@ export async function generateMetadata({
     locale: locale as Locale,
     path: "/my-rights",
     siteName: tSite("title"),
-    title: t("title"),
+    title: t("metaTitle"),
     description: t("metaDescription"),
   });
 }
@@ -48,6 +51,18 @@ function BulletList({ items }: { items: string[] }) {
 }
 
 const linkClass = "underline underline-offset-4";
+
+/**
+ * FAQ questions, in display order (MyRightsPage.faq.items). The answers
+ * only repeat facts of this page and its sources.
+ */
+const FAQ_KEYS = [
+  "tenantRight",
+  "whoPays",
+  "condo",
+  "underground",
+  "rightToCharge",
+] as const;
 /** Reading comfort: text lines limited to about 68 characters. */
 const readingClass =
   "leading-relaxed sm:text-[1.0625rem] [&_li]:max-w-[68ch] [&_p]:max-w-[68ch]";
@@ -79,9 +94,23 @@ export default function MyRightsPage({
     t("steps.together"),
   ];
 
+  const faqItems = FAQ_KEYS.map((key) => ({
+    key,
+    question: t(`faq.items.${key}.question`),
+    answer: t(`faq.items.${key}.answer`),
+  }));
+  const faqJsonLd = faqPageJsonLd(
+    faqItems,
+    LOCALE_SETTINGS[locale as Locale].tag,
+  );
+
   // Only the letter is printed: every other block is print:hidden.
   return (
     <div className={readingClass}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
+      />
       <Container className="space-y-8 py-10 sm:py-14 print:hidden">
         <PageIntro title={t("title")} description={t("description")} />
         <aside
@@ -178,6 +207,13 @@ export default function MyRightsPage({
           <LandlordLetter />
         </Suspense>
       </PageSection>
+
+      <FaqSection
+        id="faq"
+        title={t("faq.title")}
+        items={faqItems}
+        className="print:hidden [&>*]:max-w-4xl"
+      />
 
       <PageSection
         aria-labelledby="sources-title"

@@ -12,14 +12,19 @@ import { type Locale, useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { type ReactNode, use } from "react";
 
+import tariffsData from "../../../data/tariffs-2027.json";
+
 import { HeroIllustration } from "@/components/home/hero-illustration";
 import { Container, PageSection } from "@/components/layout/container";
 import { CallToActionBand } from "@/components/layout/cta-band";
+import { FaqSection } from "@/components/layout/faq-section";
 import { IconBadge } from "@/components/layout/icon-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { LOCALE_SETTINGS } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { TARIFFS_YEAR } from "@/lib/data/tariffs";
+import type { TariffsFile } from "@/lib/data/types";
+import { HOME_FAQ_KEYS, homeFaqValues } from "@/lib/faq/home-faq";
 import {
   formatDecimal,
   formatFrancs,
@@ -30,10 +35,12 @@ import {
 import { buildWorkedExample } from "@/lib/methodology/worked-example";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import {
+  faqPageJsonLd,
   serializeJsonLd,
   webApplicationJsonLd,
+  webSiteJsonLd,
 } from "@/lib/seo/structured-data";
-import { REPOSITORY_URL, siteUrl } from "@/lib/site";
+import { REPOSITORY_URL, SITE_ALTERNATE_NAME, siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata({
@@ -42,14 +49,18 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({
     locale: locale as Locale,
+    namespace: "HomePage",
+  });
+  const tSite = await getTranslations({
+    locale: locale as Locale,
     namespace: "Metadata",
   });
-  // The home page keeps the site title (no "Page · Site" template).
   return pageMetadata({
     locale: locale as Locale,
     path: "",
-    siteName: t("title"),
-    description: t("description"),
+    siteName: tSite("title"),
+    title: t("metaTitle"),
+    description: t("metaDescription"),
   });
 }
 
@@ -80,12 +91,55 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale as Locale);
   const t = useTranslations("HomePage");
   const tSite = useTranslations("Metadata");
-  const jsonLd = webApplicationJsonLd({
-    name: tSite("title"),
-    description: tSite("description"),
-    url: `${siteUrl()}/${locale}`,
-    language: LOCALE_SETTINGS[locale as Locale].tag,
-  });
+  const language = LOCALE_SETTINGS[locale as Locale].tag;
+
+  // FAQ: every figure comes from the code (TCS test, ElCom tariffs); the
+  // FAQPage JSON-LD repeats the visible questions and answers as plain text.
+  const faqValues = homeFaqValues(tariffsData as TariffsFile, locale);
+  const faqLinks = {
+    noCharger: "/simulator",
+    homeCharger: "/simulator",
+    homeCost: "/simulator",
+    rights: "/my-rights",
+  } as const;
+  const faqItems = HOME_FAQ_KEYS.map((key) => ({
+    key,
+    question: t(`faq.items.${key}.question`),
+    answer: t.rich(`faq.items.${key}.answer`, {
+      ...faqValues,
+      link: (chunks: ReactNode) => (
+        <Link href={faqLinks[key]} className={linkClass}>
+          {chunks}
+        </Link>
+      ),
+    }),
+    plainAnswer: t.markup(`faq.items.${key}.answer`, {
+      ...faqValues,
+      link: (chunks: string) => chunks,
+    }),
+  }));
+
+  const jsonLd = [
+    webSiteJsonLd({
+      name: tSite("title"),
+      alternateName: SITE_ALTERNATE_NAME,
+      url: siteUrl(),
+      language,
+    }),
+    webApplicationJsonLd({
+      name: tSite("title"),
+      description: tSite("description"),
+      url: `${siteUrl()}/${locale}`,
+      language,
+    }),
+    faqPageJsonLd(
+      faqItems.map(({ question, plainAnswer }) => ({
+        question,
+        answer: plainAnswer,
+      })),
+      language,
+    ),
+  ];
 
   // Example result: reference case A, computed by the engine.
   const example = buildWorkedExample();
@@ -301,6 +355,13 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           </p>
         </div>
       </PageSection>
+
+      <FaqSection
+        id="faq"
+        tone="tinted"
+        title={t("faq.title")}
+        items={faqItems}
+      />
 
       <CallToActionBand />
     </>

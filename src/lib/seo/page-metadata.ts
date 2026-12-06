@@ -38,27 +38,31 @@ export function pageMetadata({
   locale: AppLocale;
   path: string;
   siteName: string;
-  /** Page title; omitted for the home page, which uses the site title. */
-  title?: string;
+  /**
+   * Full page title, used as is (no "Page · Site" template), so that every
+   * title of the search results reads the same way. Open Graph and Twitter
+   * reuse it.
+   */
+  title: string;
   description: string;
   noIndex?: boolean;
 }): Metadata {
   const url = `/${locale}${path}`;
   return {
-    ...(title !== undefined && { title }),
+    title: { absolute: title },
     description,
     alternates: { canonical: url, languages: languageAlternates(path) },
     openGraph: {
       type: "website",
       locale: LOCALE_SETTINGS[locale].openGraphLocale,
       siteName,
-      ...(title !== undefined && { title }),
+      title,
       description,
       url,
     },
     twitter: {
       card: "summary_large_image",
-      ...(title !== undefined && { title }),
+      title,
       description,
     },
     ...(noIndex && { robots: { index: false, follow: true } }),

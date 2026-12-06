@@ -29,8 +29,8 @@ export async function generateMetadata({
   return {
     // Relative URLs (canonical, Open Graph) resolve against the site address.
     metadataBase: new URL(siteUrl()),
-    // Pages set their own title; it is rendered as "Page · Site name".
-    title: { default: t("title"), template: `%s · ${t("title")}` },
+    // Fallback only: every page sets its own full title (pageMetadata).
+    title: t("title"),
     description: t("description"),
   };
 }

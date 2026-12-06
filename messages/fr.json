@@ -75,12 +75,36 @@
       "savings": "Économie : environ <highlight>{amount} CHF</highlight> par an",
       "note": "Calculé par le simulateur, avec l'exemple détaillé dans la méthodologie.",
       "cta": "Faire ma simulation"
+    },
+    "metaTitle": "Voiture électrique sans borne : combien coûte la recharge ?",
+    "metaDescription": "Locataire ou copropriétaire en Suisse ? Comparez le coût de la recharge publique et d'une borne à domicile, avec le tarif d'électricité de votre commune.",
+    "faq": {
+      "title": "Questions fréquentes",
+      "items": {
+        "noCharger": {
+          "question": "Une voiture électrique sans borne à la maison, ça vaut le coup ?",
+          "answer": "Pour la recharge, c'est nettement plus cher. Dans un test du TCS (communiqué du 19 mars 2026), une voiture rechargée uniquement en public et sans abonnement ({dcShare} % de charge rapide DC) coûtait {publicCost} CHF aux 100 km, contre {privateCost} CHF avec une recharge surtout privée. Pour vous, la réponse dépend de votre commune et de vos habitudes : <link>faites le calcul avec le simulateur</link>."
+        },
+        "homeCharger": {
+          "question": "Une borne à la maison, ça vaut le coup quand on est locataire ?",
+          "answer": "Cela dépend surtout du supplément mensuel que demande votre régie pour une place équipée. Le simulateur compare le coût de votre recharge avec et sans borne, et indique jusqu'à quel supplément mensuel la borne reste avantageuse pour vous : <link>calculez votre limite</link>."
+        },
+        "homeCost": {
+          "question": "Combien coûte la recharge à la maison en Suisse ?",
+          "answer": "Cela dépend fortement de votre commune. Au tarif standard {year}, ménage type H4, TVA comprise, le kWh coûte de {min} à {max} CHF selon la commune et le gestionnaire de réseau. La médiane des communes est de {median} CHF/kWh (données ElCom). <link>Calculez le coût avec le tarif de votre commune</link>."
+        },
+        "rights": {
+          "question": "Puis-je exiger une borne de ma régie ?",
+          "answer": "Aujourd'hui, non : sauf clause dans votre bail, il vous faut l'accord écrit du bailleur, qui peut refuser (art. 260a CO). Un droit à une installation de base est en projet, mais il n'est pas encore en vigueur. <link>Vos droits en détail</link>."
+        }
+      }
     }
   },
   "SimulatorPage": {
-    "title": "Simulateur",
+    "title": "Simulateur du coût de recharge",
     "description": "Décrivez votre situation en quelques questions. Les valeurs proposées peuvent être modifiées.",
-    "metaDescription": "Calculez le coût annuel de la recharge de votre voiture électrique : recharge publique, au travail, borne à domicile ou recharge pilotée, avec le tarif d'électricité de votre commune."
+    "metaDescription": "Calculez gratuitement le coût de votre recharge par an et aux 100 km : public, travail, borne à domicile ou recharge pilotée, au tarif de votre commune.",
+    "metaTitle": "Calculateur : recharge à la maison ou borne publique ?"
   },
   "ResultsPage": {
     "title": "Résultats",
@@ -124,6 +148,31 @@
       "write": "Écrivez à votre régie : <link>la lettre ci-dessous</link> est prête à compléter.",
       "together": "Proposez une solution commune avec d'autres locataires intéressés : une installation partagée avec gestion de charge coûte moins cher par place."
     },
+    "faq": {
+      "title": "Questions fréquentes",
+      "items": {
+        "tenantRight": {
+          "question": "Ai-je droit à une borne de recharge en tant que locataire ?",
+          "answer": "Aujourd'hui, non, sauf si votre bail le prévoit. Pour installer une borne, il vous faut l'accord écrit du bailleur (art. 260a CO), qui peut refuser."
+        },
+        "whoPays": {
+          "question": "Qui paie la borne : le locataire ou le propriétaire ?",
+          "answer": "Aujourd'hui, c'est à régler par écrit avec le bailleur : qui paie, la pose d'un compteur séparé et ce qui se passe en fin de bail. Selon le projet de droit à la recharge, les coûts de l'installation de base pourraient en général être répercutés sur le loyer de la place, et la borne elle-même resterait à la charge de l'utilisateur."
+        },
+        "condo": {
+          "question": "Borne de recharge en copropriété (PPE) : qui décide ?",
+          "answer": "Si votre place est un box fermé en propriété exclusive, vous pouvez en principe agir seul, si aucun travail n'est nécessaire sur les parties communes. Si elle est ouverte, dans un garage commun, c'est l'assemblée des copropriétaires qui décide, à la majorité prévue par l'art. 647c ou 647d CC."
+        },
+        "underground": {
+          "question": "Une borne sur ma place en parking souterrain, c'est possible ?",
+          "answer": "En location, il vous faut l'accord écrit du bailleur. Le projet de droit à la recharge prévoit notamment que vous louiez la place avec l'appartement, auprès du même bailleur. En copropriété, pour une place ouverte dans un garage commun, c'est l'assemblée des copropriétaires qui décide."
+        },
+        "rightToCharge": {
+          "question": "Le droit à la recharge est-il en vigueur ?",
+          "answer": "Pas encore. Le Conseil fédéral prépare une révision de la loi sur l'énergie, à la suite de la motion 23.3936. Le projet a été mis en consultation du 19 juin au 12 octobre 2026. Sa date d'entrée en vigueur n'est pas connue. Locataires et copropriétaires pourraient alors exiger une installation de base : l'alimentation électrique jusqu'à la place, un comptage et, si nécessaire, une gestion de charge."
+        }
+      }
+    },
     "sources": {
       "title": "Sources",
       "federalCouncil": "Conseil fédéral : « Le Conseil fédéral souhaite améliorer l’accès aux infrastructures de recharge à domicile », communiqué du 19 juin 2026",
@@ -153,7 +202,8 @@
       "copied": "Lettre copiée.",
       "copyFailed": "La copie a échoué : sélectionnez le texte de la lettre et copiez-le."
     },
-    "metaDescription": "Locataire ou copropriétaire en Suisse : ce que dit la loi sur l'installation d'une borne de recharge, le projet de droit à la recharge, et une lettre à envoyer à votre régie."
+    "metaDescription": "Locataire ou copropriétaire (PPE) : l'accord du bailleur, qui paie la borne, le projet de droit à la recharge. Avec une lettre prête pour votre régie.",
+    "metaTitle": "Borne de recharge locataire : vos droits et qui paie"
   },
   "MethodologyPage": {
     "title": "Méthodologie et sources",
@@ -344,7 +394,8 @@
       "languageCookie": "Le site utilise un seul cookie : il mémorise la langue que vous avez choisie."
     },
     "updatedAt": "Dernière mise à jour : {date}",
-    "metaDescription": "Les formules, les hypothèses, les données ElCom et les sources du simulateur, expliquées simplement."
+    "metaDescription": "Les formules, les hypothèses et les sources du calculateur : tarifs ElCom par commune, prix de la recharge publique du TCS et pertes de charge.",
+    "metaTitle": "Calcul du coût de recharge : méthode et sources"
   },
   "NotFound": {
     "title": "Page introuvable",

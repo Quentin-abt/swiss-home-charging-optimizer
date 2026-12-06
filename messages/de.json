@@ -75,12 +75,36 @@
       "savings": "Ersparnis: rund <highlight>{amount} CHF</highlight> pro Jahr",
       "note": "Berechnet mit dem Rechner, mit dem ausführlichen Beispiel in der Methodik.",
       "cta": "Meine Berechnung starten"
+    },
+    "metaTitle": "E-Auto ohne eigene Wallbox: Was kostet das Laden?",
+    "metaDescription": "Mieter oder Stockwerkeigentümer in der Schweiz? Vergleichen Sie öffentliches Laden mit einer Wallbox (Ladestation) zu Hause, zum Strompreis Ihrer Gemeinde.",
+    "faq": {
+      "title": "Häufige Fragen",
+      "items": {
+        "noCharger": {
+          "question": "Lohnt sich ein Elektroauto ohne eigene Wallbox zu Hause?",
+          "answer": "Beim Laden zahlen Sie deutlich mehr. In einem Test des TCS (Medienmitteilung vom 19. März 2026) kostete ein Elektroauto, das nur öffentlich und ohne Abo geladen wurde ({dcShare} % Schnellladen DC), {publicCost} Franken pro 100 km. Bei mehrheitlich privater Ladung waren es {privateCost} Franken. Für Sie hängt die Antwort von Ihrer Gemeinde und Ihren Gewohnheiten ab: <link>Rechnen Sie es mit dem Rechner nach</link>."
+        },
+        "homeCharger": {
+          "question": "Lohnt sich eine Wallbox in der Mietwohnung?",
+          "answer": "Das hängt vor allem vom monatlichen Zuschlag ab, den Ihre Verwaltung für einen Parkplatz mit Ladestation verlangt. Der Rechner vergleicht Ihre Ladekosten mit und ohne Ladestation und zeigt, bis zu welchem monatlichen Zuschlag sich die Wallbox für Sie lohnt: <link>Berechnen Sie Ihre Grenze</link>."
+        },
+        "homeCost": {
+          "question": "Was kostet das Laden eines Elektroautos zu Hause in der Schweiz?",
+          "answer": "Das hängt stark von Ihrer Gemeinde ab. Beim Standardtarif {year}, Haushaltstyp H4, inkl. MWST, kostet die kWh je nach Gemeinde und Netzbetreiber zwischen {min} und {max} Franken. Der Median der Gemeinden liegt bei {median} CHF/kWh (ElCom-Daten). <link>Berechnen Sie die Kosten mit dem Tarif Ihrer Gemeinde</link>."
+        },
+        "rights": {
+          "question": "Kann ich von meiner Verwaltung eine Ladestation verlangen?",
+          "answer": "Heute nicht: Ohne Klausel in Ihrem Mietvertrag brauchen Sie die schriftliche Zustimmung des Vermieters, der ablehnen kann (Art. 260a OR). Ein Recht auf eine Basisinstallation ist geplant, aber noch nicht in Kraft. <link>Ihre Rechte im Detail</link>."
+        }
+      }
     }
   },
   "SimulatorPage": {
-    "title": "Rechner",
+    "title": "Ladekosten-Rechner",
     "description": "Beschreiben Sie Ihre Situation mit wenigen Fragen. Die vorgeschlagenen Werte können Sie ändern.",
-    "metaDescription": "Berechnen Sie die jährlichen Ladekosten Ihres Elektroautos: öffentliches Laden, Laden am Arbeitsplatz, Ladestation zu Hause oder gesteuertes Laden, mit dem Strompreis Ihrer Gemeinde."
+    "metaDescription": "Berechnen Sie kostenlos Ihre Ladekosten pro Jahr und pro 100 km: öffentlich, am Arbeitsplatz, mit Wallbox zu Hause oder gesteuert, zum Tarif Ihrer Gemeinde.",
+    "metaTitle": "Ladekosten-Rechner: Elektroauto pro 100 km"
   },
   "ResultsPage": {
     "title": "Ergebnisse",
@@ -124,6 +148,31 @@
       "write": "Schreiben Sie Ihrer Verwaltung: <link>Der Brief unten</link> ist bereit zum Ergänzen.",
       "together": "Schlagen Sie eine gemeinsame Lösung mit anderen interessierten Mieterinnen und Mietern vor: Eine gemeinsame Installation mit Lastmanagement kostet pro Parkplatz weniger."
     },
+    "faq": {
+      "title": "Häufige Fragen",
+      "items": {
+        "tenantRight": {
+          "question": "Habe ich als Mieter ein Recht auf eine Wallbox?",
+          "answer": "Heute nicht, ausser Ihr Mietvertrag sieht es vor. Für die Installation einer Ladestation brauchen Sie die schriftliche Zustimmung des Vermieters (Art. 260a OR). Er kann ablehnen."
+        },
+        "whoPays": {
+          "question": "Wer zahlt die Ladestation: Mieter oder Vermieter?",
+          "answer": "Heute regeln Sie das schriftlich mit dem Vermieter: wer bezahlt, die Installation eines separaten Zählers und was am Ende des Mietverhältnisses geschieht. Gemäss dem geplanten Recht auf Laden könnten die Kosten der Basisinstallation in der Regel auf die Miete des Parkplatzes überwälzt werden. Die Wallbox selbst würde die Nutzerin oder der Nutzer bezahlen."
+        },
+        "condo": {
+          "question": "Ladestation im Stockwerkeigentum: Wer entscheidet?",
+          "answer": "Ist Ihr Parkplatz eine geschlossene Box zu Sonderrecht, können Sie grundsätzlich allein handeln, wenn keine Arbeiten an gemeinschaftlichen Teilen nötig sind. Ist er offen, in einer gemeinsamen Garage, entscheidet die Versammlung der Stockwerkeigentümer, mit der Mehrheit nach Art. 647c oder 647d ZGB."
+        },
+        "underground": {
+          "question": "Ladestation in der Tiefgarage der Mietwohnung: Geht das?",
+          "answer": "Als Mieterin oder Mieter brauchen Sie die schriftliche Zustimmung des Vermieters. Das geplante Recht auf Laden setzt unter anderem voraus, dass Sie den Parkplatz mit der Wohnung beim gleichen Vermieter mieten. Im Stockwerkeigentum entscheidet bei einem offenen Parkplatz in einer gemeinsamen Garage die Versammlung der Stockwerkeigentümer."
+        },
+        "rightToCharge": {
+          "question": "Ist das Recht auf Laden schon in Kraft?",
+          "answer": "Noch nicht. Der Bundesrat bereitet eine Revision des Energiegesetzes (EnG) vor, als Folge der Motion 23.3936. Die Vorlage war vom 19. Juni bis 12. Oktober 2026 in der Vernehmlassung. Das Datum des Inkrafttretens ist nicht bekannt. Mieter und Stockwerkeigentümer könnten dann eine Basisinstallation verlangen: die Stromzuleitung bis zum Parkplatz, eine Messung des Verbrauchs und, falls nötig, ein Lastmanagement."
+        }
+      }
+    },
     "sources": {
       "title": "Quellen",
       "federalCouncil": "Bundesrat: «Bundesrat will Zugang zu Ladeinfrastruktur zu Hause verbessern», Medienmitteilung vom 19. Juni 2026",
@@ -153,7 +202,8 @@
       "copied": "Brief kopiert.",
       "copyFailed": "Das Kopieren hat nicht funktioniert: Markieren Sie den Text des Briefs und kopieren Sie ihn."
     },
-    "metaDescription": "Mieterin, Mieter oder Stockwerkeigentümer in der Schweiz: was das Gesetz zur Installation einer Ladestation sagt, das geplante Recht auf Laden, und ein Brief an Ihre Verwaltung."
+    "metaDescription": "Wallbox (Ladestation) in der Mietwohnung oder im Stockwerkeigentum: Zustimmung, wer zahlt, geplantes Recht auf Laden. Mit Brief an Ihre Verwaltung.",
+    "metaTitle": "Wallbox als Mieter: Ihre Rechte und wer zahlt"
   },
   "MethodologyPage": {
     "title": "Methodik und Quellen",
@@ -344,7 +394,8 @@
       "languageCookie": "Die Website verwendet ein einziges Cookie: Es speichert die Sprache, die Sie gewählt haben."
     },
     "updatedAt": "Letzte Aktualisierung: {date}",
-    "metaDescription": "Die Formeln, die Annahmen, die ElCom-Daten und die Quellen des Rechners, einfach erklärt."
+    "metaDescription": "Die Formeln, Annahmen und Quellen des Rechners: ElCom-Strompreise pro Gemeinde, öffentliche Ladepreise des TCS und Ladeverluste, einfach erklärt.",
+    "metaTitle": "So berechnen wir die Ladekosten"
   },
   "NotFound": {
     "title": "Seite nicht gefunden",

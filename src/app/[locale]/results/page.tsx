@@ -24,7 +24,8 @@ export async function generateMetadata({
     locale: locale as Locale,
     path: "/results",
     siteName: tSite("title"),
-    title: t("title"),
+    // Not indexed: a plain "Results · Site" title for the browser tab.
+    title: `${t("title")} · ${tSite("title")}`,
     description: t("metaDescription"),
     noIndex: true,
   });

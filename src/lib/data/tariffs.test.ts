@@ -5,6 +5,7 @@ import {
   getHomePriceOptions,
   normalizeName,
   searchMunicipalities,
+  tariffStatistics,
   withVat,
 } from "./tariffs";
 import { TARIFFS_FIXTURE as data } from "./test-fixture";
@@ -108,5 +109,28 @@ describe("getHomePriceOptions", () => {
       kind: "fallback",
       priceCHFPerKWhInclVat: expect.closeTo(0.286465, 10),
     });
+  });
+});
+
+describe("tariffStatistics", () => {
+  it("gives min, median and max over every municipality × operator pair, incl. VAT", () => {
+    // Pairs: 0.20, 0.24, 0.25, 0.26, 0.30 (Neuchâtel counts twice).
+    const stats = tariffStatistics(data);
+    expect(stats.min).toBeCloseTo(withVat(0.2), 10);
+    expect(stats.median).toBeCloseTo(withVat(0.25), 10);
+    expect(stats.max).toBeCloseTo(withVat(0.3), 10);
+  });
+
+  it("takes the mean of the two middle prices for an even count", () => {
+    const even = {
+      ...data,
+      municipalities: data.municipalities.filter((m) => m.name !== "Emmen"),
+    };
+    // Pairs: 0.20, 0.25, 0.26, 0.30.
+    expect(tariffStatistics(even).median).toBeCloseTo(withVat(0.255), 10);
+  });
+
+  it("refuses empty data", () => {
+    expect(() => tariffStatistics({ ...data, municipalities: [] })).toThrow();
   });
 });

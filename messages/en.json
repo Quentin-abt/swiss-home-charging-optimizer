@@ -75,12 +75,36 @@
       "savings": "Savings: about <highlight>{amount} CHF</highlight> per year",
       "note": "Calculated by the calculator, with the detailed example in the methodology.",
       "cta": "Run my calculation"
+    },
+    "metaTitle": "EV charging in a rented apartment: what it really costs",
+    "metaDescription": "Renting or owning an apartment in Switzerland? Compare the cost of public charging and a home charger, with your municipality’s electricity tariff.",
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": {
+        "noCharger": {
+          "question": "Is an electric car worth it without a charger at home?",
+          "answer": "For charging, it costs much more. In a TCS test (press release of 19 March 2026), a car charged only in public and without a subscription ({dcShare}% DC fast charging) cost {publicCost} CHF per 100 km, against {privateCost} CHF when charged mostly in private. For you, the answer depends on your municipality and your habits: <link>work it out with the calculator</link>."
+        },
+        "homeCharger": {
+          "question": "Is a home charger worth it when you rent?",
+          "answer": "It mainly depends on the monthly surcharge your property manager asks for an equipped parking space. The calculator compares your charging cost with and without a charger, and shows up to which monthly surcharge the charger is still worth it for you: <link>calculate your limit</link>."
+        },
+        "homeCost": {
+          "question": "How much does charging at home cost in Switzerland?",
+          "answer": "It depends a lot on your municipality. At the {year} standard tariff, H4 household type, VAT included, a kWh costs from {min} to {max} CHF depending on the municipality and the grid operator. The median of the municipalities is {median} CHF/kWh (ElCom data). <link>Calculate the cost with your municipality’s tariff</link>."
+        },
+        "rights": {
+          "question": "Can I require my property manager to install a charger?",
+          "answer": "Not today: unless your lease says otherwise, you need the landlord’s written consent, and the landlord may refuse (Art. 260a CO). A right to a basic installation is planned, but it is not yet in force. <link>Your rights in detail</link>."
+        }
+      }
     }
   },
   "SimulatorPage": {
-    "title": "Calculator",
+    "title": "Charging cost calculator",
     "description": "Describe your situation in a few questions. You can change the suggested values.",
-    "metaDescription": "Calculate the annual cost of charging your electric car: public charging, charging at work, a home charger or smart charging, with your municipality’s electricity tariff."
+    "metaDescription": "Calculate your charging cost per year and per 100 km for free: public, at work, a home charger or smart charging, with your municipality’s tariff.",
+    "metaTitle": "EV charging cost calculator for Switzerland"
   },
   "ResultsPage": {
     "title": "Results",
@@ -124,6 +148,31 @@
       "write": "Write to your property manager: <link>the letter below</link> is ready to complete.",
       "together": "Suggest a joint solution with other interested tenants: a shared installation with load management costs less per parking space."
     },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": {
+        "tenantRight": {
+          "question": "Do I have a right to a home charger as a tenant?",
+          "answer": "Not today, unless your lease provides for one. To install a charger, you need the landlord’s written consent (Art. 260a CO), and the landlord may refuse."
+        },
+        "whoPays": {
+          "question": "Who pays for the charger: the tenant or the landlord?",
+          "answer": "Today, agree on it in writing with the landlord: who pays, the installation of a separate meter, and what happens when the lease ends. Under the planned right to charge, the costs of the basic installation could generally be passed on in the rent of the parking space, and the charger itself would be paid for by the user."
+        },
+        "condo": {
+          "question": "Charger in a condominium: who decides?",
+          "answer": "If your parking space is a closed garage box held as an exclusive right, in principle you may act alone, if no work is needed on the common parts. If it is open, in a shared garage, the meeting of condominium owners decides, with the majority set by Art. 647c or 647d CC."
+        },
+        "underground": {
+          "question": "Can I get a charger on my space in an underground car park?",
+          "answer": "As a tenant, you need the landlord’s written consent. Among its conditions, the planned right to charge requires renting the parking space with the apartment from the same landlord. In a condominium, for an open space in a shared garage, the meeting of condominium owners decides."
+        },
+        "rightToCharge": {
+          "question": "Is the right to charge in force?",
+          "answer": "Not yet. The Federal Council is preparing a revision of the Energy Act (EnA), following motion 23.3936; the draft was in consultation from 19 June to 12 October 2026. Its date of entry into force is not known. Tenants and condominium owners could then require a basic installation: the power supply up to the parking space, metering of the consumption and, if needed, load management."
+        }
+      }
+    },
     "sources": {
       "title": "Sources",
       "federalCouncil": "Federal Council: “Bundesrat will Zugang zu Ladeinfrastruktur zu Hause verbessern”, press release of 19 June 2026 (in German)",
@@ -153,7 +202,8 @@
       "copied": "Letter copied.",
       "copyFailed": "Copying failed: select the text of the letter and copy it."
     },
-    "metaDescription": "Tenant or condominium owner in Switzerland: what the law says about installing a charger, the planned right to charge, and a letter to send to your property manager."
+    "metaDescription": "Tenant or condominium owner: landlord consent, who pays for a home charger, the planned right to charge, and a ready letter to your property manager.",
+    "metaTitle": "Home EV charger as a tenant in Switzerland: your rights"
   },
   "MethodologyPage": {
     "title": "Methodology and sources",
@@ -344,7 +394,8 @@
       "languageCookie": "The site uses a single cookie: it remembers the language you chose."
     },
     "updatedAt": "Last updated: {date}",
-    "metaDescription": "The formulas, assumptions, ElCom data and sources of the calculator, explained simply."
+    "metaDescription": "The formulas, assumptions and sources of the calculator: ElCom electricity tariffs per municipality, TCS public charging prices and charging losses.",
+    "metaTitle": "How we calculate EV charging costs"
   },
   "NotFound": {
     "title": "Page not found",
