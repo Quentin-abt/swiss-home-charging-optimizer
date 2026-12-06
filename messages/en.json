@@ -148,6 +148,31 @@
       "write": "Write to your property manager: <link>the letter below</link> is ready to complete.",
       "together": "Suggest a joint solution with other interested tenants: a shared installation with load management costs less per parking space."
     },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": {
+        "tenantRight": {
+          "question": "Do I have a right to a home charger as a tenant?",
+          "answer": "Not today, unless your lease provides for one. To install a charger, you need the landlord’s written consent (Art. 260a CO), and the landlord may refuse."
+        },
+        "whoPays": {
+          "question": "Who pays for the charger: the tenant or the landlord?",
+          "answer": "Today, agree on it in writing with the landlord: who pays, the installation of a separate meter, and what happens when the lease ends. Under the planned right to charge, the costs of the basic installation could generally be passed on in the rent of the parking space, and the charger itself would be paid for by the user."
+        },
+        "condo": {
+          "question": "Charger in a condominium: who decides?",
+          "answer": "If your parking space is a closed garage box held as an exclusive right, in principle you may act alone, if no work is needed on the common parts. If it is open, in a shared garage, the meeting of condominium owners decides, with the majority set by Art. 647c or 647d CC."
+        },
+        "underground": {
+          "question": "Can I get a charger on my space in an underground car park?",
+          "answer": "As a tenant, you need the landlord’s written consent. Among its conditions, the planned right to charge requires renting the parking space with the apartment from the same landlord. In a condominium, for an open space in a shared garage, the meeting of condominium owners decides."
+        },
+        "rightToCharge": {
+          "question": "Is the right to charge in force?",
+          "answer": "Not yet. The Federal Council is preparing a revision of the Energy Act (EnA), following motion 23.3936; the draft was in consultation from 19 June to 12 October 2026. Its date of entry into force is not known. Tenants and condominium owners could then require a basic installation: the power supply up to the parking space, metering of the consumption and, if needed, load management."
+        }
+      }
+    },
     "sources": {
       "title": "Sources",
       "federalCouncil": "Federal Council: “Bundesrat will Zugang zu Ladeinfrastruktur zu Hause verbessern”, press release of 19 June 2026 (in German)",

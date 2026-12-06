@@ -148,6 +148,31 @@
       "write": "Écrivez à votre régie : <link>la lettre ci-dessous</link> est prête à compléter.",
       "together": "Proposez une solution commune avec d'autres locataires intéressés : une installation partagée avec gestion de charge coûte moins cher par place."
     },
+    "faq": {
+      "title": "Questions fréquentes",
+      "items": {
+        "tenantRight": {
+          "question": "Ai-je droit à une borne de recharge en tant que locataire ?",
+          "answer": "Aujourd'hui, non, sauf si votre bail le prévoit. Pour installer une borne, il vous faut l'accord écrit du bailleur (art. 260a CO), qui peut refuser."
+        },
+        "whoPays": {
+          "question": "Qui paie la borne : le locataire ou le propriétaire ?",
+          "answer": "Aujourd'hui, c'est à régler par écrit avec le bailleur : qui paie, la pose d'un compteur séparé et ce qui se passe en fin de bail. Selon le projet de droit à la recharge, les coûts de l'installation de base pourraient en général être répercutés sur le loyer de la place, et la borne elle-même resterait à la charge de l'utilisateur."
+        },
+        "condo": {
+          "question": "Borne de recharge en copropriété (PPE) : qui décide ?",
+          "answer": "Si votre place est un box fermé en propriété exclusive, vous pouvez en principe agir seul, si aucun travail n'est nécessaire sur les parties communes. Si elle est ouverte, dans un garage commun, c'est l'assemblée des copropriétaires qui décide, à la majorité prévue par l'art. 647c ou 647d CC."
+        },
+        "underground": {
+          "question": "Une borne sur ma place en parking souterrain, c'est possible ?",
+          "answer": "En location, il vous faut l'accord écrit du bailleur. Le projet de droit à la recharge prévoit notamment que vous louiez la place avec l'appartement, auprès du même bailleur. En copropriété, pour une place ouverte dans un garage commun, c'est l'assemblée des copropriétaires qui décide."
+        },
+        "rightToCharge": {
+          "question": "Le droit à la recharge est-il en vigueur ?",
+          "answer": "Pas encore. Le Conseil fédéral prépare une révision de la loi sur l'énergie, à la suite de la motion 23.3936. Le projet a été mis en consultation du 19 juin au 12 octobre 2026. Sa date d'entrée en vigueur n'est pas connue. Locataires et copropriétaires pourraient alors exiger une installation de base : l'alimentation électrique jusqu'à la place, un comptage et, si nécessaire, une gestion de charge."
+        }
+      }
+    },
     "sources": {
       "title": "Sources",
       "federalCouncil": "Conseil fédéral : « Le Conseil fédéral souhaite améliorer l’accès aux infrastructures de recharge à domicile », communiqué du 19 juin 2026",

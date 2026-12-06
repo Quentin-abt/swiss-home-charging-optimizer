@@ -148,6 +148,31 @@
       "write": "Schreiben Sie Ihrer Verwaltung: <link>Der Brief unten</link> ist bereit zum Ergänzen.",
       "together": "Schlagen Sie eine gemeinsame Lösung mit anderen interessierten Mieterinnen und Mietern vor: Eine gemeinsame Installation mit Lastmanagement kostet pro Parkplatz weniger."
     },
+    "faq": {
+      "title": "Häufige Fragen",
+      "items": {
+        "tenantRight": {
+          "question": "Habe ich als Mieter ein Recht auf eine Wallbox?",
+          "answer": "Heute nicht, ausser Ihr Mietvertrag sieht es vor. Für die Installation einer Ladestation brauchen Sie die schriftliche Zustimmung des Vermieters (Art. 260a OR). Er kann ablehnen."
+        },
+        "whoPays": {
+          "question": "Wer zahlt die Ladestation: Mieter oder Vermieter?",
+          "answer": "Heute regeln Sie das schriftlich mit dem Vermieter: wer bezahlt, die Installation eines separaten Zählers und was am Ende des Mietverhältnisses geschieht. Gemäss dem geplanten Recht auf Laden könnten die Kosten der Basisinstallation in der Regel auf die Miete des Parkplatzes überwälzt werden. Die Wallbox selbst würde die Nutzerin oder der Nutzer bezahlen."
+        },
+        "condo": {
+          "question": "Ladestation im Stockwerkeigentum: Wer entscheidet?",
+          "answer": "Ist Ihr Parkplatz eine geschlossene Box zu Sonderrecht, können Sie grundsätzlich allein handeln, wenn keine Arbeiten an gemeinschaftlichen Teilen nötig sind. Ist er offen, in einer gemeinsamen Garage, entscheidet die Versammlung der Stockwerkeigentümer, mit der Mehrheit nach Art. 647c oder 647d ZGB."
+        },
+        "underground": {
+          "question": "Ladestation in der Tiefgarage der Mietwohnung: Geht das?",
+          "answer": "Als Mieterin oder Mieter brauchen Sie die schriftliche Zustimmung des Vermieters. Das geplante Recht auf Laden setzt unter anderem voraus, dass Sie den Parkplatz mit der Wohnung beim gleichen Vermieter mieten. Im Stockwerkeigentum entscheidet bei einem offenen Parkplatz in einer gemeinsamen Garage die Versammlung der Stockwerkeigentümer."
+        },
+        "rightToCharge": {
+          "question": "Ist das Recht auf Laden schon in Kraft?",
+          "answer": "Noch nicht. Der Bundesrat bereitet eine Revision des Energiegesetzes (EnG) vor, als Folge der Motion 23.3936. Die Vorlage war vom 19. Juni bis 12. Oktober 2026 in der Vernehmlassung. Das Datum des Inkrafttretens ist nicht bekannt. Mieter und Stockwerkeigentümer könnten dann eine Basisinstallation verlangen: die Stromzuleitung bis zum Parkplatz, eine Messung des Verbrauchs und, falls nötig, ein Lastmanagement."
+        }
+      }
+    },
     "sources": {
       "title": "Quellen",
       "federalCouncil": "Bundesrat: «Bundesrat will Zugang zu Ladeinfrastruktur zu Hause verbessern», Medienmitteilung vom 19. Juni 2026",
